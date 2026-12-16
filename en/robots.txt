@@ -1,0 +1,5 @@
+# CalcKit Guides (English) — static guide site
+User-agent: *
+Allow: /
+
+Sitemap: https://newn8402-wq.github.io/en/sitemap.xml
