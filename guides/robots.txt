@@ -1,0 +1,11 @@
+# CalcKit Guides — robots.txt
+# 배포 후 tools/set_site_url.py 를 실행하면 https://newn8402-wq.github.io/guides 이 실제 주소로 바뀝니다.
+
+User-agent: *
+Allow: /
+
+# 광고 크롤러(AdSense 승인 후 사용)
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://newn8402-wq.github.io/guides/sitemap.xml

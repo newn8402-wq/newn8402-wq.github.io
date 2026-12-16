@@ -1,0 +1,12 @@
+# ads.txt — 저장소 루트(/ads.txt)에 두어야 합니다. 하위 폴더에 있으면 크롤러가 읽지 않습니다.
+#
+# Google AdSense 승인 후 아래 두 줄의 주석(#)을 풀고 게시자 ID를 넣으세요.
+#
+# 절차
+# 1) AdSense → 계정 → 사이트에서 본인 사이트의 ads.txt 줄을 복사
+#    예: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# 2) https://내도메인/ads.txt 에서 열리는지 확인
+# 3) AdSense 대시보드에서 ads.txt 상태 'Authorized' 확인
+#
+# 승인 전에는 주석만 있는 이 파일이 배포되어도 무해합니다.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
