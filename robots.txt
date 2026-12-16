@@ -5,4 +5,6 @@ Allow: /
 Sitemap: https://newn8402-wq.github.io/sitemap.xml
 # SEO guides subsite
 Sitemap: https://newn8402-wq.github.io/guides/sitemap.xml
+# English guides subsite
+Sitemap: https://newn8402-wq.github.io/en/sitemap.xml
 
