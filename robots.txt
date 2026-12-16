@@ -3,3 +3,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://newn8402-wq.github.io/sitemap.xml
+# SEO guides subsite
+Sitemap: https://newn8402-wq.github.io/guides/sitemap.xml
+
