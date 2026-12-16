@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-tool="rental" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rental Property Net Yield, Cash-on-Cash Return &amp; Leveraged ROE (2026) | CalcKit Guides</title>
+<meta name="description" content="Gross yield 10.6% became a 5.4% cap rate, a 5.1% net yield and a 0.22% cash-on-cash return on the same duplex. How to compute each one, run a vacancy stress test, and see when leverage helps or hurts at 7.23% mortgage rates.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/rental-property-net-yield/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Net yield, cash-on-cash and leveraged ROE — one duplex, four numbers">
+<meta property="og:description" content="Why a 10.6% gross yield is a 5.1% net yield, and why 65% leverage at 7.23% produced $20 a month of cash flow.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/rental-property-net-yield/">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/assets/og/og-rental.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rental property returns — gross yield, cap rate, net yield, cash-on-cash">
+<meta property="article:published_time" content="2026-12-16T10:40:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T10:40:00+09:00">
+<meta property="article:section" content="Real estate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cap rate, net yield, cash-on-cash, ROE — which one are you reading?">
+<meta name="twitter:description" content="One duplex, four returns, and the stress test that decides whether the deal survives a vacancy.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/assets/og/og-rental.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Rental Property Net Yield, Cash-on-Cash Return & Leveraged ROE Guide",
+  "description": "How gross yield, cap rate, net yield, cash-on-cash return and leveraged return on equity differ, computed on one duplex at 7.23% mortgage rates, with a vacancy stress test and rate sensitivity.",
+  "inLanguage": "en-US",
+  "datePublished": "2026-12-16T10:40:00+09:00",
+  "dateModified": "2026-12-16T10:40:00+09:00",
+  "articleSection": "Real estate",
+  "keywords": "rental property net yield, cap rate, cash-on-cash return, leveraged ROE, DSCR, vacancy stress test, mortgage amortization, rental ROI",
+  "author": { "@type": "Person", "name": "Dongyoung Lim", "url": "https://newn8402-wq.github.io/en/about.html" },
+  "publisher": { "@type": "Organization", "name": "CalcKit Guides", "url": "https://newn8402-wq.github.io/en/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://newn8402-wq.github.io/en/rental-property-net-yield/" },
+  "image": "https://newn8402-wq.github.io/en/assets/og/og-rental.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between cap rate and net yield?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both divide net operating income by a property value, but the denominator differs. Cap rate uses the purchase price; net yield uses everything you actually spent to own it — price plus closing costs plus rehab. On a $265,000 duplex with $15,625 of closing and rehab, a 5.40% cap rate becomes a 5.10% net yield." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is cash-on-cash return different from net yield?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Net yield ignores the mortgage; cash-on-cash return subtracts the annual debt service and divides what is left by the cash you invested. That is why a 5.10% net yield can be a 0.22% cash-on-cash return: the loan absorbs almost all of the net operating income." }
+    },
+    {
+      "@type": "Question",
+      "name": "When does leverage help a rental property?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Leverage adds to returns when the mortgage rate is below the property's cap rate. At a 5.40% cap rate and a 7.23% loan, borrowing reduces the return on equity — the same duplex returns 6.99% all cash and 6.65% with 65% leverage. The leverage only pays once the spread turns positive." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a safe vacancy assumption for a stress test?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use your market's actual turnover, then double it. A duplex that has run 5% vacancy should be tested at 10% to 12%, plus a credit-loss allowance for a tenant who stops paying. In the example here, cash flow turns negative at 5.9% vacancy — barely above the base assumption — so the deal has almost no cushion." }
+    },
+    {
+      "@type": "Question",
+      "name": "What DSCR do lenders require on a rental property?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Many investment-property lenders want a debt service coverage ratio of 1.20 or higher, meaning net operating income is at least 1.2 times the annual loan payments. On this duplex, NOI of $14,309.64 supports debt service of about $11,925, which is roughly a $146,000 loan — 55% of the purchase price, not the 65% assumed." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html" aria-label="CalcKit Guides home">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">Practical guides</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="../index.html">Guides</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">Margin calculator</a>
+      <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Guides</a></li>
+        <li>Real estate</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">Real estate · Returns</span>
+      <h1>Rental Property <em>Net Yield</em>, Cash-on-Cash Return &amp; Leveraged ROE</h1>
+      <p class="article-head__lead">A listing that advertises a "10.6% yield" is quoting gross rent against the asking price. The same duplex has a 5.40% cap rate, a 5.10% net yield, a 0.22% cash-on-cash return and a 6.65% return on equity — four correct numbers with four different meanings. This guide computes all of them from one deal, then stress-tests the two that decide whether you can hold it: vacancy and the mortgage rate.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>Published December 16, 2026</span>
+        <span>12 min read</span>
+        <span>Rate basis 2026-12-10</span>
+        <span>Dongyoung Lim</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">In three lines</span>
+      <ul>
+        <li><strong>Gross yield, cap rate, net yield and cash-on-cash answer different questions.</strong> Only the last one tells you what reaches your bank account.</li>
+        <li>This duplex: <strong>10.64% gross yield → 5.40% cap → 5.10% net → 0.22% cash-on-cash → 6.65% ROE</strong>.</li>
+        <li>At a 7.23% mortgage against a 5.40% cap rate, <strong>leverage subtracts</strong>: the all-cash version returns 6.99%.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="four">1. Four returns, one property</h2>
+        <p>Property maths gets argued about because five different ratios all get called "the return". They are not competing opinions; they are different questions, and a deal should be read in order.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 1. The five numbers, and what each one is for</caption>
+            <thead><tr><th>Measure</th><th>Formula</th><th>The question it answers</th></tr></thead>
+            <tbody>
+              <tr><td>Gross yield</td><td>annual rent ÷ price</td><td>How cheap is the rent relative to the asking price?</td></tr>
+              <tr><td>Cap rate</td><td>NOI ÷ purchase price</td><td>What does the property earn, ignoring how it is financed?</td></tr>
+              <tr><td>Net yield</td><td>NOI ÷ all-in cost</td><td>What does it earn on everything I actually spent?</td></tr>
+              <tr><td>Cash-on-cash</td><td>(NOI − debt service) ÷ cash invested</td><td>What cash does it put in my hand each year?</td></tr>
+              <tr><td>Leveraged ROE</td><td>(cash flow + principal paid + appreciation) ÷ cash invested</td><td>What is my equity earning in total, including the parts I cannot spend?</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Net operating income (NOI) is the anchor for all of them: rent actually collected, minus vacancy, credit loss and every operating expense, before the mortgage and before income tax. Get NOI wrong and everything downstream is wrong in the same direction.</p>
+
+        <h2 id="deal">2. The deal, line by line</h2>
+        <div class="example">
+          <div class="example__head">Example. A duplex at $265,000 with 65% leverage</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Purchase price</span><span class="row__v">$265,000.00</span></div>
+              <div class="row"><span class="row__k">Closing costs 2.5%</span><span class="row__v">$6,625.00</span></div>
+              <div class="row"><span class="row__k">Rehab before rent</span><span class="row__v">$9,000.00</span></div>
+              <div class="row row--total"><span class="row__k">All-in cost</span><span class="row__v">$280,625.00</span></div>
+              <div class="row"><span class="row__k">Gross rent, $2,350 a month</span><span class="row__v">$28,200.00</span></div>
+              <div class="row"><span class="row__k">Vacancy 5%, credit loss 1.5%</span><span class="row__v">−$1,833.00</span></div>
+              <div class="row"><span class="row__k">Operating expenses (taxes, insurance, maintenance, management, utilities, capex reserve)</span><span class="row__v">−$12,057.36</span></div>
+              <div class="row row--total"><span class="row__k">Net operating income</span><span class="row__v">$14,309.64</span></div>
+              <div class="row"><span class="row__k">Loan $172,250 at 7.23%, 30 years</span><span class="row__v">$14,072.55</span></div>
+              <div class="row row--total"><span class="row__k">Pre-tax cash flow</span><span class="row__v">$237.09</span></div>
+              <div class="row"><span class="row__k">Cash invested (all-in cost − loan)</span><span class="row__v">$108,375.00</span></div>
+            </div>
+          </div>
+        </div>
+        <p>The expense block deserves a comment, because it is where most listings become optimistic. It holds $3,400 of property tax, $1,700 of insurance, maintenance at 8% of gross rent ($2,256), management at 8% of collected rent ($2,109.36), $900 of water and common utilities, and a capital-expenditure reserve of 6% of gross rent ($1,692). Operating expenses are 45.7% of effective income — high for a duplex only if you plan to self-manage and skip the reserve, which is a decision, not a saving.</p>
+
+        <h2 id="yields">3. From 10.64% to 5.10%</h2>
+        <p>Gross yield is $28,200 ÷ $265,000 = <strong>10.64%</strong>. It is the number in the ad, and it assumes a tenant who pays every month, a house that never needs a roof, and no closing costs.</p>
+        <p>Cap rate divides NOI by the purchase price: $14,309.64 ÷ $265,000 = <strong>5.40%</strong>. That single step removes vacancy, credit loss and every operating expense — more than half of the headline yield.</p>
+        <p>Net yield divides the same NOI by the all-in cost: $14,309.64 ÷ $280,625 = <strong>5.10%</strong>. The 0.30-point gap between cap rate and net yield is the $15,625 you spent on closing and rehab that never appears in a cap rate. Small here; on a property with 4% closing costs and a $40,000 renovation, the gap is the difference between two deals that look identical.</p>
+
+        <h2 id="leverage">4. The mortgage, and why leverage subtracts</h2>
+        <p>A $172,250 loan at 7.23% over 30 years costs $1,172.71 a month, or $14,072.55 in the first year. Of that, $12,398.94 is interest and $1,673.62 is principal — money that moves from your cash flow into your equity. Coverage is <strong>1.02</strong>: NOI is barely 2% above the loan payment.</p>
+        <p>Now the central fact of 2026: the mortgage rate (7.23%) is higher than the cap rate (5.40%). Borrowing at 7.23% to buy an asset yielding 5.40% produces <em>negative leverage</em> — each borrowed dollar earns less than it costs. This is not a reason to avoid property; it is a reason to stop assuming that leverage automatically multiplies returns. In 2021 the same duplex borrowed at 3% and the spread ran the other way.</p>
+
+        <h2 id="coc">5. Cash-on-cash: $20 a month</h2>
+        <pre><code>Cash-on-cash = (NOI − annual debt service) ÷ cash invested
+= ($14,309.64 − $14,072.55) ÷ $108,375 = 0.22%</code></pre>
+        <p>Two hundred and thirty-seven dollars a year, on $108,375 at risk. That is the honest number for a 5.4% cap-rate duplex financed at 7.23% with 65% leverage — and it is exactly why so many 2026 listings that "cash flowed" at 2021 rates are quietly for sale now.</p>
+        <p>Cash-on-cash is the ratio that decides whether you can hold the asset through a bad year. It is not a measure of whether the asset is good: a property can be a fine long-term hold at 0.22% cash-on-cash if rents grow and the mortgage is paid down by a tenant. But you must know which of those two things you are buying.</p>
+
+        <h2 id="roe">6. Leveraged ROE: what your equity earns</h2>
+        <pre><code>ROE = (cash flow + principal paid down + appreciation) ÷ cash invested
+= ($237.09 + $1,673.62 + $5,300.00) ÷ $108,375 = 6.65%</code></pre>
+        <p>Add three streams that cash-on-cash ignores: the $1,673.62 of principal your tenant repaid, and appreciation — here a deliberately conservative 2% of price, $5,300. Total return on equity is 6.65%.</p>
+        <p>The comparison that matters is the all-cash version of the same property: NOI ÷ all-in cost = <strong>6.99%</strong>, with no loan, no DSCR test and no refinancing risk. At today's spread, the leveraged buyer takes on a mortgage, a lender's covenants and $108,375 of concentration to earn <em>less</em> than the buyer who paid cash. That is what negative leverage looks like once it is expressed as a return rather than a rate.</p>
+        <div class="callout callout--accent">
+          <span class="callout__k">The rule of thumb, stated properly</span>
+          Leverage multiplies whatever spread already exists. When the cap rate is above the mortgage rate, it multiplies a positive spread. When the mortgage rate is above the cap rate, as it is here (7.23% vs 5.40%), it multiplies a negative one — the more you borrow, the worse the return on equity.
+        </div>
+
+        <h2 id="stress">7. Vacancy stress test</h2>
+        <p>Cash flow of $237 a year has no cushion. Break-even vacancy — the point where collected rent stops covering expenses and the loan — is <strong>5.9%</strong>, barely above the 5% base assumption. One extra empty month on a duplex is about 8.3% vacancy for the year.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 2. The same duplex under increasing vacancy (credit loss held at 1.5%)</caption>
+            <thead><tr><th class="num">Vacancy</th><th class="num">NOI</th><th class="num">Cash flow</th><th class="num">Cash-on-cash</th><th class="num">DSCR</th></tr></thead>
+            <tbody>
+              <tr><td class="num">5%</td><td class="num">$14,309.64</td><td class="num">$237.09</td><td class="num">0.22%</td><td class="num">1.02</td></tr>
+              <tr><td class="num">8%</td><td class="num">$13,531.32</td><td class="num">−$541.23</td><td class="num">−0.50%</td><td class="num">0.96</td></tr>
+              <tr><td class="num">12%</td><td class="num">$12,493.56</td><td class="num">−$1,578.99</td><td class="num">−1.46%</td><td class="num">0.89</td></tr>
+              <tr><td class="num">15%</td><td class="num">$11,715.24</td><td class="num">−$2,357.31</td><td class="num">−2.18%</td><td class="num">0.83</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A stress test is not pessimism; it is the price of knowing. If a 12% vacancy year — tenant moves out in November, unit sits through February — puts you $1,579 negative, then you need a reserve of at least that plus the turn costs, held in cash before closing. A deal that requires next month's rent to pay this month's mortgage is a job, not an investment.</p>
+
+        <h2 id="rates">8. What actually moves the answer</h2>
+        <p>Three inputs dominate: the mortgage rate, the loan-to-value ratio, and the price. Everything else — management fee, insurance, a slightly higher rent — moves the result by tens of dollars a month.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Change from the base case</th><th class="num">Cash-on-cash</th><th class="num">DSCR</th><th class="num">ROE</th></tr></thead>
+            <tbody>
+              <tr><td>Mortgage at 6.00%</td><td class="num">1.77%</td><td class="num">1.15</td><td class="num">8.61%</td></tr>
+              <tr><td>Mortgage at 6.50%</td><td class="num">1.15%</td><td class="num">1.10</td><td class="num">7.82%</td></tr>
+              <tr><td>Base: 7.23%, 65% LTV</td><td class="num">0.22%</td><td class="num">1.02</td><td class="num">6.65%</td></tr>
+              <tr><td>Mortgage at 8.00%</td><td class="num">−0.79%</td><td class="num">0.94</td><td class="num">5.43%</td></tr>
+              <tr><td>LTV 80%</td><td class="num">−4.39%</td><td class="num">0.83</td><td class="num">6.34%</td></tr>
+              <tr><td>LTV 50%</td><td class="num">2.35%</td><td class="num">1.32</td><td class="num">6.80%</td></tr>
+              <tr><td>Purchase price 10% lower</td><td class="num">1.67%</td><td class="num">1.13</td><td class="num">8.05%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Read the LTV rows together. Dropping to 50% LTV roughly doubles cash-on-cash to 2.35% but barely changes ROE — you are shifting the same return between cash flow and equity. Borrowing 80% produces a $3,010 annual loss instead of a small gain. A 10% lower price does more for every measure than any financing trick, which is the practical argument for negotiating rather than stretching.</p>
+
+        <h2 id="lender">9. What the lender will say</h2>
+        <p>At a DSCR of 1.02 the loan in this example is not one most investment lenders would make; 1.20 is the common floor. Working backwards from NOI of $14,309.64, a 1.20 coverage allows debt service of about $11,925 a year — roughly a <strong>$146,000 loan, or 55.1% of the price</strong>, not 65%.</p>
+        <p>That constraint changes the deal rather than merely slowing it: less leverage means more cash in, a lower cash-on-cash on a larger equity base, and a return that edges closer to the all-cash 6.99%. Lenders also look at reserves (often six months of payments), landlord experience, and the appraisal — which uses the same NOI you calculated, so an inflated rent roll fails at appraisal rather than at closing.</p>
+
+        <h2 id="excluded">10. What none of these numbers include</h2>
+        <ul>
+          <li><strong>Income tax.</strong> Residential rental property is depreciated over 27.5 years and interest is deductible, so taxable income is usually lower than NOI — but the mortgage's principal portion is not deductible. Model the tax with an accountant, not with a cap rate.</li>
+          <li><strong>Your labour.</strong> Self-managing the duplex hides a management fee of $2,109 a year in the numbers above. That is a real cost whether or not it leaves your account.</li>
+          <li><strong>Big-ticket capital.</strong> The 6% capex reserve is an average; a roof is not average. A $14,000 roof is four years of that reserve in one month.</li>
+          <li><strong>Sale costs.</strong> Appreciation is counted at 2% a year, but selling costs 6% to 8%, so the first three years of appreciation mostly pay the agent.</li>
+          <li><strong>Vacancy reality.</strong> The Census Bureau's Housing Vacancy Survey publishes rental vacancy rates by region; your market's number beats a national average, and your own turnover history beats both.</li>
+        </ul>
+
+        <h2 id="checklist">11. Six questions before you sign</h2>
+        <ol>
+          <li><strong>What is the NOI if rent is 5% lower than the current lease?</strong> Market rent is an opinion; the current lease is a fact.</li>
+          <li><strong>What is the break-even vacancy?</strong> If it is under 8%, the deal has no cushion and you are buying a projection.</li>
+          <li><strong>Is the mortgage rate above the cap rate?</strong> If yes, leverage is subtracting from your return, and the only fix is price.</li>
+          <li><strong>What does the lender's DSCR allow you to borrow?</strong> The loan you get sets the equity base for every return you will measure.</li>
+          <li><strong>How many months of payments are in reserve after closing?</strong> Twelve months is comfortable; three is a countdown.</li>
+          <li><strong>What is the exit?</strong> A 5.10% net yield sold at a 6.50% cap rate is worth less than you paid, even after years of appreciation. Know which way cap rates are moving in that submarket.</li>
+        </ol>
+
+        <div class="toolbox">
+          <span class="toolbox__k">Calculator</span>
+          <h3>Run a second property against the first</h3>
+          <p>Property comparisons only work when every candidate is measured the same way. Put each one's price, closing costs, rent, vacancy, expenses and loan terms into the same model and compare net yield, cash-on-cash and DSCR side by side.</p>
+          <a class="btn" href="https://newninja6.gumroad.com/l/rental-property-roi-calculator" target="_blank" rel="noopener sponsored">See the Rental Property ROI Calculator ($9) →</a>
+        </div>
+
+        <h2 id="faq">12. Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is the difference between cap rate and net yield?</summary>
+            <p>Both divide net operating income by a property value, but the denominator differs. Cap rate uses the purchase price; net yield uses everything you actually spent to own it — price plus closing costs plus rehab. On a $265,000 duplex with $15,625 of closing and rehab, a 5.40% cap rate becomes a 5.10% net yield.</p>
+          </details>
+          <details>
+            <summary>Why is cash-on-cash return different from net yield?</summary>
+            <p>Net yield ignores the mortgage; cash-on-cash return subtracts the annual debt service and divides what is left by the cash you invested. That is why a 5.10% net yield can be a 0.22% cash-on-cash return: the loan absorbs almost all of the net operating income.</p>
+          </details>
+          <details>
+            <summary>When does leverage help a rental property?</summary>
+            <p>Leverage adds to returns when the mortgage rate is below the property's cap rate. At a 5.40% cap rate and a 7.23% loan, borrowing reduces the return on equity — the same duplex returns 6.99% all cash and 6.65% with 65% leverage. The leverage only pays once the spread turns positive.</p>
+          </details>
+          <details>
+            <summary>What is a safe vacancy assumption for a stress test?</summary>
+            <p>Use your market's actual turnover, then double it. A duplex that has run 5% vacancy should be tested at 10% to 12%, plus a credit-loss allowance for a tenant who stops paying. In the example here, cash flow turns negative at 5.9% vacancy — barely above the base assumption — so the deal has almost no cushion.</p>
+          </details>
+          <details>
+            <summary>What DSCR do lenders require on a rental property?</summary>
+            <p>Many investment-property lenders want a debt service coverage ratio of 1.20 or higher, meaning net operating income is at least 1.2 times the annual loan payments. On this duplex, NOI of $14,309.64 supports debt service of about $11,925, which is roughly a $146,000 loan — 55% of the purchase price, not the 65% assumed.</p>
+          </details>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">Tool for this job</span>
+          <h3>Rental Property ROI Calculator — net yield, cash-on-cash, DSCR and stress tests</h3>
+          <p>Compare up to eight properties with the same expense assumptions, see where each one breaks under vacancy and rate changes, and keep the amortization schedule that produces your principal-paydown figure. Built for the numbers in this guide.</p>
+          <ul>
+            <li>Cap rate, net yield, cash-on-cash and leveraged ROE per property</li>
+            <li>Vacancy and rate stress tests in one table</li>
+            <li>Mortgage amortization and DSCR check</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/rental-property-roi-calculator" target="_blank" rel="noopener sponsored">See the Rental Property ROI Calculator ($9) →</a>
+            <span class="promo__price">$9</span>
+          </div>
+          <p class="promo__note">Every figure in this article is a worked example, not market advice. Your local rent, tax and insurance numbers will move the result more than any of these ratios.</p>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>Sources and dates checked</h2>
+          <ol>
+            <li>Freddie Mac — <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener nofollow">Primary Mortgage Market Survey</a>: 30-year fixed-rate average 7.23% as of December 10, 2026 (used for the base case), checked 2026-12-16.</li>
+            <li>IRS — <a href="https://www.irs.gov/publications/p527" target="_blank" rel="noopener nofollow">Publication 527, Residential Rental Property</a> (what counts as income and expense, and the 27.5-year depreciation period), checked 2026-12-16.</li>
+            <li>US Census Bureau — <a href="https://www.census.gov/housing/hvs/index.html" target="_blank" rel="noopener nofollow">Housing Vacancy Survey</a> (quarterly rental vacancy rates by region), checked 2026-12-16.</li>
+            <li>Amortization, NOI, DSCR and the sensitivity tables were computed with this site's rental model, using a 30-year fixed-rate loan with monthly payments.</li>
+          </ol>
+          <p class="small mt-10">Mortgage rates move weekly; the rate used here is the national average from the date shown. Local taxes, insurance, management fees and vacancy vary widely — replace every assumption with your own before deciding.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>Disclosure</b> · This article is general information, not investment, tax or legal advice. It links to a digital product sold by this site's owner, and a purchase generates revenue for the site. Property returns depend on assumptions you must verify locally.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>Copy link</button></span>
+          <span>First published 2026-12-16 · Last updated 2026-12-16</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="Contents">
+        <div class="toc__k">Contents</div>
+        <ol>
+          <li><a href="#four">Four returns, one property</a></li>
+          <li><a href="#deal">The deal, line by line</a></li>
+          <li><a href="#yields">From 10.64% to 5.10%</a></li>
+          <li><a href="#leverage">The mortgage</a></li>
+          <li><a href="#coc">Cash-on-cash</a></li>
+          <li><a href="#roe">Leveraged ROE</a></li>
+          <li><a href="#stress">Vacancy stress test</a></li>
+          <li><a href="#rates">What moves the answer</a></li>
+          <li><a href="#lender">What the lender says</a></li>
+          <li><a href="#excluded">What is excluded</a></li>
+          <li><a href="#checklist">Six questions</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>Read 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>Read next</h2>
+      <div class="related__grid">
+        <a href="../breakeven-roas/">
+          <span class="related__tag">Advertising</span>
+          <div class="related__title">Break-even ROAS for Amazon &amp; Shopify sellers</div>
+          <div class="related__desc">Contribution margin, maximum CPC, and the ROAS that loses money.</div>
+        </a>
+        <a href="../creator-sponsorship-pricing/">
+          <span class="related__tag">Creators</span>
+          <div class="related__title">Sponsorship pricing, withholding and invoices</div>
+          <div class="related__desc">Turn a rate card into money that arrives on time.</div>
+        </a>
+        <a href="../ai-automation-playbook/">
+          <span class="related__tag">Operations</span>
+          <div class="related__title">Five AI workflows that save 10 hours a week</div>
+          <div class="related__desc">For the admin that surrounds every rental or shop.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">Money math for freelancers, sellers and creators — with the numbers shown.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="../index.html">Guides</a>
+        <a href="../about.html">Editorial policy</a>
+        <a href="../privacy.html">Privacy &amp; ads</a>
+        <a href="https://newn8402-wq.github.io/">Free calculators</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+      </div>
+      <small>Every figure here is a model, not a promise. Business, tax and investment decisions remain yours.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
