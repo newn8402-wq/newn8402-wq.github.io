@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-tool="margin" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break-Even ROAS &amp; Ad Spend Formula for Amazon &amp; Shopify Sellers | CalcKit Guides</title>
+<meta name="description" content="Break-even ROAS = price ÷ contribution margin. How to build contribution margin from referral fees, FBA fees and payment processing, set a maximum CPC, and spot the ROAS that is actually a loss.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/breakeven-roas/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Break-Even ROAS: the ad spend formula sellers get wrong">
+<meta property="og:description" content="Gross margin is not contribution margin. One formula, two worked examples, and the ROAS that quietly loses money.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/breakeven-roas/">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/assets/og/og-roas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Break-even ROAS — the number to calculate before switching ads on">
+<meta property="article:published_time" content="2026-12-16T10:25:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T10:25:00+09:00">
+<meta property="article:section" content="Advertising">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Break-even ROAS: the formula behind every ad budget">
+<meta name="twitter:description" content="Price ÷ contribution margin. Below that multiple, every sale your ads bring in costs you money.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/assets/og/og-roas.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Break-Even ROAS & Ad Spend Formula for Amazon & Shopify Sellers",
+  "description": "How to build contribution margin from marketplace referral fees, FBA fees and payment processing, derive break-even ROAS and break-even ACOS, set a maximum CPC, and test whether ad revenue is incremental.",
+  "inLanguage": "en-US",
+  "datePublished": "2026-12-16T10:25:00+09:00",
+  "dateModified": "2026-12-16T10:25:00+09:00",
+  "articleSection": "Advertising",
+  "keywords": "break-even ROAS, ROAS formula, break-even ACOS, Amazon PPC, Shopify ads, contribution margin, target ROAS, max CPC",
+  "author": { "@type": "Person", "name": "Dongyoung Lim", "url": "https://newn8402-wq.github.io/en/about.html" },
+  "publisher": { "@type": "Organization", "name": "CalcKit Guides", "url": "https://newn8402-wq.github.io/en/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://newn8402-wq.github.io/en/breakeven-roas/" },
+  "image": "https://newn8402-wq.github.io/en/assets/og/og-roas.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the break-even ROAS formula?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Break-even ROAS = price ÷ contribution margin, where contribution margin is the price minus cost of goods, shipping you pay, payment or referral fees and returns. It is the same as 1 ÷ contribution margin percentage: a 48.9% contribution margin breaks even at ROAS 2.04, and a 25.3% margin breaks even at ROAS 3.95." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ROAS the same as profit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. ROAS divides revenue by ad spend and never looks at what the product cost you. Two campaigns with the same 400% ROAS can be profitable or loss-making depending on contribution margin. Compare ROAS with the break-even ROAS for that specific product, never with a generic benchmark." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is break-even ACOS different from break-even ROAS on Amazon?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They are reciprocals. ACOS is ad spend ÷ ad revenue, so break-even ACOS equals your contribution margin percentage. If contribution margin after referral and FBA fees is 37.3%, break-even ACOS is 37.3%, which is the same as a break-even ROAS of 2.68." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the maximum CPC I can afford?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Maximum CPC = contribution margin per order × conversion rate. With $30.30 of contribution after returns and a 2.8% conversion rate, the most you can pay per click is $0.85. Above that, the clicks that do convert cost more than the order earns." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use blended ROAS or campaign ROAS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use campaign ROAS to make day-to-day decisions and blended ROAS to judge the business. Blended ROAS (total revenue ÷ total ad spend) includes organic sales that would have happened anyway, so it flatters performance. Campaign-level numbers plus one holdout test per quarter tell you whether the ads add revenue or only take credit for it." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html" aria-label="CalcKit Guides home">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">Practical guides</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="../index.html">Guides</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">Margin calculator</a>
+      <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Guides</a></li>
+        <li>Advertising</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">Advertising · Unit economics</span>
+      <h1>Break-Even ROAS and the Ad Spend Formula for <em>Amazon &amp; Shopify</em> Sellers</h1>
+      <p class="article-head__lead">Your ad platform reports ROAS as revenue divided by spend. It never sees what the product cost you, what the marketplace kept, or what the return label cost. This guide builds the number the dashboard cannot give you — <strong>break-even ROAS</strong> — from contribution margin, then turns it into a maximum CPC, a target ROAS and a monthly test that tells you whether the ads are adding revenue or only claiming it.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>Published December 16, 2026</span>
+        <span>12 min read</span>
+        <span>Fee basis 2026-12-16</span>
+        <span>Dongyoung Lim</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">In three lines</span>
+      <ul>
+        <li><strong>Break-even ROAS = price ÷ contribution margin</strong>, which is the same as 1 ÷ contribution margin percentage.</li>
+        <li>A 48.9% contribution margin breaks even at <strong>ROAS 2.04</strong>; on a thinner product at 25.3% it breaks even at <strong>ROAS 3.95</strong>. Same ROAS, different verdict.</li>
+        <li>Every point of ad spend as a share of revenue is the reciprocal of ROAS: spend 20% of revenue and your ROAS is 5.0 by definition. The question is only whether 5.0 clears your break-even.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="illusion">1. Why ROAS is not a profit number</h2>
+        <p>ROAS — return on ad spend — is revenue divided by advertising cost. Spend $1,000, sell $4,000, and ROAS is 4.0, or 400%. The number is useful, comparable and precise, and it answers exactly one question: how many dollars of revenue did a dollar of advertising buy?</p>
+        <p>It does not answer whether those dollars were worth buying. A $4,000 order book made of $45 products with $25 of cost, $7 of shipping and a 2.9% payment fee leaves about $1,035 of contribution — and $1,000 of ad spend against that is not a 400% success, it is a rounding error away from a loss. The ad platform will still print the same 400%.</p>
+        <p>So the useful question is never "is my ROAS good?" It is "is my ROAS above the level at which this specific product breaks even?"</p>
+
+        <h2 id="margins">2. Gross margin vs contribution margin</h2>
+        <p>Most sellers calculate gross margin first: price minus product cost. That number is fine for a catalogue sheet and useless for advertising, because advertising is paid out of what is left after <em>every</em> variable cost of the order.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 1. Three margins, in the order they are usually confused</caption>
+            <thead><tr><th>Margin</th><th>Formula</th><th>What it is for</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td>(price − product cost) ÷ price</td><td>Product decisions, sourcing, catalogue pricing</td></tr>
+              <tr><td>Contribution margin</td><td>(price − product cost − shipping you pay − fees − returns) ÷ price</td><td>Advertising, discounting, channel choice</td></tr>
+              <tr><td>Net margin</td><td>(contribution − fixed costs − ad spend) ÷ revenue</td><td>The business at month end</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Only contribution margin belongs in an ad decision, because it is the money that exists to pay for the ad. Fixed costs — a warehouse share, software subscriptions, your own salary — do not change when one more order arrives, so they distort per-order math.</p>
+
+        <h2 id="formula">3. The break-even ROAS formula</h2>
+        <pre><code>Contribution margin = price − COGS − shipping you pay − fees − expected return cost
+Contribution margin % = contribution ÷ price
+Break-even ROAS = price ÷ contribution = 1 ÷ contribution margin %</code></pre>
+        <p>Break-even is the point where the ad spend equals the contribution: every unit sold through advertising earns exactly nothing. Below it the ad loses money on each order; above it the difference is profit.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th class="num">Contribution margin</th><th class="num">Break-even ROAS</th><th>What it means</th></tr></thead>
+            <tbody>
+              <tr><td class="num">60%</td><td class="num">1.67</td><td>ROAS 167% is the line</td></tr>
+              <tr><td class="num">50%</td><td class="num">2.00</td><td>ROAS 200% is the line</td></tr>
+              <tr><td class="num">40%</td><td class="num">2.50</td><td>ROAS 250% is the line</td></tr>
+              <tr><td class="num">30%</td><td class="num">3.33</td><td>ROAS 333% is the line</td></tr>
+              <tr><td class="num">25%</td><td class="num">4.00</td><td>ROAS 400% is the line</td></tr>
+              <tr><td class="num">20%</td><td class="num">5.00</td><td>ROAS 500% is the line</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>This is why the "good ROAS" threads online are worthless. ROAS 400% is excellent for a 60% margin product and a slow bleed for a 20% margin product. The benchmark was never the number; the benchmark was always your own contribution margin.</p>
+
+        <h2 id="shopify">4. Worked example: a Shopify order at $65</h2>
+        <div class="example">
+          <div class="example__head">Example A. Contribution margin, then break-even ROAS</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Average order value</span><span class="row__v">$65.00</span></div>
+              <div class="row"><span class="row__k">Cost of goods</span><span class="row__v">−$22.00</span></div>
+              <div class="row"><span class="row__k">Shipping you pay</span><span class="row__v">−$9.00</span></div>
+              <div class="row"><span class="row__k">Payment processing 2.9% + $0.30</span><span class="row__v">−$2.19</span></div>
+              <div class="row row--total"><span class="row__k">Contribution margin (48.9% of price)</span><span class="row__v">$31.81</span></div>
+              <div class="row"><span class="row__k">Break-even ROAS</span><span class="row__v">2.04</span></div>
+              <div class="row"><span class="row__k">Return rate 4%, return handling $6.00</span><span class="row__v">−$1.51</span></div>
+              <div class="row row--total"><span class="row__k">Contribution after returns (46.6%)</span><span class="row__v">$30.30</span></div>
+              <div class="row"><span class="row__k">Break-even ROAS, after returns</span><span class="row__v">2.15</span></div>
+            </div>
+          </div>
+        </div>
+        <p>The gap between 2.04 and 2.15 is the return rate, and it is the difference between a campaign that looks fine at 2.10 and one that loses $1.50 on every order. Returns are not an accounting detail; at a 4% rate they cost 4% of contribution, and at 15% they can move a break-even ROAS by half a point.</p>
+
+        <h2 id="ladder">5. From ROAS to a month of ad spend</h2>
+        <p>Ad spend as a percentage of revenue and ROAS are two descriptions of one number. If advertising is 20% of revenue, ROAS is 5.0. That makes the ladder below the most practical table in this guide: pick the ad share you can afford, and the ROAS that implies.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 2. The $65 order at different ad shares (contribution after returns $30.30)</caption>
+            <thead><tr><th class="num">Ad spend</th><th class="num">Ad cost per order</th><th class="num">Real ROAS</th><th class="num">Profit per order</th><th class="num">Net margin</th></tr></thead>
+            <tbody>
+              <tr><td class="num">5%</td><td class="num">$3.25</td><td class="num">20.0</td><td class="num">$27.05</td><td class="num">41.6%</td></tr>
+              <tr><td class="num">10%</td><td class="num">$6.50</td><td class="num">10.0</td><td class="num">$23.80</td><td class="num">36.6%</td></tr>
+              <tr><td class="num">15%</td><td class="num">$9.75</td><td class="num">6.7</td><td class="num">$20.55</td><td class="num">31.6%</td></tr>
+              <tr><td class="num">20%</td><td class="num">$13.00</td><td class="num">5.0</td><td class="num">$17.30</td><td class="num">26.6%</td></tr>
+              <tr><td class="num">30%</td><td class="num">$19.50</td><td class="num">3.3</td><td class="num">$10.80</td><td class="num">16.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Two readings. First, at 30% of revenue in ad spend the product still makes money — ROAS 3.3 versus a break-even of 2.15. Growth and profit are both possible in that band; they just are not maximised at the same budget. Second, the break-even point of 2.15 sits between the 15% and 20% rows: the moment advertising passes roughly 46% of revenue, each order stops contributing.</p>
+
+        <h3 id="target">Target ROAS for a margin you chose</h3>
+        <pre><code>Allowed ad spend = contribution − (price × target net margin)
+Target ROAS = price ÷ allowed ad spend</code></pre>
+        <p>Want to keep 20% of the $65 sale as profit? That is $13.00, so the ad may take $17.30 of the $30.30 contribution, and target ROAS is <strong>3.76</strong>. A campaign running at 4.2 is beating the plan; one running at 3.4 is buying revenue at a price you said you would not pay.</p>
+
+        <h3 id="cpc">Maximum CPC</h3>
+        <pre><code>Maximum CPC = contribution per order × conversion rate</code></pre>
+        <p>At a 2.8% conversion rate, $30.30 of contribution allows <strong>$0.85 per click</strong>. That is the real bid ceiling, and it does not move when a competitor bids up the auction. If the auction clears above $0.85, the honest options are a higher price, a better conversion rate, or a cheaper product — not a higher bid.</p>
+
+        <h2 id="amazon">6. Amazon: the same math behind ACOS</h2>
+        <p>Amazon reports ACOS — ad spend divided by ad sales — which is the reciprocal of ROAS and easier to compare with a margin percentage. Break-even ACOS <em>is</em> the contribution margin after referral fees and fulfilment.</p>
+        <div class="example">
+          <div class="example__head">Example B. A $34.99 unit on FBA</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Sale price</span><span class="row__v">$34.99</span></div>
+              <div class="row"><span class="row__k">Referral fee 15% (minimum $0.30)</span><span class="row__v">−$5.25</span></div>
+              <div class="row"><span class="row__k">FBA fulfilment fee (1.5 lb standard unit)</span><span class="row__v">−$6.10</span></div>
+              <div class="row"><span class="row__k">Cost of goods</span><span class="row__v">−$9.20</span></div>
+              <div class="row"><span class="row__k">Inbound freight and monthly storage</span><span class="row__v">−$0.85</span></div>
+              <div class="row row--total"><span class="row__k">Contribution margin (38.8%)</span><span class="row__v">$13.59</span></div>
+              <div class="row"><span class="row__k">Break-even ACOS</span><span class="row__v">39.6%</span></div>
+              <div class="row row--total"><span class="row__k">After a 4% return rate: contribution $13.05, break-even ACOS</span><span class="row__v">37.3%</span></div>
+            </div>
+          </div>
+        </div>
+        <p>The equivalent break-even ROAS is <strong>2.68</strong>. On Amazon the fee stack is already 33% of the price before advertising, and the referral fee is charged on the total the buyer pays — so a 10% promotion cuts contribution by more than 10%. Both facts point the same way: the break-even ACOS moves when you change price, promotion or fulfilment, which is why a single "target ACOS 25%" rule survives about one product generation.</p>
+        <p>Two extra numbers belong next to ACOS on the Amazon side. <strong>TACOS</strong> — total ad spend ÷ total revenue including organic — shows what advertising costs the whole business, and it is the number that should be falling as a listing matures. And the <strong>Professional plan fee</strong> of $39.99 a month is a fixed cost: it never appears in ACOS, and at low volume it can be the largest single line in the P&amp;L.</p>
+
+        <h2 id="thin">7. The product that needs a fantasy ROAS</h2>
+        <p>Change three numbers and the same formula produces a verdict most sellers would not accept out loud. Price $45, cost of goods $25, shipping $7, payment 2.9% + $0.30, returns 6%: contribution is $11.39, a 25.3% margin, and break-even ROAS is <strong>3.95</strong> — 4.35 once returns are counted.</p>
+        <p>To keep a 15% net margin on that sale, the ad may spend $3.60, which implies a target ROAS of <strong>12.5</strong>. Almost no paid channel on earth delivers a 12.5 on cold traffic for a $45 commodity. The honest conclusion is not "try harder with creative"; it is that a 25% contribution margin cannot also pay for customer acquisition at a 15% profit target. Something has to give: the price, the cost of goods, or the profit target.</p>
+        <div class="callout callout--danger">
+          <span class="callout__k">The trap</span>
+          ROAS 5.0 sounds like a great campaign. On the $65 product above it delivers a 26.6% net margin. On the $45 product it delivers <strong>3.0%</strong> — and at 6.0 it is already losing money. Same dashboard number, opposite decisions.
+        </div>
+
+        <h2 id="hidden">8. What belongs in contribution margin</h2>
+        <p>The formula is simple; the discipline is in what you allow into it. Six items are usually missing:</p>
+        <ol>
+          <li><strong>Returns and exchanges</strong> — rate × (lost contribution + return handling + any restocking write-down).</li>
+          <li><strong>Shipping subsidies</strong> — the gap between what you charge and what the label costs, not just the label.</li>
+          <li><strong>Marketplace fees on shipping</strong> — most platforms charge commission on the shipping line as well as the item.</li>
+          <li><strong>Discounts</strong> — contribution should be computed on the price actually paid, not the list price.</li>
+          <li><strong>Payment fees on tax</strong> — processors charge on the full amount the buyer pays, tax included.</li>
+          <li><strong>Damaged or reshipped units</strong> — even 1% of orders is 1% of contribution, and it is usually invisible in per-order reports.</li>
+        </ol>
+
+        <h2 id="lies">9. Three ways the number lies anyway</h2>
+        <p><strong>Attribution eats organic sales.</strong> A buyer who saw your ad and would have bought anyway is counted as ad revenue. Campaign-level ROAS cannot separate the two, and the platform has no incentive to try.</p>
+        <p><strong>Blended ROAS flatters.</strong> Total revenue ÷ total ad spend includes every organic sale, so it rises when an old listing goes viral and falls when you scale spend — neither of which says anything about the ads.</p>
+        <p><strong>One good month is noise.</strong> ROAS on a small budget swings with a single cohort of clicks. The test that survives is a holdout: pause one campaign for two weeks, compare total revenue with the same weeks last year, and see what actually disappears. If revenue barely moves, the ad was taking credit, not making sales.</p>
+
+        <h2 id="routine">10. A monthly routine in five steps</h2>
+        <ol>
+          <li><strong>Rebuild contribution margin per product</strong> from the last 30 days of settled orders — not from list prices.</li>
+          <li><strong>Convert it to break-even ROAS (or ACOS)</strong> and write it next to the campaign in the ad account notes.</li>
+          <li><strong>Set target ROAS from the profit you want</strong>, not from last month's number.</li>
+          <li><strong>Check the auction against maximum CPC</strong>; if clicks cost more than contribution × conversion rate, fix price or conversion before raising bids.</li>
+          <li><strong>Run one holdout test a quarter</strong> and record the result, so next quarter's budget starts from evidence rather than a feeling.</li>
+        </ol>
+
+        <div class="toolbox">
+          <span class="toolbox__k">Calculator</span>
+          <h3>Contribution margin, break-even ROAS and target-margin price</h3>
+          <p>The free CalcKit margin calculator takes price, cost, shipping and platform fees and returns contribution margin, profit per sale, break-even ROAS and the price that hits a margin you choose. Everything runs in the browser. The interface is in Korean with won inputs for now; the formulas are identical to the ones here.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/ecommerce-margin.html">Open the free margin &amp; ROAS calculator →</a>
+        </div>
+
+        <h2 id="faq">11. Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is the break-even ROAS formula?</summary>
+            <p>Break-even ROAS = price ÷ contribution margin, where contribution margin is the price minus cost of goods, shipping you pay, payment or referral fees and returns. It is the same as 1 ÷ contribution margin percentage: a 48.9% contribution margin breaks even at ROAS 2.04, and a 25.3% margin breaks even at ROAS 3.95.</p>
+          </details>
+          <details>
+            <summary>Is ROAS the same as profit?</summary>
+            <p>No. ROAS divides revenue by ad spend and never looks at what the product cost you. Two campaigns with the same 400% ROAS can be profitable or loss-making depending on contribution margin. Compare ROAS with the break-even ROAS for that specific product, never with a generic benchmark.</p>
+          </details>
+          <details>
+            <summary>How is break-even ACOS different from break-even ROAS on Amazon?</summary>
+            <p>They are reciprocals. ACOS is ad spend ÷ ad revenue, so break-even ACOS equals your contribution margin percentage. If contribution margin after referral and FBA fees is 37.3%, break-even ACOS is 37.3%, which is the same as a break-even ROAS of 2.68.</p>
+          </details>
+          <details>
+            <summary>How do I calculate the maximum CPC I can afford?</summary>
+            <p>Maximum CPC = contribution margin per order × conversion rate. With $30.30 of contribution after returns and a 2.8% conversion rate, the most you can pay per click is $0.85. Above that, the clicks that do convert cost more than the order earns.</p>
+          </details>
+          <details>
+            <summary>Should I use blended ROAS or campaign ROAS?</summary>
+            <p>Use campaign ROAS to make day-to-day decisions and blended ROAS to judge the business. Blended ROAS (total revenue ÷ total ad spend) includes organic sales that would have happened anyway, so it flatters performance. Campaign-level numbers plus one holdout test per quarter tell you whether the ads add revenue or only take credit for it.</p>
+          </details>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">Tool for this job</span>
+          <h3>E-commerce Profit Calculator — every SKU's break-even ROAS in one sheet</h3>
+          <p>Per-product contribution margin, break-even ROAS and target ROAS computed from your real fees, plus a monthly P&amp;L tab that shows where the ad budget actually goes. Built for sellers running more than one product and more than one channel.</p>
+          <ul>
+            <li>Unit economics per SKU, with marketplace and payment fees</li>
+            <li>Break-even and target ROAS, maximum CPC</li>
+            <li>Monthly P&amp;L plus a blank template</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener sponsored">See the E-commerce Profit Calculator ($7) →</a>
+            <span class="promo__price">$7</span>
+          </div>
+          <p class="promo__note">The browser calculator stays free. Fee rates in this guide are the published rates as of December 2026; check your own settlement reports for the exact amounts.</p>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>Sources and dates checked</h2>
+          <ol>
+            <li>Amazon — <a href="https://sell.amazon.com/pricing" target="_blank" rel="noopener nofollow">Standard selling fees</a> (referral fee by category, $0.30 minimum, $39.99 Professional plan), checked 2026-12-16.</li>
+            <li>Amazon Ads — <a href="https://advertising.amazon.com/solutions/products/sponsored-products" target="_blank" rel="noopener nofollow">Sponsored Products</a> (the ad product whose ACOS this guide converts to a break-even), checked 2026-12-16.</li>
+            <li>Google Ads Help — <a href="https://support.google.com/google-ads/answer/14093" target="_blank" rel="noopener nofollow">Return on ad spend (ROAS)</a> (definition of ROAS as revenue ÷ spend), checked 2026-12-16.</li>
+            <li>Shopify — <a href="https://www.shopify.com/blog/roas" target="_blank" rel="noopener nofollow">What is ROAS</a> and <a href="https://help.shopify.com/en/manual/orders/analytics" target="_blank" rel="noopener nofollow">Analytics</a> (how order revenue and payment fees are reported), checked 2026-12-16.</li>
+            <li>Worked examples were computed with this site's unit-economics model, which applies each platform's published fees to one order at a time.</li>
+          </ol>
+          <p class="small mt-10">Fee amounts are USD. Referral percentages, FBA fees and payment processing vary by category, size tier and country, and all platforms can change them; your settlement report is the authority.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>Disclosure</b> · This article is general information, not accounting, tax or business advice. It links to a digital product sold by this site's owner, and a purchase generates revenue for the site. Fees and rates change; verify them in your own seller or payment account.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>Copy link</button></span>
+          <span>First published 2026-12-16 · Last updated 2026-12-16</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="Contents">
+        <div class="toc__k">Contents</div>
+        <ol>
+          <li><a href="#illusion">ROAS is not profit</a></li>
+          <li><a href="#margins">Gross vs contribution</a></li>
+          <li><a href="#formula">Break-even ROAS formula</a></li>
+          <li><a href="#shopify">Worked example: $65 order</a></li>
+          <li><a href="#ladder">ROAS and ad share</a></li>
+          <li><a href="#amazon">Amazon and ACOS</a></li>
+          <li><a href="#thin">The fantasy ROAS</a></li>
+          <li><a href="#hidden">Hidden costs</a></li>
+          <li><a href="#lies">Three ways it lies</a></li>
+          <li><a href="#routine">Monthly routine</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>Read 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>Read next</h2>
+      <div class="related__grid">
+        <a href="../etsy-seller-fees/">
+          <span class="related__tag">E-commerce</span>
+          <div class="related__title">Etsy seller fees and net profit margin (2026)</div>
+          <div class="related__desc">The fee stack behind the contribution margin in this guide.</div>
+        </a>
+        <a href="../rental-property-net-yield/">
+          <span class="related__tag">Real estate</span>
+          <div class="related__title">Net yield, cash-on-cash and leveraged ROE</div>
+          <div class="related__desc">The same return math, applied to a duplex and a mortgage.</div>
+        </a>
+        <a href="https://newn8402-wq.github.io/ecommerce-margin.html">
+          <span class="related__tag">Tool</span>
+          <div class="related__title">Free margin &amp; break-even ROAS calculator</div>
+          <div class="related__desc">Price, cost, fees in — contribution and break-even out.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">Money math for freelancers, sellers and creators — with the numbers shown.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="../index.html">Guides</a>
+        <a href="../about.html">Editorial policy</a>
+        <a href="../privacy.html">Privacy &amp; ads</a>
+        <a href="https://newn8402-wq.github.io/">Free calculators</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+      </div>
+      <small>Every figure here is a model, not a promise. Business, tax and investment decisions remain yours.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
