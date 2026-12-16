@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko" data-tool="margin" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스마트스토어·쿠팡 광고 돌리기 전 꼭 계산해야 할 손익분기 ROAS 공식 | CalcKit Guides</title>
+<meta name="description" content="ROAS 300%가 남는 장사인지 아닌지는 공헌이익이 결정합니다. 손익분기 ROAS 공식(판매가÷공헌이익)과 스마트스토어·쿠팡 수수료 구조, 허용 CPC 계산까지 사례로 정리했습니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/guides/breakeven-roas/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="임동영">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="광고 켜기 전에 계산할 것: 손익분기 ROAS 공식">
+<meta property="og:description" content="공헌이익 → 손익분기 ROAS → 실제 ROAS. 스마트스토어·쿠팡 셀러용 사례 3개.">
+<meta property="og:url" content="https://newn8402-wq.github.io/guides/breakeven-roas/">
+<meta property="og:image" content="https://newn8402-wq.github.io/guides/assets/og/og-roas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="손익분기 ROAS 공식 — 광고 켜기 전에 계산할 숫자">
+<meta property="article:published_time" content="2026-12-16T09:20:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T09:20:00+09:00">
+<meta property="article:section" content="이커머스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="손익분기 ROAS 공식 — 광고 전에 이 숫자부터">
+<meta name="twitter:description" content="판매가÷공헌이익. 이 배수보다 ROAS가 낮으면 광고는 손해입니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/guides/assets/og/og-roas.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "스마트스토어·쿠팡 광고 돌리기 전 꼭 계산해야 할 손익분기 ROAS 공식",
+  "description": "공헌이익으로 손익분기 ROAS를 구하고, 실제 ROAS와 비교해 광고 손익을 판단하는 방법. 스마트스토어·쿠팡 수수료 구조와 사례 3개를 포함합니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-16T09:20:00+09:00",
+  "dateModified": "2026-12-16T09:20:00+09:00",
+  "articleSection": "이커머스",
+  "keywords": "손익분기 ROAS, ROAS 계산, 스마트스토어 광고, 쿠팡 광고, 공헌이익, 마진 계산",
+  "author": { "@type": "Person", "name": "임동영", "url": "https://newn8402-wq.github.io/guides/about.html" },
+  "publisher": { "@type": "Organization", "name": "CalcKit Guides", "url": "https://newn8402-wq.github.io/guides/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://newn8402-wq.github.io/guides/breakeven-roas/" },
+  "image": "https://newn8402-wq.github.io/guides/assets/og/og-roas.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ROAS가 높으면 무조건 남는 건가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. ROAS는 매출을 광고비로 나눈 값이라 원가·수수료·배송비를 보지 않습니다. 마진이 얇은 상품은 ROAS가 500%여도 손해일 수 있습니다. 판매가를 공헌이익으로 나눈 손익분기 ROAS보다 실제 ROAS가 높아야 광고로 이익이 납니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 ROAS는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "판매가 ÷ 공헌이익입니다. 공헌이익은 판매가에서 매입원가·셀러 부담 배송비·플랫폼 수수료를 뺀 금액입니다. 공헌이익률이 50%라면 손익분기 ROAS는 2.0배(200%), 공헌이익률이 15%라면 6.7배(667%)가 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "플랫폼 수수료는 얼마로 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "추정값이 아니라 정산 내역의 실제 요율을 넣어야 합니다. 스마트스토어는 판매수수료와 네이버페이 주문관리수수료가 따로 붙고, 쿠팡은 카테고리별 판매수수료가 부가세 별도로 표기됩니다. 카테고리와 매출 등급, 유입 경로에 따라 달라지므로 판매자센터에서 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세를 포함해 계산해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "부가세는 셀러의 수익이 아니라 맡아 두는 돈이므로, 정확히 하려면 판매가에서 부가세를 뺀 공급가액으로 계산해야 합니다. 다만 광고비 역시 부가세 포함으로 집행되므로 양쪽을 같은 기준으로 맞추는 것이 핵심입니다. 기준을 섞으면 마진이 실제보다 커 보입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "허용 CPC는 어떻게 구하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공헌이익에 전환율을 곱합니다. 공헌이익 15,209원, 전환율 2%라면 클릭당 304원까지는 광고비를 써도 본전입니다. 목표 이익을 남기려면 (공헌이익 − 목표 이익) × 전환율로 계산합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html" aria-label="CalcKit Guides 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">실무 가이드</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">가이드</a>
+      <a href="https://newn8402-wq.github.io/freelancer-tax.html">세금 계산기</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">마진 계산기</a>
+      <a href="https://newn8402-wq.github.io/threads-counter.html">스레드 카운터</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="위치">
+      <ol>
+        <li><a href="../index.html">가이드</a></li>
+        <li>이커머스</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">이커머스 · 광고 손익</span>
+      <h1>스마트스토어·쿠팡 광고 돌리기 전 꼭 계산해야 할 <em>손익분기 ROAS</em> 공식</h1>
+      <p class="article-head__lead">광고 관리 화면의 ROAS는 <strong>매출을 광고비로 나눈 값</strong>일 뿐입니다. 원가·수수료·배송비는 보지 않습니다. 그래서 ROAS 400%가 적자일 수 있습니다. 이 글은 광고를 켜기 전에 계산해야 하는 <strong>공헌이익 → 손익분기 ROAS → 허용 CPC</strong> 세 단계를 사례로 정리합니다.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>2026년 12월 16일 발행</span>
+        <span>읽는 시간 약 10분</span>
+        <span>요율 기준일 2026-12-16</span>
+        <span>임동영</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">3줄 요약</span>
+      <ul>
+        <li><strong>손익분기 ROAS = 판매가 ÷ 공헌이익</strong>. 공헌이익은 판매가에서 원가·배송비·수수료를 뺀 금액입니다.</li>
+        <li>실제 ROAS가 이 배수보다 <strong>낮으면 광고는 손해</strong>입니다. 300%라는 숫자 자체는 아무 의미가 없습니다.</li>
+        <li>같은 29,900원 상품도 공헌이익률이 50.9%면 손익분기 ROAS는 <strong>1.97배</strong>, 공헌이익률이 14.8%면 <strong>6.75배</strong>입니다.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="illusion">1. “ROAS 300%”가 착시인 이유</h2>
+        <p>ROAS(Return on Ad Spend)는 <strong>광고비 1원으로 만든 매출</strong>입니다. 100만원을 쓰고 300만원을 팔았으면 ROAS 300%입니다. 여기엔 원가도, 플랫폼 수수료도, 택배비도 들어 있지 않습니다. 매출이지 이윤이 아닙니다.</p>
+        <p>그래서 마진이 다른 두 상품의 ROAS를 나란히 놓고 “어느 광고가 잘 됐나”를 비교하면 틀립니다. <strong>비교해야 하는 것은 “내 상품의 손익분기 ROAS 대비 실제 ROAS”</strong>입니다.</p>
+
+        <h2 id="contribution">2. 1단계 — 공헌이익 구하기</h2>
+        <pre><code>공헌이익 = 판매가 − 매입원가 − 셀러 부담 배송비 − 플랫폼 수수료
+공헌이익률 = 공헌이익 ÷ 판매가</code></pre>
+        <p>공헌이익(contribution margin)은 <strong>한 개를 팔았을 때 광고비를 대기 전에 남는 돈</strong>입니다. 광고비는 여기서 나옵니다. 공헌이익이 0이면 광고를 아무리 잘해도 남는 게 없습니다.</p>
+
+        <h3 id="fees">플랫폼 수수료는 어디까지 넣어야 하나</h3>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 1. 스마트스토어·쿠팡 수수료 구조 (2026년 12월 확인)</caption>
+            <thead><tr><th>플랫폼</th><th>항목</th><th>대략의 범위</th><th>부가세</th></tr></thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">스마트스토어</td>
+                <td>판매수수료</td>
+                <td>네이버 쇼핑·플러스스토어 유입 2.73%, 판매자 마케팅 링크 유입 0.91%</td>
+                <td>별도</td>
+              </tr>
+              <tr>
+                <td>네이버페이 주문관리수수료</td>
+                <td>매출 등급별 1.98% ~ 3.63%</td>
+                <td>포함</td>
+              </tr>
+              <tr>
+                <td rowspan="2">쿠팡 마켓플레이스</td>
+                <td>판매수수료</td>
+                <td>카테고리별 4% ~ 10.9% (최종 결제가 기준)</td>
+                <td>별도</td>
+              </tr>
+              <tr>
+                <td>판매자 서비스 이용료</td>
+                <td>월 55,000원 (배송비 제외 월 매출 100만원 이상, 가전·디지털은 기준 상향)</td>
+                <td>포함</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>두 가지를 주의하세요. 첫째, <strong>쿠팡 요율은 부가세 별도</strong>로 표기됩니다. 10.5%면 실제로는 11.55%가 빠집니다. 둘째, 스마트스토어는 <strong>유입 경로</strong>에 따라 판매수수료가 달라집니다. 그래서 “수수료 몇 %”라고 한 숫자만 넣으면 정산과 어긋납니다.</p>
+        <p>광고로 유입된 주문은 대개 쇼핑 검색·마케팅 링크 경로로 떨어지므로, 광고 손익을 볼 때는 <strong>광고 유입 기준 요율</strong>을 넣는 것이 맞습니다. 정확한 값은 스마트스토어센터 정산관리, 쿠팡 WING 수수료 안내에서 확인하세요.</p>
+
+        <h2 id="breakeven">3. 2단계 — 손익분기 ROAS 구하기</h2>
+        <p>광고비가 공헌이익과 같아지는 지점이 손익분기입니다. 그때의 매출 ÷ 광고비가 손익분기 ROAS입니다.</p>
+        <pre><code>손익분기 ROAS = 판매가 ÷ 공헌이익 = 1 ÷ 공헌이익률</code></pre>
+        <p>공헌이익률 50% → 2.0배(200%). 공헌이익률 15% → 6.7배(667%). <strong>마진이 얇을수록 요구 ROAS가 급격히 올라갑니다.</strong> 여기가 대부분의 셀러가 놓치는 지점입니다.</p>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 2. 공헌이익률에 따른 손익분기 ROAS</caption>
+            <thead><tr><th class="num">공헌이익률</th><th class="num">손익분기 ROAS</th><th>의미</th></tr></thead>
+            <tbody>
+              <tr><td class="num">60%</td><td class="num">1.67배</td><td>ROAS 167%면 본전</td></tr>
+              <tr><td class="num">50%</td><td class="num">2.00배</td><td>ROAS 200%면 본전</td></tr>
+              <tr><td class="num">40%</td><td class="num">2.50배</td><td>ROAS 250%면 본전</td></tr>
+              <tr><td class="num">30%</td><td class="num">3.33배</td><td>ROAS 333%면 본전</td></tr>
+              <tr><td class="num">20%</td><td class="num">5.00배</td><td>ROAS 500%면 본전</td></tr>
+              <tr><td class="num">15%</td><td class="num">6.67배</td><td>ROAS 667%면 본전</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="cases">4. 사례 3개로 확인</h2>
+
+        <h3 id="case-1">사례 1 — 29,900원, 수수료 9%, 광고비율 10%</h3>
+        <div class="example">
+          <div class="example__head">사례 1. 공헌이익과 손익분기 ROAS</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">판매가</span><span class="row__v">29,900원</span></div>
+              <div class="row"><span class="row__k">매입원가</span><span class="row__v">−9,000원</span></div>
+              <div class="row"><span class="row__k">셀러 부담 배송비</span><span class="row__v">−3,000원</span></div>
+              <div class="row"><span class="row__k">수수료 9% (플랫폼 6% + 결제 3%)</span><span class="row__v">−2,691원</span></div>
+              <div class="row row--total"><span class="row__k">공헌이익 (50.9%)</span><span class="row__v">15,209원</span></div>
+              <div class="row"><span class="row__k">손익분기 ROAS</span><span class="row__v">1.97배 (196.6%)</span></div>
+              <div class="row"><span class="row__k">광고비 10% = 2,990원일 때 순이익</span><span class="row__v">12,219원 (40.9%)</span></div>
+              <div class="row"><span class="row__k">이때 실제 ROAS</span><span class="row__v">10.0배 (1,000%)</span></div>
+            </div>
+          </div>
+        </div>
+        <p>이 상품은 <strong>ROAS가 197%만 넘으면 광고가 본전</strong>입니다. 실제 ROAS가 1,000%라면 광고는 충분히 남는 장사입니다. 판매가 대비 광고비를 10%로 잡았을 때 순이익 12,219원, 순이익률 40.9%입니다.</p>
+
+        <h3 id="case-2">사례 2 — 39,900원, 쿠팡 패션 10.5%(VAT 별도), 광고 15%</h3>
+        <p>수수료를 부가세 포함 11.55%로 넣으면 4,608원이 빠지고 공헌이익은 17,292원(43.3%)입니다. 손익분기 ROAS는 <strong>2.31배</strong>. 광고비를 15%(5,985원) 쓰면 순이익 11,307원(28.3%), 광고비를 25%(9,975원)로 늘리면 순이익 7,317원(18.3%)으로 떨어집니다.</p>
+        <p>중요한 것은 <strong>광고를 늘려도 손해는 아니지만 남는 돈이 줄어든다</strong>는 점입니다. 매출을 키우는 구간과 이익을 키우는 구간이 다릅니다. 아래처럼 실제 ROAS와 손익분기 ROAS를 함께 놓고 보세요.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>광고비율</th><th class="num">광고비</th><th class="num">실제 ROAS</th><th class="num">손익분기 ROAS</th><th class="num">순이익</th><th class="num">순이익률</th></tr></thead>
+            <tbody>
+              <tr><td>15%</td><td class="num">5,985원</td><td class="num">6.67배</td><td class="num">2.31배</td><td class="num">11,307원</td><td class="num">28.3%</td></tr>
+              <tr><td>25%</td><td class="num">9,975원</td><td class="num">4.00배</td><td class="num">2.31배</td><td class="num">7,317원</td><td class="num">18.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="case-3">사례 3 — 12,900원 저마진 상품, 광고 20%: 적자</h3>
+        <p>판매가 12,900원, 원가 7,000원, 배송 2,500원, 수수료 11.55%(1,490원)라면 공헌이익은 <strong>1,910원(14.8%)</strong>뿐입니다. 손익분기 ROAS는 <strong>6.75배</strong>입니다. 광고비를 20%(2,580원) 쓰면 실제 ROAS는 5.0배 — <em>광고 화면에서는 “ROAS 500%”로 보이지만 670원 적자</em>입니다.</p>
+        <div class="callout callout--danger">
+          <span class="callout__k">이게 함정입니다</span>
+          ROAS 500%는 셀러 커뮤니티에서 “좋은 수치”로 통합니다. 하지만 공헌이익률 15% 상품에서는 <strong>적자</strong>입니다. 광고를 켜기 전에 내 상품의 손익분기 ROAS를 먼저 계산해야 하는 이유가 이것입니다.
+        </div>
+
+        <h2 id="cpc">5. 3단계 — 허용 CPC와 목표 마진 가격</h2>
+        <p>광고는 결국 클릭 단가로 집행됩니다. 클릭당 얼마까지 쓸 수 있는지 알아야 입찰가를 정할 수 있습니다.</p>
+        <pre><code>허용 CPC = 공헌이익 × 전환율
+목표 이익을 남기는 CPC = (공헌이익 − 목표 이익) × 전환율</code></pre>
+        <p>사례 1에서 전환율이 2%라면 허용 CPC는 15,209 × 0.02 = <strong>304원</strong>입니다. 클릭당 300원이 넘으면 팔수록 손해입니다. 사례 3(공헌이익 1,910원)에 같은 전환율 2%를 적용하면 허용 CPC는 <strong>38원</strong>입니다. 이 상품에 클릭 300원짜리 광고를 붙이면 구조적으로 적자입니다.</p>
+        <p>가격을 올리는 방법도 있습니다. 목표 순이익률을 정하면 최소 판매가가 나옵니다.</p>
+        <pre><code>목표 마진 판매가 = (원가 + 배송비) ÷ (1 − 수수료율 − 광고비율 − 목표마진)</code></pre>
+        <p>원가 9,000원 + 배송 3,000원, 수수료 9%, 광고 10%, 목표 마진 20%라면 12,000 ÷ 0.61 = 19,672원, 100원 단위로 올리면 <strong>19,700원</strong>입니다. 지금 판매가가 이보다 높다면 목표 마진을 이미 넘고 있다는 뜻입니다.</p>
+
+        <div class="toolbox">
+          <span class="toolbox__k">계산기</span>
+          <h3>판매가·원가만 넣으면 손익분기 ROAS와 허용 CPC가 나옵니다</h3>
+          <p>CalcKit 마진 계산기는 공헌이익, 순이익, 손익분기 ROAS, 목표 마진 판매가, 할인 시나리오를 한 화면에서 보여 줍니다. 입력값은 브라우저에서만 계산됩니다.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/ecommerce-margin.html">무료 마진·ROAS 계산기 열기 →</a>
+        </div>
+
+        <h2 id="mistakes">6. 자주 하는 실수 4가지</h2>
+        <ol>
+          <li><strong>부가세를 수익으로 착각</strong> — 결제 금액에는 부가세 10%가 들어 있습니다. 정확히 하려면 공급가액 기준으로 계산하고, 광고비도 같은 기준(부가세 포함/제외)으로 맞추세요.</li>
+          <li><strong>광고 매출의 자연 매출 섞임</strong> — 광고를 본 사람이 나중에 검색으로 사면 광고 성과로 잡히기도 합니다. ROAS는 “광고 덕분에 늘어난 매출”이 아니라 “광고를 켠 동안의 매출”로 읽어야 합니다. 증분을 보려면 광고 끈 기간과 비교하세요.</li>
+          <li><strong>반품·취소를 빼지 않음</strong> — 반품률 10%면 실효 매출이 10% 줄어듭니다. 반품 배송비까지 셀러 부담이면 공헌이익이 더 줄어듭니다.</li>
+          <li><strong>고정비를 잊음</strong> — 쿠팡 월 서비스 이용료 55,000원, 창고비, 인건비는 건당 공헌이익에 안 들어 있습니다. 월 단위로 따로 나눠 보세요.</li>
+        </ol>
+
+        <h2 id="faq">7. 자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>ROAS가 높으면 무조건 남는 건가요?</summary>
+            <p>아닙니다. ROAS는 매출을 광고비로 나눈 값이라 원가·수수료·배송비를 보지 않습니다. 마진이 얇은 상품은 ROAS가 500%여도 손해일 수 있습니다. 판매가를 공헌이익으로 나눈 손익분기 ROAS보다 실제 ROAS가 높아야 광고로 이익이 납니다.</p>
+          </details>
+          <details>
+            <summary>손익분기 ROAS는 어떻게 계산하나요?</summary>
+            <p>판매가 ÷ 공헌이익입니다. 공헌이익은 판매가에서 매입원가·셀러 부담 배송비·플랫폼 수수료를 뺀 금액입니다. 공헌이익률이 50%라면 손익분기 ROAS는 2.0배(200%), 공헌이익률이 15%라면 6.7배(667%)가 됩니다.</p>
+          </details>
+          <details>
+            <summary>플랫폼 수수료는 얼마로 넣어야 하나요?</summary>
+            <p>추정값이 아니라 정산 내역의 실제 요율을 넣어야 합니다. 스마트스토어는 판매수수료와 네이버페이 주문관리수수료가 따로 붙고, 쿠팡은 카테고리별 판매수수료가 부가세 별도로 표기됩니다. 카테고리와 매출 등급, 유입 경로에 따라 달라지므로 판매자센터에서 확인하세요.</p>
+          </details>
+          <details>
+            <summary>부가세를 포함해 계산해도 되나요?</summary>
+            <p>부가세는 셀러의 수익이 아니라 맡아 두는 돈이므로, 정확히 하려면 판매가에서 부가세를 뺀 공급가액으로 계산해야 합니다. 다만 광고비 역시 부가세 포함으로 집행되므로 양쪽을 같은 기준으로 맞추는 것이 핵심입니다. 기준을 섞으면 마진이 실제보다 커 보입니다.</p>
+          </details>
+          <details>
+            <summary>허용 CPC는 어떻게 구하나요?</summary>
+            <p>공헌이익에 전환율을 곱합니다. 공헌이익 15,209원, 전환율 2%라면 클릭당 304원까지는 광고비를 써도 본전입니다. 목표 이익을 남기려면 (공헌이익 − 목표 이익) × 전환율로 계산합니다.</p>
+          </details>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">함께 쓰는 도구</span>
+          <h3>E-commerce Profit Calculator — 상품별 마진·ROAS·월 손익 (Excel)</h3>
+          <p>SKU별 원가·수수료·광고비를 넣으면 공헌이익, 손익분기 ROAS, 목표 마진 판매가, 월 손익이 자동으로 정리됩니다. 광고를 켜기 전 “이 상품에 얼마까지 쓸 수 있는지”를 표로 확인하세요.</p>
+          <ul>
+            <li>상품별 단위 경제성 시트 + 월 손익 시트</li>
+            <li>광고비율·할인 시나리오 자동 계산</li>
+            <li>한국어판 + 영문판 + 빈 양식</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener sponsored">E-commerce Profit Calculator 보기 ($7) →</a>
+            <span class="promo__price">$7</span>
+          </div>
+          <p class="promo__note">계산기는 계속 무료입니다. 이 글의 수수료 범위는 2026년 12월 확인 기준이며, 실제 정산은 판매자센터 내역이 우선합니다.</p>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>출처 및 확인일</h2>
+          <ol>
+            <li>쿠팡 판매 수수료 안내(카테고리별 4~10.9%, 부가세 별도, 월 이용료) — <a href="https://marketplace.coupang.com/guide-blog/guide-news6" target="_blank" rel="noopener nofollow">쿠팡 마켓플레이스 가이드</a>, 카테고리별 요율표 <a href="https://cloud.mkt.coupang.com/Fee-Table?rf=MARKETPLACE" target="_blank" rel="noopener nofollow">쿠팡 수수료표</a></li>
+            <li>스마트스토어 판매수수료·주문관리수수료 구조(2025-06-02 개편, 2025-10-01 인하) — 네이버 스마트스토어센터 공지 기준 정리: <a href="https://sellermoim.com/post/5373" target="_blank" rel="noopener nofollow">셀러모임 수수료 비교</a> (2026-11-21)</li>
+            <li>요율·정산 확인 경로 — 스마트스토어센터 정산관리, 쿠팡 WING 수수료 안내</li>
+            <li>공헌이익·손익분기 ROAS 계산식 — <a href="https://newn8402-wq.github.io/ecommerce-margin.html">CalcKit 마진 계산기</a> 및 동일 모델의 엑셀 템플릿</li>
+          </ol>
+          <p class="small mt-10">플랫폼 요율은 카테고리·등급·유입 경로·프로모션에 따라 달라집니다. 이 글의 범위는 참고값이며, 실제 정산 금액이 우선합니다.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>고지</b> · 이 글은 일반 정보 제공을 위한 것이며 회계·세무 자문이 아닙니다. 자사 디지털 상품 링크가 포함되어 있고, 구매 시 사이트 운영자에게 수익이 발생합니다. 수수료율은 플랫폼 정책에 따라 바뀌므로 판매자센터 공지를 확인하세요.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>링크 복사</button></span>
+          <span>최초 발행 2026-12-16 · 최종 수정 2026-12-16</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="목차">
+        <div class="toc__k">목차</div>
+        <ol>
+          <li><a href="#illusion">ROAS 300%의 착시</a></li>
+          <li><a href="#contribution">1단계 공헌이익</a></li>
+          <li><a href="#breakeven">2단계 손익분기 ROAS</a></li>
+          <li><a href="#cases">사례 3개</a></li>
+          <li><a href="#cpc">3단계 허용 CPC</a></li>
+          <li><a href="#mistakes">자주 하는 실수</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>읽은 분량 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="related__grid">
+        <a href="../rental-net-yield/">
+          <span class="related__tag">부동산</span>
+          <div class="related__title">임대수익률 착시 피하는 법 — 실질 순수익률 계산</div>
+          <div class="related__desc">대출·공실·취득세를 빼면 6%가 1.7%가 됩니다.</div>
+        </a>
+        <a href="../freelancer-3-3-withholding/">
+          <span class="related__tag">세금</span>
+          <div class="related__title">프리랜서 3.3% 원천징수, 환급 vs 추가 납부</div>
+          <div class="related__desc">광고로 번 돈의 세금까지 계산하는 방법.</div>
+        </a>
+        <a href="https://newn8402-wq.github.io/ecommerce-margin.html">
+          <span class="related__tag">도구</span>
+          <div class="related__title">무료 마진·손익분기 ROAS 계산기</div>
+          <div class="related__desc">판매가·원가·수수료만 넣으면 바로 나옵니다.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">프리랜서·셀러·크리에이터의 돈 계산을 숫자로 정리하는 실무 가이드.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="../index.html">가이드</a>
+        <a href="../about.html">편집 정책</a>
+        <a href="../privacy.html">개인정보·광고 고지</a>
+        <a href="https://newn8402-wq.github.io/">무료 계산기</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">스토어</a>
+      </div>
+      <small>세무·법률·투자 판단의 최종 책임은 이용자에게 있습니다. 이 사이트의 글은 참고용 정보이며 개별 자문이 아닙니다.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
