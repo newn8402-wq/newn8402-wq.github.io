@@ -1,0 +1,5 @@
+# CalcKit — free calculators for freelancers and sellers
+User-agent: *
+Allow: /
+
+Sitemap: https://newn8402-wq.github.io/sitemap.xml
