@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko" data-tool="rental" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오피스텔·상가 임대수익률 착시 피하는 법: 대출·공실·취득세 뺀 실질 순수익률 계산 | CalcKit Guides</title>
+<meta name="description" content="표면 수익률 6%가 실질 1.7%로 줄어드는 이유. 취득세 4.6%, 공실, 관리·수선비, 대출이자를 반영한 실질 순수익률 계산식과 상가·오피스텔 사례를 정리했습니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/guides/rental-net-yield/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="임동영">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="임대수익률 착시 — 6%가 1.7%로 줄어드는 이유">
+<meta property="og:description" content="취득세·공실·대출이자를 뺀 실질 순수익률 계산식과 상가·오피스텔 사례.">
+<meta property="og:url" content="https://newn8402-wq.github.io/guides/rental-net-yield/">
+<meta property="og:image" content="https://newn8402-wq.github.io/guides/assets/og/og-rental.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오피스텔·상가 실질 순수익률 계산">
+<meta property="article:published_time" content="2026-12-16T09:30:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T09:30:00+09:00">
+<meta property="article:section" content="부동산">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="임대수익률 착시 — 실질 순수익률 계산법">
+<meta name="twitter:description" content="대출·공실·취득세를 빼면 6%가 1.7%가 됩니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/guides/assets/og/og-rental.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "오피스텔·상가 임대수익률 착시 피하는 법: 대출·공실·취득세 뺀 실질 순수익률 계산",
+  "description": "취득세 4.6%, 공실, 관리·수선비, 대출이자를 반영한 실질 순수익률 계산식과 상가·오피스텔 사례. 표면 수익률과의 차이를 숫자로 보여 줍니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-16T09:30:00+09:00",
+  "dateModified": "2026-12-16T09:30:00+09:00",
+  "articleSection": "부동산",
+  "keywords": "임대수익률, 실질 수익률, 오피스텔 수익률, 상가 수익률, 취득세 4.6%, 공실률, 레버리지",
+  "author": { "@type": "Person", "name": "임동영", "url": "https://newn8402-wq.github.io/guides/about.html" },
+  "publisher": { "@type": "Organization", "name": "CalcKit Guides", "url": "https://newn8402-wq.github.io/guides/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://newn8402-wq.github.io/guides/rental-net-yield/" },
+  "image": "https://newn8402-wq.github.io/guides/assets/og/og-rental.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "임대수익률은 매입가로 나누나요, 투자금으로 나누나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "매입가로 나눈 값은 표면 수익률입니다. 실제 의사결정에는 취득세·법무·중개 비용을 더한 총투자금, 또는 대출을 뺀 자기자본으로 나눈 값을 봐야 합니다. 같은 임대료라도 분모가 달라지면 수익률이 1~2%포인트 벌어집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "오피스텔 취득세는 왜 4.6%인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "오피스텔은 건축물대장상 업무시설이라 지방세법 제11조 제1항 제7호 나목의 4%가 적용됩니다. 여기에 지방교육세 0.4%와 농어촌특별세 0.2%가 붙어 합계 4.6%입니다. 주거용으로 쓰더라도 취득 시점에는 대장 기준이라 4.6%이고, 전용 85㎡ 이하 농특세 면제도 적용되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "공실은 어떻게 반영해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연간 예상 공실 개월 수만큼 임대료를 빼고, 그 기간의 관리비·재산세는 임대인 부담으로 더해야 합니다. 상가·오피스텔은 세입자 교체에 2~3개월이 걸리는 경우가 흔하므로, 최소 1개월은 기본으로 넣고 계산하는 편이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "대출을 쓰면 수익률이 올라가나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대출 금리가 자산의 순수익률보다 낮을 때만 올라갑니다. 반대라면 레버리지가 수익률을 깎습니다. 예를 들어 무대출 수익률이 4.29%인데 대출 이자가 4.5%라면, 빌린 돈으로 산 부분에서 손실이 나 자기자본 수익률이 4.00%로 내려갑니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "임대소득 세금도 수익률에 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "넣는 것이 정확합니다. 주택임대소득은 연 2,000만원 이하이면 14% 분리과세를 선택할 수 있고, 상가 임대소득은 사업소득으로 종합과세됩니다. 세후 수익률까지 보려면 예상 세금을 비용에 포함하거나, 순수익에서 세금을 뺀 값을 따로 표시하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html" aria-label="CalcKit Guides 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">실무 가이드</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">가이드</a>
+      <a href="https://newn8402-wq.github.io/freelancer-tax.html">세금 계산기</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">마진 계산기</a>
+      <a href="https://newn8402-wq.github.io/threads-counter.html">스레드 카운터</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="위치">
+      <ol>
+        <li><a href="../index.html">가이드</a></li>
+        <li>부동산</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">부동산 · 임대수익</span>
+      <h1>오피스텔·상가 임대수익률 착시 피하는 법: <em>대출·공실·취득세</em> 뺀 실질 순수익률 계산</h1>
+      <p class="article-head__lead">중개사가 말하는 “수익률 6%”는 대개 <strong>연 임대료 ÷ 매입가</strong>입니다. 취득세, 공실, 수선비, 대출이자는 빠져 있습니다. 이 글은 그 숫자가 <strong>4%대, 심하면 1%대로 줄어드는 과정</strong>을 사례로 보여 주고, 매수 전에 확인할 계산식과 체크리스트를 정리합니다.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>2026년 12월 16일 발행</span>
+        <span>읽는 시간 약 11분</span>
+        <span>법령 기준일 2026-12-16</span>
+        <span>임동영</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">3줄 요약</span>
+      <ul>
+        <li>표면 수익률은 <strong>연 임대료 ÷ 매입가</strong>. 실질 수익률은 <strong>(연 임대료 − 공실 − 운영비 − 이자) ÷ 자기자본</strong>입니다.</li>
+        <li>상가·오피스텔 취득세는 <strong>4.6%</strong>(취득세 4% + 지방교육세 0.4% + 농특세 0.2%)입니다. 5억원이면 2,300만원이 매입가 위에 더 붙습니다.</li>
+        <li>사례에서 표면 6.00%였던 상가가 실질 <strong>4.00%</strong>, 오피스텔은 표면 4.20%가 실질 <strong>3.13%</strong>가 됩니다. 대출 이자가 자산 수익률보다 높으면 레버리지는 수익률을 깎습니다.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="three-traps">1. 표면 수익률이 틀리는 세 가지 지점</h2>
+        <p>임대수익률 계산은 분자와 분모를 무엇으로 잡느냐의 문제입니다. 대부분의 광고는 <strong>가장 커 보이는 분자</strong>(월세 × 12)와 <strong>가장 작아 보이는 분모</strong>(매입가)를 씁니다.</p>
+        <ol>
+          <li><strong>분모가 작다</strong> — 취득세·법무·중개 비용이 빠져 있습니다. 상가·오피스텔은 매입가의 4.6%+α가 취득 단계에서 나갑니다.</li>
+          <li><strong>분자가 크다</strong> — 12개월 내내 만실이라고 가정합니다. 실제로는 세입자가 나가면 몇 달간 임대료가 0이 되고, 그동안 관리비·재산세는 임대인이 냅니다.</li>
+          <li><strong>비용이 없다</strong> — 수선비, 보험, 재산세, 대출이자, 임대소득세가 모두 사라집니다. 이자와 세금은 임대 사업에서 가장 큰 지출입니다.</li>
+        </ol>
+
+        <h2 id="acquisition">2. 취득세 4.6% — 오피스텔도 상가와 같습니다</h2>
+        <p>2026년 현행 지방세법 기준으로, 주택이 아닌 부동산을 매매로 취득하면 취득세율은 4%입니다(지방세법 제11조 제1항 제7호 나목). 여기에 지방교육세 0.4%와 농어촌특별세 0.2%가 붙어 <strong>합계 4.6%</strong>입니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 1. 상가·오피스텔 취득세 구조</caption>
+            <thead><tr><th>세목</th><th class="num">세율</th><th>계산 근거</th></tr></thead>
+            <tbody>
+              <tr><td>취득세</td><td class="num">4%</td><td>지방세법 §11①7나목</td></tr>
+              <tr><td>지방교육세</td><td class="num">0.4%</td><td>(4% − 중과기준세율 2%) × 20% — 지방세법 §151①</td></tr>
+              <tr><td>농어촌특별세</td><td class="num">0.2%</td><td>표준세율 2%로 산출한 취득세액의 10% — 농특세법 §5①6</td></tr>
+              <tr><td><strong>합계</strong></td><td class="num"><strong>4.6%</strong></td><td>매입가 5억원 → <strong>2,300만원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>여기서 자주 틀리는 부분이 오피스텔입니다. 오피스텔은 건축물대장상 <strong>업무시설</strong>이라, 실제로 살아도 취득세는 주택 세율(1~3%)이 아니라 4.6%입니다. 전용 85㎡ 이하 주택에 적용되는 농어촌특별세 면제도 오피스텔에는 없습니다. 반대로 주거용으로 재산세가 과세되는 오피스텔은 <strong>나중에 주택을 살 때 주택 수에 포함</strong>될 수 있습니다(지방세법 §13의3④, 시가표준액 1억원 이하 등은 제외).</p>
+        <div class="callout">
+          <span class="callout__k">매수 전 확인</span>
+          취득세율은 매매가에 그대로 곱해지는 비용입니다. 5억원 상가를 사면 <strong>2,300만원이 첫날 사라집니다.</strong> 이걸 분모에 넣지 않으면 수익률이 0.3%포인트쯤 부풀려집니다. 금액이 클수록 차이도 커집니다.
+        </div>
+
+        <h2 id="formula">3. 실질 순수익률 계산식</h2>
+        <pre><code>① 총투자금 = 매입가 + 취득세 + 법무·중개·기타 비용
+② 자기자본 = 총투자금 − 대출금
+③ 실효 임대료 = 연 임대료 − 공실 손실 (+ 보증금 운용수익)
+④ 운영비 = 재산세 + 관리비(임대인 부담) + 수선비 + 보험
+⑤ 순수익 = 실효 임대료 − 운영비 − 대출이자
+⑥ 실질 순수익률 = ⑤ ÷ ②   (자기자본 기준)
+    자산 수익률    = ⑤ ÷ ①   (레버리지 효과 제외)</code></pre>
+        <p>분모를 무엇으로 잡을지가 핵심입니다. <strong>자기자본 기준</strong>은 “내 돈이 얼마나 벌었나”, <strong>총투자금 기준</strong>은 “이 자산 자체가 얼마나 버나”를 보여 줍니다. 둘을 같이 보면 레버리지가 수익률을 올렸는지 깎았는지 알 수 있습니다.</p>
+
+        <h2 id="shop-case">4. 사례 ① 상가 5억원, 월세 250만원, 대출 3억원</h2>
+        <div class="example">
+          <div class="example__head">상가 · 표면 6.00% → 실질 4.00%</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">매입가</span><span class="row__v">500,000,000원</span></div>
+              <div class="row"><span class="row__k">취득세 4.6%</span><span class="row__v">23,000,000원</span></div>
+              <div class="row"><span class="row__k">법무·중개 등</span><span class="row__v">2,000,000원</span></div>
+              <div class="row row--total"><span class="row__k">총투자금</span><span class="row__v">525,000,000원</span></div>
+              <div class="row"><span class="row__k">대출 3억원 (금리 4.5%)</span><span class="row__v">연 이자 13,500,000원</span></div>
+              <div class="row"><span class="row__k">자기자본</span><span class="row__v">225,000,000원</span></div>
+              <div class="row"><span class="row__k">연 임대료 (월 250만 × 12)</span><span class="row__v">30,000,000원</span></div>
+              <div class="row"><span class="row__k">공실 1개월 반영</span><span class="row__v">27,500,000원</span></div>
+              <div class="row"><span class="row__k">재산세</span><span class="row__v">−1,800,000원</span></div>
+              <div class="row"><span class="row__k">수선·관리(임대인 부담)</span><span class="row__v">−3,000,000원</span></div>
+              <div class="row"><span class="row__k">보험</span><span class="row__v">−200,000원</span></div>
+              <div class="row"><span class="row__k">대출이자</span><span class="row__v">−13,500,000원</span></div>
+              <div class="row row--total"><span class="row__k">연 순수익</span><span class="row__v">9,000,000원</span></div>
+              <div class="row"><span class="row__k">표면 수익률 (연 임대료 ÷ 매입가)</span><span class="row__v">6.00%</span></div>
+              <div class="row"><span class="row__k">자산 수익률 (순수익 ÷ 총투자금)</span><span class="row__v">1.71%</span></div>
+              <div class="row row--total"><span class="row__k">실질 순수익률 (순수익 ÷ 자기자본)</span><span class="row__v">4.00%</span></div>
+            </div>
+          </div>
+        </div>
+        <p>같은 물건을 <strong>대출 없이 샀다면</strong> 순수익은 22,500,000원, 총투자금 525,000,000원 대비 <strong>4.29%</strong>입니다. 즉 이 조건에서 대출은 수익률을 4.29% → 4.00%로 <em>낮췄습니다</em>. 이유는 단순합니다. 대출 금리 4.5%가 자산 수익률 4.29%보다 높기 때문입니다.</p>
+
+        <h2 id="office-case">5. 사례 ② 오피스텔 2억원, 월세 70만원, 무대출</h2>
+        <div class="example">
+          <div class="example__head">오피스텔 · 표면 4.20% → 실질 3.13%</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">매입가</span><span class="row__v">200,000,000원</span></div>
+              <div class="row"><span class="row__k">취득세 4.6%</span><span class="row__v">9,200,000원</span></div>
+              <div class="row"><span class="row__k">법무·중개 등</span><span class="row__v">1,800,000원</span></div>
+              <div class="row row--total"><span class="row__k">총투자금 = 자기자본</span><span class="row__v">211,000,000원</span></div>
+              <div class="row"><span class="row__k">연 임대료 (월 70만 × 12)</span><span class="row__v">8,400,000원</span></div>
+              <div class="row"><span class="row__k">공실 1개월 반영</span><span class="row__v">7,700,000원</span></div>
+              <div class="row"><span class="row__k">재산세·수선·보험</span><span class="row__v">−1,100,000원</span></div>
+              <div class="row row--total"><span class="row__k">연 순수익</span><span class="row__v">6,600,000원</span></div>
+              <div class="row"><span class="row__k">표면 수익률</span><span class="row__v">4.20%</span></div>
+              <div class="row row--total"><span class="row__k">실질 순수익률</span><span class="row__v">3.13%</span></div>
+            </div>
+          </div>
+        </div>
+        <p>표면 4.20%와 실질 3.13%의 차이 1.07%포인트는 대부분 취득 비용(1,100만원)과 공실 한 달에서 나옵니다. 여기에 임대소득세까지 넣으면 3% 아래로 내려갑니다.</p>
+
+        <h2 id="leverage">6. 레버리지의 역설 — 이자율과 자산 수익률을 비교하세요</h2>
+        <p>부동산 수익률 계산에서 가장 많이 나오는 오해가 “대출을 쓰면 수익률이 올라간다”입니다. 정확한 규칙은 이렇습니다.</p>
+        <ul>
+          <li><strong>대출금리 &lt; 자산 수익률</strong> → 자기자본 수익률이 올라갑니다(정의의 레버리지).</li>
+          <li><strong>대출금리 &gt; 자산 수익률</strong> → 자기자본 수익률이 내려갑니다(역의 레버리지).</li>
+        </ul>
+        <p>위 상가 사례가 두 번째입니다. 4.5% 이자로 4.29%짜리 자산을 사면, 빌린 부분에서는 0.21%포인트씩 손실이 납니다. 여기에 취득세·공실·수선이 붙으면 격차는 더 벌어집니다. <strong>대출을 검토할 때는 “이 물건의 무대출 수익률”과 “대출 금리”를 나란히 놓고 보세요.</strong></p>
+        <div class="callout callout--warn">
+          <span class="callout__k">금리 변동 리스크</span>
+          변동금리 대출은 금리가 1%포인트 오르면 3억원 기준 연 300만원이 추가로 나갑니다. 위 사례의 순수익 900만원이 600만원으로 줄고, 실질 수익률은 4.00% → 2.67%가 됩니다. <strong>금리 +1~2%포인트 시나리오를 항상 함께 계산</strong>하세요.
+        </div>
+
+        <h2 id="tax">7. 세금까지 넣으면</h2>
+        <p>임대소득은 종류에 따라 과세 방식이 다릅니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 2. 임대소득 과세 구조 (2026년 기준)</caption>
+            <thead><tr><th>구분</th><th>과세 방식</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>주택임대 (총수입 2,000만원 이하)</td>
+                <td>종합과세 또는 <strong>14% 분리과세</strong> 선택</td>
+                <td>미등록 50% 경비·200만원 공제, 등록 60%·400만원 공제. 지방소득세 포함 실효 15.4%</td>
+              </tr>
+              <tr>
+                <td>주택임대 (2,000만원 초과)</td>
+                <td>종합과세 (6~45%)</td>
+                <td>다른 소득과 합산</td>
+              </tr>
+              <tr>
+                <td>상가·오피스텔 임대</td>
+                <td>사업소득 → 종합과세</td>
+                <td>5월 종합소득세 신고. 필요경비·공제 반영</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>상가 사례의 순수익 900만원은 세전 금액입니다. 다른 소득과 합산해 15% 구간에 들어간다면 지방소득세 포함 100만원 안팎이 더 나갈 수 있습니다. 그러면 세후 실질 수익률은 4.00%에서 <strong>3.5% 안팎</strong>으로 내려갑니다. 세금은 <a href="../freelancer-3-3-withholding/">종합소득세 계산 글</a>의 구조와 같으니 함께 보세요.</p>
+
+        <h2 id="checklist">8. 매수 전 체크리스트 8개</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>확인 항목</th><th>왜 중요한가</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td>취득세·법무·중개 비용을 총투자금에 넣었다</td><td>4.6%+α가 분모를 키웁니다</td></tr>
+              <tr><td class="num">2</td><td>주변 공실률과 평균 공실 기간을 확인했다</td><td>세입자 교체 2~3개월이 흔합니다</td></tr>
+              <tr><td class="num">3</td><td>현 임차인의 임대료가 시세인지 확인했다</td><td>재계약 때 조정됩니다</td></tr>
+              <tr><td class="num">4</td><td>관리비 중 임대인 부담 항목을 확인했다</td><td>공용부 전기·청소·경비</td></tr>
+              <tr><td class="num">5</td><td>노후 설비(냉난방·승강기·배관) 수선 이력을 봤다</td><td>한 번에 수천만원이 나갑니다</td></tr>
+              <tr><td class="num">6</td><td>대출 금리와 무대출 수익률을 비교했다</td><td>역의 레버리지 판단</td></tr>
+              <tr><td class="num">7</td><td>금리 +1~2%포인트 시나리오를 계산했다</td><td>변동금리 대비</td></tr>
+              <tr><td class="num">8</td><td>임대소득세(분리과세·종합과세)를 반영했다</td><td>세후 수익률이 실제 수익</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">9. 자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>임대수익률은 매입가로 나누나요, 투자금으로 나누나요?</summary>
+            <p>매입가로 나눈 값은 표면 수익률입니다. 실제 의사결정에는 취득세·법무·중개 비용을 더한 총투자금, 또는 대출을 뺀 자기자본으로 나눈 값을 봐야 합니다. 같은 임대료라도 분모가 달라지면 수익률이 1~2%포인트 벌어집니다.</p>
+          </details>
+          <details>
+            <summary>오피스텔 취득세는 왜 4.6%인가요?</summary>
+            <p>오피스텔은 건축물대장상 업무시설이라 지방세법 제11조 제1항 제7호 나목의 4%가 적용됩니다. 여기에 지방교육세 0.4%와 농어촌특별세 0.2%가 붙어 합계 4.6%입니다. 주거용으로 쓰더라도 취득 시점에는 대장 기준이라 4.6%이고, 전용 85㎡ 이하 농특세 면제도 적용되지 않습니다.</p>
+          </details>
+          <details>
+            <summary>공실은 어떻게 반영해야 하나요?</summary>
+            <p>연간 예상 공실 개월 수만큼 임대료를 빼고, 그 기간의 관리비·재산세는 임대인 부담으로 더해야 합니다. 상가·오피스텔은 세입자 교체에 2~3개월이 걸리는 경우가 흔하므로, 최소 1개월은 기본으로 넣고 계산하는 편이 안전합니다.</p>
+          </details>
+          <details>
+            <summary>대출을 쓰면 수익률이 올라가나요?</summary>
+            <p>대출 금리가 자산의 순수익률보다 낮을 때만 올라갑니다. 반대라면 레버리지가 수익률을 깎습니다. 예를 들어 무대출 수익률이 4.29%인데 대출 이자가 4.5%라면, 빌린 돈으로 산 부분에서 손실이 나 자기자본 수익률이 4.00%로 내려갑니다.</p>
+          </details>
+          <details>
+            <summary>임대소득 세금도 수익률에 넣어야 하나요?</summary>
+            <p>넣는 것이 정확합니다. 주택임대소득은 연 2,000만원 이하이면 14% 분리과세를 선택할 수 있고, 상가 임대소득은 사업소득으로 종합과세됩니다. 세후 수익률까지 보려면 예상 세금을 비용에 포함하거나, 순수익에서 세금을 뺀 값을 따로 표시하세요.</p>
+          </details>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">함께 쓰는 도구</span>
+          <h3>Rental Property ROI Calculator — 순수익률·레버리지·현금흐름 (Excel)</h3>
+          <p>매입가·대출·공실·운영비를 넣으면 표면 수익률과 실질 순수익률, 자기자본 수익률(ROE), 손익분기 임대료까지 한 번에 계산됩니다. 금리 시나리오와 공실 시나리오를 나란히 비교할 수 있습니다.</p>
+          <ul>
+            <li>취득 비용 포함 총투자금 자동 계산</li>
+            <li>대출 조건별 현금흐름·ROE 비교</li>
+            <li>한국어판 + 영문판 + 빈 양식</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/rental-property-roi-calculator" target="_blank" rel="noopener sponsored">Rental Property ROI 보기 ($9) →</a>
+            <span class="promo__price">$9</span>
+          </div>
+          <p class="promo__note">이 글은 계산 방법 안내이며 투자 권유가 아닙니다. 세율·요율은 개별 물건과 지자체 기준에 따라 달라질 수 있습니다.</p>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>출처 및 확인일</h2>
+          <ol>
+            <li>지방세법 제11조 제1항 제7호 나목·제8호, 제151조 제1항 — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?ancYnChk=&amp;chrClsCd=010202&amp;lsJoLnkSeq=1031174823" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>농어촌특별세법 제5조 제1항 제6호·제4조 제11호</li>
+            <li>지방세법 제13조의3 제4호, 시행령 제28조의4 제6항(주택 수 산입·제외) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>주택임대소득 분리과세 14%·필요경비율·공제, 신고 안내 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7684&amp;mi=2253" target="_blank" rel="noopener nofollow">국세청</a></li>
+            <li>취득세 신고·납부 및 실제 세액 확인 — <a href="https://www.wetax.go.kr" target="_blank" rel="noopener nofollow">위택스</a></li>
+          </ol>
+          <p class="small mt-10">법령·세율은 2026년 12월 16일 확인 기준입니다. 개별 물건의 취득세·재산세는 지자체 감정·과세 기준에 따라 달라지므로 위택스에서 모의계산 후 계약하세요.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>고지</b> · 이 글은 일반 정보 제공을 위한 것이며 투자·세무 자문이 아닙니다. 자사 디지털 상품 링크가 포함되어 있고, 구매 시 사이트 운영자에게 수익이 발생합니다. 수익률은 가정에 따른 추정치이며 미래 수익을 보장하지 않습니다.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>링크 복사</button></span>
+          <span>최초 발행 2026-12-16 · 최종 수정 2026-12-16</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="목차">
+        <div class="toc__k">목차</div>
+        <ol>
+          <li><a href="#three-traps">표면 수익률의 함정</a></li>
+          <li><a href="#acquisition">취득세 4.6%</a></li>
+          <li><a href="#formula">실질 순수익률 계산식</a></li>
+          <li><a href="#shop-case">사례 ① 상가</a></li>
+          <li><a href="#office-case">사례 ② 오피스텔</a></li>
+          <li><a href="#leverage">레버리지의 역설</a></li>
+          <li><a href="#tax">세금까지 넣으면</a></li>
+          <li><a href="#checklist">체크리스트 8개</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>읽은 분량 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="related__grid">
+        <a href="../breakeven-roas/">
+          <span class="related__tag">이커머스</span>
+          <div class="related__title">광고 전에 계산할 손익분기 ROAS 공식</div>
+          <div class="related__desc">같은 “수익률 착시”가 광고에서도 일어납니다.</div>
+        </a>
+        <a href="../freelancer-3-3-withholding/">
+          <span class="related__tag">세금</span>
+          <div class="related__title">프리랜서 3.3% 원천징수, 환급 vs 추가 납부</div>
+          <div class="related__desc">임대소득과 사업소득이 합산되는 구조.</div>
+        </a>
+        <a href="../index.html">
+          <span class="related__tag">전체</span>
+          <div class="related__title">CalcKit Guides 전체 목차</div>
+          <div class="related__desc">돈 계산이 걸린 결정을 숫자로 정리한 가이드 모음.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">프리랜서·셀러·크리에이터의 돈 계산을 숫자로 정리하는 실무 가이드.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="../index.html">가이드</a>
+        <a href="../about.html">편집 정책</a>
+        <a href="../privacy.html">개인정보·광고 고지</a>
+        <a href="https://newn8402-wq.github.io/">무료 계산기</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">스토어</a>
+      </div>
+      <small>세무·법률·투자 판단의 최종 책임은 이용자에게 있습니다. 이 사이트의 글은 참고용 정보이며 개별 자문이 아닙니다.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
