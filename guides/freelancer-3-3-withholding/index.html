@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko" data-tool="tax" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프리랜서 3.3% 원천징수, 종합소득세 때 환급받는 경우 vs 더 내는 경우 (2026 계산 기준) | CalcKit Guides</title>
+<meta name="description" content="3.3% 원천징수는 미리 낸 세금입니다. 5월 종합소득세에서 환급이 나오는 조건과 추가 납부가 나오는 조건을 2026년 귀속 세율·공제 기준으로 사례 5개와 함께 계산했습니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/guides/freelancer-3-3-withholding/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="임동영">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="프리랜서 3.3%, 환급받는 경우 vs 더 내는 경우">
+<meta property="og:description" content="환급과 추가 납부를 가르는 두 숫자, 2026년 귀속 세율 기준 사례 5개로 확인하세요.">
+<meta property="og:url" content="https://newn8402-wq.github.io/guides/freelancer-3-3-withholding/">
+<meta property="og:image" content="https://newn8402-wq.github.io/guides/assets/og/og-tax.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="프리랜서 3.3% 원천징수 환급 vs 추가 납부">
+<meta property="article:published_time" content="2026-12-16T09:10:00+09:00">
+<meta property="article:modified_time" content="2026-12-16T09:10:00+09:00">
+<meta property="article:section" content="세금">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="프리랜서 3.3% 원천징수, 환급 vs 추가 납부 (2026)">
+<meta name="twitter:description" content="총 예상 세금과 기납부 3.3%만 비교하면 답이 나옵니다. 사례 5개 포함.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/guides/assets/og/og-tax.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "프리랜서 3.3% 원천징수, 종합소득세 때 환급받는 경우 vs 더 내는 경우 (2026 계산 기준)",
+  "description": "3.3% 원천징수의 구조와 5월 종합소득세에서 환급이 발생하는 조건, 추가 납부가 발생하는 조건을 2026년 귀속 기본세율과 사례 5개로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-16T09:10:00+09:00",
+  "dateModified": "2026-12-16T09:10:00+09:00",
+  "articleSection": "세금",
+  "keywords": "3.3% 원천징수, 종합소득세 환급, 프리랜서 세금, 사업소득, 단순경비율, 2026 종합소득세",
+  "author": { "@type": "Person", "name": "임동영", "url": "https://newn8402-wq.github.io/guides/about.html" },
+  "publisher": { "@type": "Organization", "name": "CalcKit Guides", "url": "https://newn8402-wq.github.io/guides/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://newn8402-wq.github.io/guides/freelancer-3-3-withholding/" },
+  "image": "https://newn8402-wq.github.io/guides/assets/og/og-tax.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "3.3%를 뗐는데 왜 5월에 또 세금을 내나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 매출 전체에 붙는 '미리 내는 세금'이고, 종합소득세는 매출에서 경비와 공제를 뺀 과세표준에 6~45% 누진세율을 적용해 계산합니다. 매출 대비 실제 소득이 크면 3.3%보다 최종 세금이 커져 차액을 더 내게 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "환급은 언제 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총 예상 세금(소득세+지방소득세)보다 기납부한 3.3%가 많을 때 차액이 환급됩니다. 매출이 작거나, 경비율이 높거나, 노란우산공제 같은 소득공제가 클수록 환급 가능성이 커집니다. 5월 신고 후 보통 2~3주 안에 지급됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "경비율은 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "장부를 쓰지 않고 추계로 신고하면 업종별 단순경비율 또는 기준경비율이 적용됩니다. 어느 쪽이 적용되는지는 업종과 직전 연도 수입금액에 따라 달라지므로, 국세청 홈택스의 업종별 경비율 조회로 본인 업종 기준을 먼저 확인해야 합니다. 장부를 쓰면 실제 경비를 인정받을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "11월에 중간예납을 내면 5월 환급이 줄어드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "중간예납한 세액도 기납부세액에 포함되므로 5월에 낼 세금이 줄거나 환급이 늘어납니다. 다만 11월에 목돈이 나가기 때문에 연간 현금 흐름에서는 미리 낸 셈이 됩니다. 중간예납 대상 여부는 직전 연도 결정세액과 이미 낸 원천징수세액으로 판단합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "원천징수되지 않은 수입도 신고해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer",
+        "text": "네. 해외 플랫폼 정산금, 현금 계약, 3.3%를 떼지 않은 지급분도 모두 사업소득에 포함해 신고해야 합니다. 원천징수가 없다는 것은 세금이 없다는 뜻이 아니라, 미리 낸 세금이 없다는 뜻입니다. 이 수입이 많을수록 5월에 추가로 낼 세금이 커집니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html" aria-label="CalcKit Guides 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">실무 가이드</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">가이드</a>
+      <a href="https://newn8402-wq.github.io/freelancer-tax.html">세금 계산기</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">마진 계산기</a>
+      <a href="https://newn8402-wq.github.io/threads-counter.html">스레드 카운터</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="위치">
+      <ol>
+        <li><a href="../index.html">가이드</a></li>
+        <li>프리랜서 세금</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">세금 · 3.3% 원천징수</span>
+      <h1>프리랜서 3.3% 원천징수, 종합소득세 때 <em>환급받는 경우</em> vs <em>더 내는 경우</em></h1>
+      <p class="article-head__lead">3.3%는 세금이 아니라 <strong>세금의 선납금</strong>입니다. 그래서 5월에 정산하면 돌려받기도 하고, 더 내기도 합니다. 이 글은 2026년 귀속 기본세율과 공제 기준으로, 환급과 추가 납부를 가르는 <strong>딱 두 숫자</strong>와 사례 5개를 정리합니다.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>2026년 12월 16일 발행</span>
+        <span>읽는 시간 약 12분</span>
+        <span>2026년 귀속 기준</span>
+        <span>임동영</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">3줄 요약</span>
+      <ul>
+        <li>비교할 것은 하나입니다. <strong>총 예상 세금</strong>(소득세+지방소득세) vs <strong>기납부 3.3%</strong>. 앞이 크면 추가 납부, 뒤가 크면 환급입니다.</li>
+        <li>환급은 “매출에 비해 실제 소득이 작을 때”, 추가 납부는 “매출에 비해 실제 소득이 클 때” 나옵니다. 경비율과 공제가 그 차이를 만듭니다.</li>
+        <li>연 매출 3,000만원·경비율 60%라면 예상 세금 693,000원, 기납부 990,000원 → <strong>환급 297,000원</strong>입니다. 같은 계산으로 매출 6,000만원·경비율 40%는 <strong>추가 납부 2,326,500원</strong>이 됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="two-numbers">1. 환급과 추가 납부를 가르는 두 숫자</h2>
+        <p>5월 종합소득세 신고는 결국 두 숫자를 비교하는 일입니다.</p>
+        <pre><code>① 총 예상 세금 = 결정세액(소득세) + 개인지방소득세(결정세액의 10%)
+② 기납부세액    = 한 해 동안 떼인 3.3% (+ 중간예납한 세금)
+③ 정산          = ① − ②   →  플러스면 추가 납부, 마이너스면 환급</code></pre>
+        <p>여기서 많은 분이 ②를 “내가 낸 세금”으로 착각합니다. 정확히는 <strong>미리 낸 세금</strong>입니다. 실제 세금은 ①이고, ②는 그중 일부를 미리 낸 것에 불과합니다. 그래서 3.3%를 뗐다는 사실만으로 “세금을 다 냈다”고 볼 수 없습니다.</p>
+
+        <h2 id="what-is-33">2. 3.3%는 어디서 나온 숫자인가</h2>
+        <p>3.3%는 두 세목의 합입니다.</p>
+        <ul>
+          <li><strong>소득세 3%</strong> — 소득세법 제129조 제1항 제3호(원천징수대상 사업소득)</li>
+          <li><strong>개인지방소득세 0.3%</strong> — 소득세의 10%. 지방세법 제103조의13 제1항</li>
+        </ul>
+        <p>원천징수 대상이 되는 소득은 <strong>부가가치세가 면세되는 인적용역</strong>입니다(소득세법 시행령 제184조 제1항이 부가가치세법 제26조 제1항 제5호·제15호 용역을 가리킵니다). 디자인, 번역, 원고, 강의, 촬영, 개발 외주처럼 <em>사람의 재능을 제공하는 일</em>이 여기에 해당합니다. 반대로 상대가 부가가치세 과세사업자로서 세금계산서를 발행하면 3.3%를 떼지 않고 부가세 10%를 더해 지급합니다. 이 구분은 <a href="../creator-sponsorship-tax/">협찬 원고료 글</a>에서 더 자세히 다룹니다.</p>
+        <p>또 하나. 원천징수는 <strong>돈을 주는 쪽이 사업자·법인일 때</strong> 발생합니다(시행령 제184조 제3항). 개인 고객에게서 받은 용역비는 아무도 떼 주지 않습니다. 이 수입은 5월에 스스로 신고해야 하고, 미리 낸 세금이 없으니 추가 납부로 이어지기 쉽습니다.</p>
+
+        <h2 id="calc-order">3. 5월에 계산되는 순서 (2026년 귀속)</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 1. 사업소득 종합소득세 계산 흐름</caption>
+            <thead><tr><th>단계</th><th>계산</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>연 매출(공급가액) 합계</td><td>부가세 신고분과 무관하게 수입 기준</td></tr>
+              <tr><td>2</td><td>− 경비</td><td>장부 또는 업종별 경비율</td></tr>
+              <tr><td>3</td><td>= 사업소득</td><td>매출 − 경비</td></tr>
+              <tr><td>4</td><td>− 종합소득공제</td><td>기본공제·노란우산·연금계좌 등</td></tr>
+              <tr><td>5</td><td>= 과세표준</td><td>세율이 붙는 기준 금액</td></tr>
+              <tr><td>6</td><td>× 세율 − 누진공제</td><td>6~45% 8구간</td></tr>
+              <tr><td>7</td><td>− 세액공제</td><td>표준세액공제 7만원 등</td></tr>
+              <tr><td>8</td><td>= 결정세액 → +10% 지방소득세</td><td>총 예상 세금</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>2026년 귀속 기본세율은 소득세법 제55조 제1항의 8구간입니다. 국세청이 안내하는 표와 금액이 같습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 2. 2026년 귀속 종합소득세 기본세율</caption>
+            <thead><tr><th>과세표준</th><th class="num">세율</th><th class="num">누진공제</th></tr></thead>
+            <tbody>
+              <tr><td>1,400만원 이하</td><td class="num">6%</td><td class="num">0원</td></tr>
+              <tr><td>1,400만원 초과 ~ 5,000만원 이하</td><td class="num">15%</td><td class="num">1,260,000원</td></tr>
+              <tr><td>5,000만원 초과 ~ 8,800만원 이하</td><td class="num">24%</td><td class="num">5,760,000원</td></tr>
+              <tr><td>8,800만원 초과 ~ 1억 5,000만원 이하</td><td class="num">35%</td><td class="num">15,440,000원</td></tr>
+              <tr><td>1억 5,000만원 초과 ~ 3억원 이하</td><td class="num">38%</td><td class="num">19,940,000원</td></tr>
+              <tr><td>3억원 초과 ~ 5억원 이하</td><td class="num">40%</td><td class="num">25,940,000원</td></tr>
+              <tr><td>5억원 초과 ~ 10억원 이하</td><td class="num">42%</td><td class="num">35,940,000원</td></tr>
+              <tr><td>10억원 초과</td><td class="num">45%</td><td class="num">65,940,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <span class="callout__k">계산 기준을 밝혀 둡니다</span>
+          이 글의 사례는 모두 <strong>종합소득공제 150만원(1인 기본공제), 세액공제 0원, 다른 소득 없음, 2026년 귀속</strong>을 가정합니다. 공제가 늘면 세금이 줄고 환급이 커지므로, 실제 금액은 본인 공제 내역에 따라 달라집니다.
+        </div>
+
+        <div class="toolbox">
+          <span class="toolbox__k">계산기</span>
+          <h3>매출·경비율만 넣으면 환급/추가 납부가 바로 나옵니다</h3>
+          <p>CalcKit 종합소득세 계산기는 2026년 귀속 8구간 세율과 지방소득세를 반영합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/freelancer-tax.html">무료 세금 계산기 열기 →</a>
+        </div>
+
+        <h2 id="refund-cases">4. 환급이 나오는 경우 5가지</h2>
+        <p>구조는 단순합니다. <strong>3.3%는 매출 전체에 붙고, 실제 세금은 소득(매출−경비−공제)에 붙습니다.</strong> 그래서 매출 대비 실제 소득이 작을수록 환급이 커집니다.</p>
+        <ol>
+          <li><strong>경비율이 높은 업종·장부 신고자</strong> — 매출 3,000만원에 경비 60%면 실제 소득은 1,200만원입니다.</li>
+          <li><strong>매출이 작다</strong> — 과세표준이 1,400만원 이하 6% 구간에 머물면 3.3%보다 낮은 세율이 적용됩니다.</li>
+          <li><strong>소득공제가 크다</strong> — 노란우산공제(연 최대 500만원), 연금계좌 납입, 인적공제·의료비·교육비 등이 늘면 과세표준이 내려갑니다.</li>
+          <li><strong>원천징수는 됐지만 소득이 적은 달이 많다</strong> — 3.3%는 지급 건별로 붙기 때문에, 큰 계약 1건이 끝나고 나머지 기간 수입이 없어도 이미 낸 세금은 남아 있습니다.</li>
+          <li><strong>세액공제·감면이 있다</strong> — 표준세액공제(7만원), 중소기업 취업자 감면 등 해당 요건이 있으면 결정세액이 줄어듭니다.</li>
+        </ol>
+
+        <h2 id="pay-cases">5. 더 내는 경우 5가지</h2>
+        <ol>
+          <li><strong>경비율이 낮다</strong> — 실제로 쓴 경비가 적거나, 장부 없이 낮은 단순경비율이 적용될 때.</li>
+          <li><strong>소득 구간이 올라갔다</strong> — 과세표준이 1,400만원을 넘어 15%·24% 구간에 들어가면 3.3%보다 세율이 높아집니다.</li>
+          <li><strong>다른 소득과 합산된다</strong> — 근로소득, 임대소득, 이자·배당이 함께 있으면 누진세율이 올라갑니다.</li>
+          <li><strong>3.3%를 떼지 않은 수입이 많다</strong> — 해외 플랫폼 정산금, 개인 고객 결제, 현금 계약. 미리 낸 세금이 없는 만큼 5월에 몰립니다.</li>
+          <li><strong>원천징수영수증을 빠뜨렸다</strong> — 기납부세액을 적게 신고하면 실제보다 많이 낼 수 있습니다. 홈택스의 지급명세서 조회로 먼저 확인하세요.</li>
+        </ol>
+
+        <h2 id="cases">6. 사례로 보면 (2026년 귀속)</h2>
+        <p>아래 사례는 모두 공제 150만원·세액공제 0원 가정입니다. 3.3%는 매출 기준으로 계산했습니다.</p>
+
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 3. 사례 5개 한눈에 비교</caption>
+            <thead>
+              <tr><th>사례</th><th class="num">연 매출</th><th class="num">경비율</th><th class="num">과세표준</th><th class="num">총 예상 세금</th><th class="num">기납부 3.3%</th><th class="num">정산</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A · 안정형 프리랜서</td><td class="num">30,000,000</td><td class="num">60%</td><td class="num">10,500,000</td>
+                <td class="num">693,000</td><td class="num">990,000</td><td class="num neg">환급 297,000</td>
+              </tr>
+              <tr>
+                <td>B · 성장한 외주 개발자</td><td class="num">60,000,000</td><td class="num">40%</td><td class="num">34,500,000</td>
+                <td class="num">4,306,500</td><td class="num">1,980,000</td><td class="num">추가 2,326,500</td>
+              </tr>
+              <tr>
+                <td>C · 부업 프리랜서</td><td class="num">20,000,000</td><td class="num">50%</td><td class="num">8,500,000</td>
+                <td class="num">561,000</td><td class="num">660,000</td><td class="num neg">환급 99,000</td>
+              </tr>
+              <tr>
+                <td>D · 1인 사업자</td><td class="num">100,000,000</td><td class="num">30%</td><td class="num">68,500,000</td>
+                <td class="num">11,748,000</td><td class="num">3,300,000</td><td class="num">추가 8,448,000</td>
+              </tr>
+              <tr>
+                <td>E · 경비가 많은 강사</td><td class="num">50,000,000</td><td class="num">70%</td><td class="num">13,500,000</td>
+                <td class="num">891,000</td><td class="num">1,650,000</td><td class="num neg">환급 759,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="case-a">사례 A — 연 매출 3,000만원, 경비율 60%: 환급 297,000원</h3>
+        <div class="example">
+          <div class="example__head">A. 계산 과정</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">연 매출</span><span class="row__v">30,000,000원</span></div>
+              <div class="row"><span class="row__k">경비 (60%)</span><span class="row__v">18,000,000원</span></div>
+              <div class="row"><span class="row__k">사업소득</span><span class="row__v">12,000,000원</span></div>
+              <div class="row"><span class="row__k">종합소득공제</span><span class="row__v">1,500,000원</span></div>
+              <div class="row"><span class="row__k">과세표준</span><span class="row__v">10,500,000원</span></div>
+              <div class="row"><span class="row__k">산출세액 (6%, 누진공제 0)</span><span class="row__v">630,000원</span></div>
+              <div class="row"><span class="row__k">지방소득세 (10%)</span><span class="row__v">63,000원</span></div>
+              <div class="row row--total"><span class="row__k">총 예상 세금</span><span class="row__v">693,000원</span></div>
+              <div class="row"><span class="row__k">기납부 3.3%</span><span class="row__v">990,000원</span></div>
+              <div class="row row--total"><span class="row__k">정산 결과</span><span class="row__v is-neg">환급 297,000원</span></div>
+            </div>
+          </div>
+        </div>
+        <p>3.3%로 낸 990,000원이 실제 세금 693,000원보다 많습니다. 차액 297,000원을 돌려받습니다. 매출의 절반 이상을 경비로 인정받는 업종이라면 대개 이 구조입니다.</p>
+
+        <h3 id="case-b">사례 B — 연 매출 6,000만원, 경비율 40%: 추가 납부 2,326,500원</h3>
+        <p>매출이 두 배가 되고 경비율이 40%로 떨어지면 그림이 완전히 바뀝니다. 과세표준 3,450만원은 15% 구간이고, 총 예상 세금은 4,306,500원입니다. 기납부는 1,980,000원이니 <strong>2,326,500원을 더 내야</strong> 합니다. “작년엔 환급이었는데”라는 말이 나오는 전형적인 지점입니다.</p>
+
+        <h3 id="case-d">사례 D — 연 매출 1억원, 경비율 30%: 추가 납부 8,448,000원</h3>
+        <p>과세표준 6,850만원은 24% 구간입니다. 산출세액 10,680,000원 + 지방소득세 1,068,000원 = 11,748,000원, 기납부 3,300,000원 → <strong>추가 납부 8,448,000원</strong>입니다. 이 규모에서 가장 흔한 실수는 <strong>현금을 다 써 버리는 것</strong>입니다. 3.3%만 보고 “세금은 끝났다”고 판단하면 5월에 800만원대 청구서를 받습니다.</p>
+        <p>대응은 간단합니다. 매출의 <strong>10~15%를 세금 통장에 따로 쌓아 두는 것</strong>입니다. 위 사례의 실효 부담률은 매출의 약 11.7%입니다.</p>
+
+        <h3 id="case-e">사례 E — 연 매출 5,000만원, 경비율 70%: 환급 759,000원</h3>
+        <p>매출이 A보다 크지만 경비율이 70%라 과세표준은 1,350만원, 6% 구간입니다. 총 예상 세금 891,000원 < 기납부 1,650,000원 → 환급 759,000원. <strong>매출 크기보다 “남은 소득”이 기준</strong>이라는 점을 보여 주는 사례입니다.</p>
+
+        <div class="callout callout--danger">
+          <span class="callout__k">주의 — 환급이 “이익”은 아닙니다</span>
+          환급은 내 돈을 돌려받는 것입니다. 환급이 크다는 것은 한 해 동안 통장에서 그만큼 많이 빠져나갔다는 뜻이기도 합니다. 현금 흐름을 관리하려면 환급을 기대하기보다 <strong>월별로 예상 세금을 적립</strong>하는 편이 낫습니다.
+        </div>
+
+        <h2 id="now">7. 지금 할 수 있는 4가지</h2>
+        <ol>
+          <li><strong>세금 통장을 분리한다.</strong> 입금액의 10~15%를 자동이체. 사례 D처럼 소득이 커지는 해에 특히 중요합니다.</li>
+          <li><strong>경비 증빙을 남긴다.</strong> 장부를 쓰면 실제 경비를 인정받습니다. 카드·세금계산서·간이영수증을 월 단위로 정리하고, 업무용 결제 수단을 분리하세요.</li>
+          <li><strong>공제 수단을 점검한다.</strong> 노란우산공제(소득 규모별 연 300~500만원), 연금계좌, 기부금. 연말에 몰아서 하면 선택지가 줄어듭니다.</li>
+          <li><strong>11월 중간예납을 확인한다.</strong> 직전 연도 결정세액의 절반에서 이미 낸 원천징수세액을 뺀 금액을 11월에 냅니다. 내면 5월 부담이 줄지만, 11월에 목돈이 나갑니다.</li>
+        </ol>
+
+        <p>5월 신고 전에 준비할 것은 세 가지입니다. ① 홈택스에서 <strong>지급명세서·원천징수영수증 조회</strong>(기납부세액 확인) ② 매출·경비 합계 ③ 공제 증빙. 이 세 가지가 있으면 신고는 30분 안에 끝납니다.</p>
+
+        <h2 id="faq">8. 자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>3.3%를 뗐는데 왜 5월에 또 세금을 내나요?</summary>
+            <p>3.3%는 매출 전체에 붙는 “미리 내는 세금”이고, 종합소득세는 매출에서 경비와 공제를 뺀 과세표준에 6~45% 누진세율을 적용해 계산합니다. 매출 대비 실제 소득이 크면 3.3%보다 최종 세금이 커져 차액을 더 내게 됩니다.</p>
+          </details>
+          <details>
+            <summary>환급은 언제 나오나요?</summary>
+            <p>총 예상 세금(소득세+지방소득세)보다 기납부한 3.3%가 많을 때 차액이 환급됩니다. 매출이 작거나, 경비율이 높거나, 노란우산공제 같은 소득공제가 클수록 환급 가능성이 커집니다. 5월 신고 후 보통 2~3주 안에 지급됩니다.</p>
+          </details>
+          <details>
+            <summary>경비율은 어떻게 정해지나요?</summary>
+            <p>장부를 쓰지 않고 추계로 신고하면 업종별 단순경비율 또는 기준경비율이 적용됩니다. 어느 쪽이 적용되는지는 업종과 직전 연도 수입금액에 따라 달라지므로, 국세청 홈택스의 업종별 경비율 조회로 본인 업종 기준을 먼저 확인해야 합니다. 장부를 쓰면 실제 경비를 인정받을 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>11월에 중간예납을 내면 5월 환급이 줄어드나요?</summary>
+            <p>중간예납한 세액도 기납부세액에 포함되므로 5월에 낼 세금이 줄거나 환급이 늘어납니다. 다만 11월에 목돈이 나가기 때문에 연간 현금 흐름에서는 미리 낸 셈이 됩니다. 중간예납 대상 여부는 직전 연도 결정세액과 이미 낸 원천징수세액으로 판단합니다.</p>
+          </details>
+          <details>
+            <summary>원천징수되지 않은 수입도 신고해야 하나요?</summary>
+            <p>네. 해외 플랫폼 정산금, 현금 계약, 3.3%를 떼지 않은 지급분도 모두 사업소득에 포함해 신고해야 합니다. 원천징수가 없다는 것은 세금이 없다는 뜻이 아니라, 미리 낸 세금이 없다는 뜻입니다. 이 수입이 많을수록 5월에 추가로 낼 세금이 커집니다.</p>
+          </details>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">함께 쓰는 도구</span>
+          <h3>Freelancer Finance OS — 수입·경비·세금 대시보드 (Excel)</h3>
+          <p>월별 수입과 경비를 넣으면 연간 사업소득, 예상 세금, 5월 정산액이 자동으로 계산되는 스프레드시트입니다. 위 사례처럼 “환급인지 추가 납부인지”를 5월 전에 미리 확인할 수 있습니다.</p>
+          <ul>
+            <li>월별 수입·경비·원천징수 기록 시트</li>
+            <li>경비율·공제 시나리오별 예상 세금 비교</li>
+            <li>한국어판 + 영문판 + 빈 양식</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/freelancer-finance-os" target="_blank" rel="noopener sponsored">Freelancer Finance OS 보기 ($9) →</a>
+            <span class="promo__price">$9</span>
+          </div>
+          <p class="promo__note">계산기는 계속 무료입니다. 이 글의 수치는 단순 모델이며, 신고 전 홈택스 모의계산과 대조하세요.</p>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>출처 및 확인일</h2>
+          <ol>
+            <li>소득세법 제55조(세율) — <a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=005500&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>국세청 세율 안내(기본세율표·중간예납) — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&amp;mi=2227" target="_blank" rel="noopener nofollow">nts.go.kr</a></li>
+            <li>원천징수 3%와 지방소득세 0.3%의 근거(소득세법 §127·§129, 지방세법 §103의13) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>원천징수대상 사업소득의 범위(소득세법 시행령 §184) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>종합소득세 신고·납부 기한 및 모의계산 — <a href="https://hometax.go.kr" target="_blank" rel="noopener nofollow">홈택스</a></li>
+          </ol>
+          <p class="small mt-10">세율·공제 금액은 2026년 12월 16일 확인 기준(2026년 귀속)입니다. 세법 개정 시 <a href="https://newn8402-wq.github.io/freelancer-tax.html">CalcKit 세금 계산기</a>의 세율표도 함께 갱신됩니다.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>고지</b> · 이 글은 일반 정보 제공을 위한 것이며 세무 자문이 아닙니다. 개별 신고는 홈택스, 세무서(국번 없이 126) 또는 세무사와 확인하세요. 자사 디지털 상품 링크가 포함되어 있고, 구매 시 사이트 운영자에게 수익이 발생합니다.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>링크 복사</button></span>
+          <span>최초 발행 2026-12-16 · 최종 수정 2026-12-16</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="목차">
+        <div class="toc__k">목차</div>
+        <ol>
+          <li><a href="#two-numbers">환급·추가납부를 가르는 두 숫자</a></li>
+          <li><a href="#what-is-33">3.3%는 어디서 나오나</a></li>
+          <li><a href="#calc-order">5월 계산 순서</a></li>
+          <li><a href="#refund-cases">환급이 나오는 5가지</a></li>
+          <li><a href="#pay-cases">더 내는 5가지</a></li>
+          <li><a href="#cases">사례 5개</a></li>
+          <li><a href="#now">지금 할 수 있는 4가지</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>읽은 분량 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="related__grid">
+        <a href="../creator-sponsorship-tax/">
+          <span class="related__tag">정산</span>
+          <div class="related__title">협찬 원고료 3.3%와 부가세, 언제 무엇을 떼나</div>
+          <div class="related__desc">사업자등록·과세 유형에 따라 정산 방식이 갈리는 기준.</div>
+        </a>
+        <a href="../ai-basic-act-2026/">
+          <span class="related__tag">법령</span>
+          <div class="related__title">AI 기본법, 1인 개발자도 과태료 대상일까?</div>
+          <div class="related__desc">사전 고지 의무와 500만원 과태료 구조.</div>
+        </a>
+        <a href="https://newn8402-wq.github.io/freelancer-tax.html">
+          <span class="related__tag">도구</span>
+          <div class="related__title">무료 종합소득세·3.3% 계산기</div>
+          <div class="related__desc">매출과 경비율만 넣으면 환급/추가 납부가 바로 나옵니다.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="../index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">프리랜서·셀러·크리에이터의 돈 계산을 숫자로 정리하는 실무 가이드.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="../index.html">가이드</a>
+        <a href="../about.html">편집 정책</a>
+        <a href="../privacy.html">개인정보·광고 고지</a>
+        <a href="https://newn8402-wq.github.io/">무료 계산기</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">스토어</a>
+      </div>
+      <small>세무·법률·투자 판단의 최종 책임은 이용자에게 있습니다. 이 사이트의 글은 참고용 정보이며 개별 자문이 아닙니다.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
