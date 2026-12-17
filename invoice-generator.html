@@ -100,10 +100,10 @@
             </div>
             <div class="input-wrap input-wrap--sm">
               <select id="currencySel" class="select" aria-describedby="currencyHint">
-                <option value="KRW">KRW — 원</option>
-                <option value="USD">USD — 달러</option>
-                <option value="EUR">EUR — 유로</option>
-                <option value="JPY">JPY — 엔</option>
+                <option value="KRW" data-i18n="invoice.cur.krw"></option>
+                <option value="USD" data-i18n="invoice.cur.usd"></option>
+                <option value="EUR" data-i18n="invoice.cur.eur"></option>
+                <option value="JPY" data-i18n="invoice.cur.jpy"></option>
               </select>
             </div>
             <p class="field__hint" id="currencyHint" data-i18n="invoice.currency.hint"></p>
@@ -211,8 +211,8 @@
             <div class="field__label"><label for="taxSel" data-i18n="invoice.tax.label"></label></div>
             <div class="input-wrap input-wrap--sm">
               <select id="taxSel" class="select">
-                <option value="10">부가세 10%</option>
-                <option value="0">부가세 없음 (0%)</option>
+                <option value="10" data-i18n="invoice.taxOption.10"></option>
+                <option value="0" data-i18n="invoice.taxOption.0"></option>
               </select>
             </div>
             <p class="field__hint" data-i18n="invoice.tax.hint"></p>
