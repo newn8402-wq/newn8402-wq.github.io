@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko" data-tool="qr" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR 코드 생성기 — 링크·텍스트 즉시 만들기 (SVG·PNG) | CalcKit</title>
+<meta name="description" content="주소나 텍스트를 넣으면 QR 코드를 바로 만들고 SVG·PNG로 내려받습니다. 만료 없이 영구 사용, 가입 없음, 입력값은 서버로 전송되지 않고 브라우저에서만 생성됩니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/qr-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="QR 코드 생성기 — 링크·텍스트 즉시 만들기">
+<meta property="og:description" content="만료 없는 QR 코드를 무료로. SVG·PNG 다운로드, 오류정정 L~H 선택.">
+<meta property="og:url" content="https://newn8402-wq.github.io/qr-generator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-qr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR 코드 생성기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR 코드 생성기 — 링크·텍스트 즉시 만들기">
+<meta name="twitter:description" content="가입 없이 바로. 만료도, 추적도 없는 QR 코드.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-qr.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QR 코드 생성기 (SVG·PNG)",
+  "url": "https://newn8402-wq.github.io/qr-generator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "주소나 텍스트로 QR 코드를 만들어 SVG·PNG로 내려받는 도구입니다. 만료가 없고 서버 전송도 없습니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body data-page="qr" data-title-key="qr.title" data-desc-key="qr.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+      <a href="vat-unit-calculator.html" data-nav="vat" data-i18n="nav.vat"></a>
+      <a href="ecommerce-margin.html" data-nav="margin" data-i18n="nav.margin"></a>
+      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
+      <a href="threads-counter.html" data-nav="threads" data-i18n="nav.threads"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="qr.kicker"></span>
+      <h1 data-i18n="qr.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="qr.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="qrInputTitle">
+          <h2 class="card__title" id="qrInputTitle"><span class="num">01</span><span data-i18n="qr.input.title"></span></h2>
+          <p class="card__hint" data-i18n="qr.input.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="qrText" data-i18n="qr.text.label"></label>
+              <span class="unit" data-i18n="qr.text.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--area">
+              <textarea id="qrText" rows="3" autocomplete="off" spellcheck="false" aria-describedby="qrTextHint"></textarea>
+            </div>
+            <p class="field__hint" id="qrTextHint" data-i18n="qr.text.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-qr-sample="https://newn8402-wq.github.io/">사이트 주소</button>
+              <button type="button" class="chip" data-qr-sample="mailto:hello@example.com">이메일</button>
+              <button type="button" class="chip" data-qr-sample="tel:+821012345678">전화</button>
+              <button type="button" class="chip" data-qr-sample="안녕하세요! QR 코드 테스트입니다.">텍스트</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span data-i18n="qr.ec.label"></span></div>
+            <div class="seg" id="ecSeg" role="group" aria-label="Error correction">
+              <button type="button" data-ec="L" aria-pressed="false">L</button>
+              <button type="button" data-ec="M" aria-pressed="true">M</button>
+              <button type="button" data-ec="Q" aria-pressed="false">Q</button>
+              <button type="button" data-ec="H" aria-pressed="false">H</button>
+            </div>
+            <p class="field__hint" data-i18n="qr.ec.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="sizeRange" data-i18n="qr.size.label"></label>
+              <span class="unit" id="sizeValue">320px</span>
+            </div>
+            <input class="range" id="sizeRange" type="range" min="160" max="640" step="20" value="320">
+            <p class="field__hint" data-i18n="qr.size.hint"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="card" aria-labelledby="qrPreviewTitle">
+          <h2 class="card__title" id="qrPreviewTitle"><span class="num">02</span><span data-i18n="qr.preview.title"></span></h2>
+          <div class="qr-stage">
+            <div class="qr-frame" id="qrSvg"></div>
+          </div>
+          <div class="notice notice--danger mt-10" id="qrError" hidden></div>
+          <div class="counter-grid" id="qrInfo" hidden>
+            <div class="counter"><div class="counter__k" data-i18n="qr.info.version"></div><div class="counter__v" id="qrInfoVersion">—</div></div>
+            <div class="counter"><div class="counter__k" data-i18n="qr.info.ec"></div><div class="counter__v" id="qrInfoEc">—</div></div>
+            <div class="counter"><div class="counter__k" data-i18n="qr.info.bytes"></div><div class="counter__v" id="qrInfoBytes">—</div></div>
+            <div class="counter"><div class="counter__k" data-i18n="qr.info.mask"></div><div class="counter__v" id="qrInfoMask">—</div></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="pngBtn" data-i18n="qr.btn.png"></button>
+            <button type="button" class="btn" id="svgBtn" data-i18n="qr.btn.svg"></button>
+            <button type="button" class="btn btn--ghost" id="copyBtn" data-i18n="qr.btn.copy"></button>
+          </div>
+          <p class="fineprint mt-10" data-i18n="qr.preview.note"></p>
+        </section>
+
+        <section class="upsell upsell--accent">
+          <div class="upsell__kicker" data-i18n="qr.upsell.kicker"></div>
+          <h3 data-i18n="qr.upsell.title"></h3>
+          <p data-i18n="qr.upsell.desc"></p>
+          <ul>
+            <li data-i18n="qr.upsell.item1"></li>
+            <li data-i18n="qr.upsell.item2"></li>
+            <li data-i18n="qr.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com" target="_blank" rel="noopener"><span data-i18n="qr.upsell.cta"></span> →</a>
+          </div>
+          <p class="upsell__note" data-i18n="qr.upsell.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="tax.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="qr.note.1"></p>
+            <p class="fineprint" data-i18n="qr.note.2"></p>
+            <p class="fineprint" data-i18n="qr.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-qr.js"></script>
+<script src="assets/page-qr.js"></script>
+</body>
+</html>

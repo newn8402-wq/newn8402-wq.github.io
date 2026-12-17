@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>무료 계산기 3종 — 프리랜서 세금·셀러 마진·스레드 글자수 | CalcKit</title>
-<meta name="description" content="프리랜서 3.3% 원천징수·종합소득세, 스마트스토어·쿠팡 마진과 손익분기 ROAS, 스레드 500자 글자수를 무료로 계산하세요. 가입 없이 브라우저에서 바로, 결과는 서버로 전송되지 않습니다.">
+<title>무료 웹 계산기 9종 — 연봉·대출·부가세·인보이스·이미지·QR | CalcKit</title>
+<meta name="description" content="연봉 실수령액, 대출 이자, 부가세·할인, 프리랜서 세금, 셀러 마진, 인보이스·견적서, 이미지 변환, QR 코드, 스레드 글자수까지 9가지 무료 도구. 가입 없이 브라우저에서 바로, 입력값은 서버로 전송되지 않습니다.">
 <link rel="canonical" href="https://newn8402-wq.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CalcKit">
-<meta property="og:title" content="무료 계산기 3종 — 프리랜서 세금·셀러 마진·스레드 글자수">
-<meta property="og:description" content="매달 반복하는 돈 계산 3가지. 가입 없이, 광고 없이, 브라우저에서만 계산합니다.">
+<meta property="og:title" content="무료 웹 도구 9종 — 연봉·대출·부가세·인보이스·이미지·QR">
+<meta property="og:description" content="돈 계산부터 서류·이미지까지 9가지. 가입 없이, 광고 없이, 브라우저에서만 처리합니다.">
 <meta property="og:url" content="https://newn8402-wq.github.io/">
 <meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CalcKit — 프리랜서·셀러를 위한 무료 계산기 3종">
+<meta property="og:image:alt" content="CalcKit — 무료 웹 도구 9종">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 계산기 3종 — 프리랜서 세금·셀러 마진·스레드 글자수">
-<meta name="twitter:description" content="매출·경비만 넣으면 예상 세금, 판매가만 넣으면 마진과 손익분기 ROAS, 붙여넣으면 스레드 500자.">
+<meta name="twitter:title" content="무료 웹 도구 9종 — 연봉·대출·부가세·인보이스·이미지·QR">
+<meta name="twitter:description" content="연봉 실수령액부터 인보이스·QR까지, 가입 없이 바로 쓰는 무료 도구 9가지.">
 <meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-home.png">
 <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
@@ -31,7 +31,7 @@
   "name": "CalcKit",
   "url": "https://newn8402-wq.github.io/",
   "inLanguage": ["ko", "en"],
-  "description": "프리랜서·셀러·크리에이터를 위한 무료 계산기 3종. 종합소득세·3.3% 실수령, 마진·손익분기 ROAS, 스레드 글자수."
+  "description": "연봉 실수령액, 대출 이자, 부가세, 인보이스, 이미지 변환, QR 코드 등 9가지 무료 웹 도구."
 }
 </script>
 <script type="application/ld+json">
@@ -46,18 +46,33 @@
     },
     {
       "@type": "Question",
+      "name": "연봉 실수령액은 왜 급여명세서와 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "회사는 국세청 간이세액표로 매달 원천징수하고 다음 해 2월 연말정산에서 정산합니다. 이 사이트는 연말정산을 단순화한 모델로 계산하므로 보험료·세액공제 항목에 따라 월 공제액이 조금 다를 수 있습니다." }
+    },
+    {
+      "@type": "Question",
       "name": "손익분기 ROAS는 어떻게 읽나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "매출 ÷ 광고비입니다. 손익분기 ROAS는 광고비가 공헌이익(판매가에서 원가·배송비·수수료를 뺀 금액)과 같아지는 지점이라, 이보다 낮으면 광고로 판 매출이 광고비를 못 버팁니다." }
     },
     {
       "@type": "Question",
-      "name": "스레드는 500자인데 왜 이모지를 세나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "메타 개발자 문서(Threads posts)는 본문 500자 제한과 함께 이모지는 UTF-8 바이트 수로 계산한다고 안내합니다. 기본 이모지 1개가 4자, 가족 이모지는 25자를 차지합니다." }
+      "name": "이미지와 QR 코드도 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이미지 변환은 브라우저의 Canvas에서, QR 생성은 자바스크립트로 그 자리에서 처리합니다. 어떤 파일도 서버로 업로드되지 않으며 결과물은 내려받기 전까지 메모리에만 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "인보이스로 세금계산서를 대신할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 도구는 거래 내역을 정리해 보여주는 서식입니다. 세금계산서 발행과 신고는 국세청 홈택스나 발급 대행 서비스를 이용해야 합니다." }
     },
     {
       "@type": "Question",
       "name": "계산 결과가 실제 세금·정산과 다른데요?",
       "acceptedAnswer": { "@type": "Answer", "text": "기본세율과 단순 모델만 반영한 추정 도구입니다. 소득공제·세액공제, 부가세, 반품·쿠폰, 플랫폼별 수수료율에 따라 실제 금액은 달라집니다. 신고 전 홈택스나 세무사, 셀러센터 정산 내역을 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 숫자가 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 계산은 전부 브라우저에서 이루어지고 어떤 값도 서버로 보내지 않습니다. 언어 설정만 브라우저에 저장되며, 인보이스 입력은 새로고침하면 사라집니다." }
     }
   ]
 }
@@ -73,8 +88,12 @@
       <span class="brand__sub" data-i18n="common.brandSub"></span>
     </a>
     <nav class="nav" aria-label="계산기">
-      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+      <a href="vat-unit-calculator.html" data-nav="vat" data-i18n="nav.vat"></a>
       <a href="ecommerce-margin.html" data-nav="margin" data-i18n="nav.margin"></a>
+      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
       <a href="threads-counter.html" data-nav="threads" data-i18n="nav.threads"></a>
     </nav>
     <div class="lang" role="group" aria-label="Language / 언어">
@@ -101,10 +120,31 @@
   <section class="section">
     <div class="wrap">
       <div class="section__head">
-        <h2 data-i18n="hub.toolsTitle"></h2>
-        <p class="section__lead" data-i18n="hub.toolsLead"></p>
+        <h2 data-i18n="hub.sec.money"></h2>
+        <p class="section__lead" data-i18n="hub.sec.moneyLead"></p>
       </div>
       <div class="toolcards">
+        <a class="toolcard" href="salary-calculator.html" data-card="salary">
+          <span class="toolcard__tag" data-i18n="card.salary.tag"></span>
+          <h3 data-i18n="card.salary.title"></h3>
+          <p data-i18n="card.salary.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.salary.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.salary.go"></span> →</span>
+        </a>
+        <a class="toolcard" href="loan-calculator.html" data-card="loan">
+          <span class="toolcard__tag" data-i18n="card.loan.tag"></span>
+          <h3 data-i18n="card.loan.title"></h3>
+          <p data-i18n="card.loan.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.loan.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.loan.go"></span> →</span>
+        </a>
+        <a class="toolcard" href="vat-unit-calculator.html" data-card="vat">
+          <span class="toolcard__tag" data-i18n="card.vat.tag"></span>
+          <h3 data-i18n="card.vat.title"></h3>
+          <p data-i18n="card.vat.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.vat.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.vat.go"></span> →</span>
+        </a>
         <a class="toolcard" href="freelancer-tax.html" data-card="tax">
           <span class="toolcard__tag" data-i18n="card.tax.tag"></span>
           <h3 data-i18n="card.tax.title"></h3>
@@ -119,6 +159,49 @@
           <span class="toolcard__sample" data-i18n="card.margin.sample"></span>
           <span class="toolcard__go"><span data-i18n="card.margin.go"></span> →</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="hub.sec.docs"></h2>
+        <p class="section__lead" data-i18n="hub.sec.docsLead"></p>
+      </div>
+      <div class="toolcards">
+        <a class="toolcard" href="invoice-generator.html" data-card="invoice">
+          <span class="toolcard__tag" data-i18n="card.invoice.tag"></span>
+          <h3 data-i18n="card.invoice.title"></h3>
+          <p data-i18n="card.invoice.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.invoice.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.invoice.go"></span> →</span>
+        </a>
+        <a class="toolcard" href="image-converter.html" data-card="image">
+          <span class="toolcard__tag" data-i18n="card.image.tag"></span>
+          <h3 data-i18n="card.image.title"></h3>
+          <p data-i18n="card.image.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.image.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.image.go"></span> →</span>
+        </a>
+        <a class="toolcard" href="qr-generator.html" data-card="qr">
+          <span class="toolcard__tag" data-i18n="card.qr.tag"></span>
+          <h3 data-i18n="card.qr.title"></h3>
+          <p data-i18n="card.qr.desc"></p>
+          <span class="toolcard__sample" data-i18n="card.qr.sample"></span>
+          <span class="toolcard__go"><span data-i18n="card.qr.go"></span> →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="hub.sec.content"></h2>
+        <p class="section__lead" data-i18n="hub.sec.contentLead"></p>
+      </div>
+      <div class="toolcards">
         <a class="toolcard" href="threads-counter.html" data-card="threads">
           <span class="toolcard__tag" data-i18n="card.threads.tag"></span>
           <h3 data-i18n="card.threads.title"></h3>
@@ -156,12 +239,20 @@
           <p data-i18n="hub.faq1.a"></p>
         </details>
         <details>
+          <summary data-i18n="hub.faq6.q"></summary>
+          <p data-i18n="hub.faq6.a"></p>
+        </details>
+        <details>
           <summary data-i18n="hub.faq2.q"></summary>
           <p data-i18n="hub.faq2.a"></p>
         </details>
         <details>
-          <summary data-i18n="hub.faq3.q"></summary>
-          <p data-i18n="hub.faq3.a"></p>
+          <summary data-i18n="hub.faq7.q"></summary>
+          <p data-i18n="hub.faq7.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="hub.faq8.q"></summary>
+          <p data-i18n="hub.faq8.a"></p>
         </details>
         <details>
           <summary data-i18n="hub.faq4.q"></summary>
@@ -184,8 +275,14 @@
     </div>
     <div>
       <div class="site-footer__links">
-        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
         <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
         <a href="threads-counter.html" data-i18n="nav.threads"></a>
         <a href="privacy.html" data-i18n="footer.privacy"></a>
         <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>

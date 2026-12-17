@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko" data-tool="vat" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부가세 계산기 — 10% 부가세·공급가액 역산·퍼센트·할인율 | CalcKit</title>
+<meta name="description" content="부가세 10% 계산과 공급가액 역산, 퍼센트 계산, 할인율과 중복 할인, 할인가에서 정가 역산까지 한 페이지에서 계산합니다. 가입 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://newn8402-wq.github.io/vat-unit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="부가세 계산기 — 공급가액 역산·퍼센트·할인율">
+<meta property="og:description" content="합계에서 부가세와 공급가액을 바로 뽑고, 퍼센트·할인·중복 할인까지 계산합니다.">
+<meta property="og:url" content="https://newn8402-wq.github.io/vat-unit-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-vat.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부가세·퍼센트·할인 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부가세 계산기 — 공급가액 역산·퍼센트·할인율">
+<meta name="twitter:description" content="부가세 10%, 공급가액 역산, 할인율까지 한 페이지에서.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-vat.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부가세 10%·공급가액 역산·퍼센트·할인 계산기",
+  "url": "https://newn8402-wq.github.io/vat-unit-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "부가세 10% 계산, 합계에서 공급가액 역산, 퍼센트와 할인율, 중복 할인을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body data-page="vat" data-title-key="vat.title" data-desc-key="vat.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+      <a href="vat-unit-calculator.html" data-nav="vat" data-i18n="nav.vat"></a>
+      <a href="ecommerce-margin.html" data-nav="margin" data-i18n="nav.margin"></a>
+      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
+      <a href="threads-counter.html" data-nav="threads" data-i18n="nav.threads"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="vat.kicker"></span>
+      <h1 data-i18n="vat.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="vat.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="vatTitle">
+          <h2 class="card__title" id="vatTitle"><span class="num">01</span><span data-i18n="vat.input.title"></span></h2>
+          <p class="card__hint" data-i18n="vat.input.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><span data-i18n="vat.mode.label"></span></div>
+            <div class="seg" id="vatModeSeg" role="group" aria-label="VAT input mode">
+              <button type="button" data-vatmode="supply" aria-pressed="true" data-i18n="vat.mode.supply"></button>
+              <button type="button" data-vatmode="total" aria-pressed="false" data-i18n="vat.mode.total"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="vatAmount" data-i18n="vat.amount.label"></label>
+              <span class="unit" data-i18n="vat.amount.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="vatAmount" type="text" inputmode="numeric" autocomplete="off" value="1,000,000" aria-describedby="vatAmountHint">
+            </div>
+            <p class="field__hint" id="vatAmountHint" data-i18n="vat.amount.hint"></p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="pctTitle">
+          <h2 class="card__title" id="pctTitle"><span class="num">02</span><span data-i18n="vat.pct.title"></span></h2>
+          <p class="card__hint" data-i18n="vat.pct.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="pctBase" data-i18n="vat.pct.of.label"></label>
+              <span class="unit" data-i18n="vat.pct.of.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="pctBase" type="text" inputmode="numeric" autocomplete="off" value="50,000">
+              <input id="pctRate" type="text" inputmode="decimal" autocomplete="off" value="15" aria-label="percent">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="sharePart" data-i18n="vat.pct.share.label"></label>
+              <span class="unit" data-i18n="vat.pct.share.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="sharePart" type="text" inputmode="numeric" autocomplete="off" value="30">
+              <span class="suffix">/</span>
+              <input id="shareWhole" type="text" inputmode="numeric" autocomplete="off" value="250" aria-label="total">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="changeFrom" data-i18n="vat.pct.change.label"></label>
+              <span class="unit" data-i18n="vat.pct.change.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="changeFrom" type="text" inputmode="numeric" autocomplete="off" value="30,000">
+              <span class="suffix">→</span>
+              <input id="changeTo" type="text" inputmode="numeric" autocomplete="off" value="45,000" aria-label="after">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="discTitle">
+          <h2 class="card__title" id="discTitle"><span class="num">03</span><span data-i18n="vat.disc.title"></span></h2>
+          <p class="card__hint" data-i18n="vat.disc.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="discPrice" data-i18n="vat.disc.price.label"></label>
+              <span class="unit" data-i18n="vat.disc.pct.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="discPrice" type="text" inputmode="numeric" autocomplete="off" value="39,900">
+              <input id="discPct" type="text" inputmode="decimal" autocomplete="off" value="30" aria-label="discount percent">
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="revFinal" data-i18n="vat.rev.label"></label>
+              <span class="unit" data-i18n="vat.disc.pct.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="revFinal" type="text" inputmode="numeric" autocomplete="off" value="27,930">
+              <input id="revPct" type="text" inputmode="decimal" autocomplete="off" value="30" aria-label="discount percent">
+              <span class="suffix">%</span>
+            </div>
+            <p class="field__hint" data-i18n="vat.rev.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="stackPrice" data-i18n="vat.stack.label"></label>
+              <span class="unit" data-i18n="vat.stack.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="stackPrice" type="text" inputmode="numeric" autocomplete="off" value="39,900">
+              <input id="stackA" type="text" inputmode="decimal" autocomplete="off" value="10" aria-label="first discount">
+              <input id="stackB" type="text" inputmode="decimal" autocomplete="off" value="20" aria-label="second discount">
+              <span class="suffix">%</span>
+            </div>
+            <p class="field__hint" data-i18n="vat.stack.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="vatHeadLabel">
+          <div class="result__head">
+            <div class="result__label" id="vatHeadLabel" data-i18n="vat.head.taxFromSupply"></div>
+            <div class="result__value" id="vatHeadValue" aria-live="polite">0원</div>
+            <div class="result__sub" data-i18n="vat.head.sub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="vat.row.supply"></span><span class="row__v" id="vatSupply">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="vat.row.tax"></span><span class="row__v" id="vatTax">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="vat.row.total"></span><span class="row__v" id="vatTotal">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="vat.pct.resultTitle"></span></h2>
+          <div class="rows mt-10">
+            <div class="row"><span class="row__k" data-i18n="vat.pct.row.of"></span><span class="row__v" id="pctOfValue">—</span></div>
+            <div class="row"><span class="row__k" data-i18n="vat.pct.row.share"></span><span class="row__v" id="shareValue">—</span></div>
+            <div class="row"><span class="row__k" data-i18n="vat.pct.row.change"></span><span class="row__v" id="changeValue">—</span></div>
+          </div>
+          <p class="fineprint mt-10" data-i18n="vat.pct.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="vat.disc.resultTitle"></span></h2>
+          <div class="rows mt-10">
+            <div class="row"><span class="row__k" data-i18n="vat.disc.row.final"></span><span class="row__v" id="discFinal">—</span></div>
+            <div class="row"><span class="row__k" data-i18n="vat.disc.row.save"></span><span class="row__v" id="discSave">—</span></div>
+            <div class="row"><span class="row__k" data-i18n="vat.rev.row.original"></span><span class="row__v" id="revOriginal">—</span></div>
+            <div class="row"><span class="row__k" data-i18n="vat.rev.row.save"></span><span class="row__v" id="revSave">—</span></div>
+            <div class="row row--total"><span class="row__k" data-i18n="vat.stack.row.final"></span><span class="row__v" id="stackFinal">—</span></div>
+          </div>
+          <p class="fineprint mt-10" id="stackTotalPct"></p>
+        </section>
+
+        <section class="upsell upsell--accent">
+          <div class="upsell__kicker" data-i18n="vat.upsell.kicker"></div>
+          <h3 data-i18n="vat.upsell.title"></h3>
+          <p data-i18n="vat.upsell.desc"></p>
+          <ul>
+            <li data-i18n="vat.upsell.item1"></li>
+            <li data-i18n="vat.upsell.item2"></li>
+            <li data-i18n="vat.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/freelancer-finance-os" target="_blank" rel="noopener"><span data-i18n="vat.upsell.cta"></span> →</a>
+            <span class="upsell__price" data-i18n="vat.upsell.price" data-i18n-html></span>
+          </div>
+          <p class="upsell__note" data-i18n="vat.upsell.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="tax.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="vat.note.1"></p>
+            <p class="fineprint" data-i18n="vat.note.2"></p>
+            <p class="fineprint" data-i18n="vat.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-vat.js"></script>
+<script src="assets/page-vat.js"></script>
+</body>
+</html>

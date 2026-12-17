@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko" data-tool="salary" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 연봉 실수령액 계산기 — 4대보험·소득세·퇴직금 | CalcKit</title>
+<meta name="description" content="연봉을 넣으면 2026년 4대보험(국민연금 4.75%·건강보험 3.595%·장기요양·고용보험 0.9%)과 소득세·지방소득세를 빼고 월 실수령액과 퇴직금을 계산합니다. 가입 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://newn8402-wq.github.io/salary-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="2026 연봉 실수령액 계산기 — 4대보험·소득세·퇴직금">
+<meta property="og:description" content="연봉·부양가족·비과세만 넣으면 월 실수령액, 4대보험, 소득세, 퇴직금까지 한 번에. 2026년 요율 기준.">
+<meta property="og:url" content="https://newn8402-wq.github.io/salary-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-salary.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="연봉 실수령액 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 연봉 실수령액 계산기 — 4대보험·소득세·퇴직금">
+<meta name="twitter:description" content="연봉 4,000만 원이면 월 실수령은 얼마일까. 4대보험·소득세·퇴직금까지 한 번에 계산.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-salary.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연봉 실수령액·4대보험·퇴직금 계산기",
+  "url": "https://newn8402-wq.github.io/salary-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "연봉과 부양가족 수를 넣으면 2026년 4대보험료, 소득세, 지방소득세를 빼고 월 실수령액과 퇴직금을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body data-page="salary" data-title-key="salary.title" data-desc-key="salary.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+      <a href="vat-unit-calculator.html" data-nav="vat" data-i18n="nav.vat"></a>
+      <a href="ecommerce-margin.html" data-nav="margin" data-i18n="nav.margin"></a>
+      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
+      <a href="threads-counter.html" data-nav="threads" data-i18n="nav.threads"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="salary.kicker"></span>
+      <h1 data-i18n="salary.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="salary.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <!-- ============ 입력 ============ -->
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="salary.inputTitle"></span></h2>
+          <p class="card__hint" data-i18n="salary.inputHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="annualSalary" data-i18n="salary.salary.label"></label>
+              <span class="unit" data-i18n="salary.salary.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="annualSalary" type="text" inputmode="numeric" autocomplete="off" value="40,000,000" aria-describedby="salaryHint">
+            </div>
+            <p class="field__hint" id="salaryHint" data-i18n="salary.salary.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-salary-preset="30000000">3,000만</button>
+              <button type="button" class="chip" data-salary-preset="40000000">4,000만</button>
+              <button type="button" class="chip" data-salary-preset="50000000">5,000만</button>
+              <button type="button" class="chip" data-salary-preset="80000000">8,000만</button>
+              <button type="button" class="chip" data-salary-preset="100000000">1억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="monthlyNonTaxable" data-i18n="salary.nonTax.label"></label>
+              <span class="unit" data-i18n="salary.nonTax.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="monthlyNonTaxable" type="text" inputmode="numeric" autocomplete="off" value="200,000" aria-describedby="nonTaxHint">
+            </div>
+            <p class="field__hint" id="nonTaxHint" data-i18n="salary.nonTax.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="dependents" data-i18n="salary.dependents.label"></label>
+              <span class="unit" data-i18n="salary.dependents.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="dependents" type="text" inputmode="numeric" autocomplete="off" value="1" aria-describedby="dependentsHint">
+            </div>
+            <p class="field__hint" id="dependentsHint" data-i18n="salary.dependents.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="children" data-i18n="salary.children.label"></label>
+              <span class="unit" data-i18n="salary.children.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="children" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="childrenHint">
+            </div>
+            <p class="field__hint" id="childrenHint" data-i18n="salary.children.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="years" data-i18n="salary.years.label"></label>
+              <span class="unit" data-i18n="salary.years.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="years" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="yearsHint">
+            </div>
+            <p class="field__hint" id="yearsHint" data-i18n="salary.years.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ 결과 ============ -->
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="salary.result.label"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0원</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="salary.row.gross"></span><span class="row__v" id="rowGross">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.nonTax"></span><span class="row__v" id="rowNonTaxable">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.taxable"></span><span class="row__v" id="rowTaxable">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.pension"></span><span class="row__v" id="rowPension">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.health"></span><span class="row__v" id="rowHealth">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.care"></span><span class="row__v" id="rowCare">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.employment"></span><span class="row__v" id="rowEmployment">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="salary.row.tax"></span><span class="row__v" id="rowTax">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="salary.row.deduction"></span><span class="row__v" id="rowDeduction">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.takeHomeYear"></div><div class="kpi__v" id="kpiTakeHomeYear">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.takeHomeRate"></div><div class="kpi__v" id="kpiTakeHomeRate">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.insuranceYear"></div><div class="kpi__v" id="kpiInsuranceYear">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.taxYear"></div><div class="kpi__v" id="kpiTaxYear">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.deductionRate"></div><div class="kpi__v" id="kpiDeductionRate">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="salary.kpi.severance"></div><div class="kpi__v" id="kpiSeverance">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="salary.chart.title"></span></h2>
+          <p class="card__hint" data-i18n="salary.chart.hint"></p>
+          <div class="bar-stack mt-10" role="img" aria-label="월 급여 구성">
+            <span class="bg-net" id="barNet" style="width:0%"></span>
+            <span class="bg-fee" id="barInsurance" style="width:0%"></span>
+            <span class="bg-tax" id="barTax" style="width:0%"></span>
+          </div>
+          <div class="legend">
+            <div class="legend__item"><span class="legend__sw bg-net"></span><span class="legend__k" data-i18n="salary.chart.net"></span><span class="legend__v" id="barNetValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-fee"></span><span class="legend__k" data-i18n="salary.chart.insurance"></span><span class="legend__v" id="barInsuranceValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-tax"></span><span class="legend__k" data-i18n="salary.chart.tax"></span><span class="legend__v" id="barTaxValue">—</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="salary.rates.title"></span></h2>
+          <p class="card__hint" id="rateNote"></p>
+          <p class="fineprint mt-10" data-i18n="salary.rates.hint"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">04</span><span data-i18n="salary.sev.title"></span></h2>
+          <p class="card__hint" data-i18n="salary.sev.hint"></p>
+          <div class="row mt-10"><span class="row__k" data-i18n="salary.sev.perYear"></span><span class="row__v" id="sevPerYear">—</span></div>
+          <div class="row"><span class="row__k" id="sevYearsLabel"></span><span class="row__v" id="sevTotal">—</span></div>
+          <p class="fineprint mt-10" data-i18n="salary.sev.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">05</span><span data-i18n="salary.ladder.title"></span></h2>
+          <p class="card__hint" data-i18n="salary.ladder.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="salary.ladder.col.salary"></th>
+                  <th data-i18n="salary.ladder.col.net"></th>
+                  <th data-i18n="salary.ladder.col.rate"></th>
+                </tr>
+              </thead>
+              <tbody id="ladderBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="upsell upsell--accent">
+          <div class="upsell__kicker" data-i18n="salary.upsell.kicker"></div>
+          <h3 data-i18n="salary.upsell.title"></h3>
+          <p data-i18n="salary.upsell.desc"></p>
+          <ul>
+            <li data-i18n="salary.upsell.item1"></li>
+            <li data-i18n="salary.upsell.item2"></li>
+            <li data-i18n="salary.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/ai-solopreneur-playbook" target="_blank" rel="noopener"><span data-i18n="salary.upsell.cta"></span> →</a>
+            <span class="upsell__price" data-i18n="salary.upsell.price" data-i18n-html></span>
+          </div>
+          <p class="upsell__note" data-i18n="salary.upsell.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="tax.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="salary.note.1"></p>
+            <p class="fineprint" data-i18n="salary.note.2"></p>
+            <p class="fineprint" data-i18n="salary.note.3"></p>
+            <p class="fineprint" data-i18n="salary.note.4"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-salary.js"></script>
+<script src="assets/page-salary.js"></script>
+</body>
+</html>

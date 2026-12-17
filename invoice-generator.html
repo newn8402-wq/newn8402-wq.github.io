@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko" data-tool="invoice" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인보이스·견적서 생성기 — 무료로 만들고 인쇄·PDF 저장 | CalcKit</title>
+<meta name="description" content="프리랜서·소상공인용 인보이스와 견적서를 브라우저에서 바로 만듭니다. 품목·수량·단가를 넣으면 부가세와 합계가 자동 계산되고, 인쇄하거나 PDF로 저장할 수 있습니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/invoice-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="인보이스·견적서 생성기 — 인쇄·PDF 저장">
+<meta property="og:description" content="품목만 넣으면 합계·부가세 자동. 인쇄 버튼으로 PDF 저장까지. 가입 없음, 서버 전송 없음.">
+<meta property="og:url" content="https://newn8402-wq.github.io/invoice-generator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-invoice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인보이스·견적서 생성기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인보이스·견적서 생성기 — 인쇄·PDF 저장">
+<meta name="twitter:description" content="한글·영문 인보이스를 무료로. 합계·부가세 자동 계산, 인쇄로 PDF 저장.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-invoice.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "인보이스·견적서 생성기",
+  "url": "https://newn8402-wq.github.io/invoice-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "품목과 금액을 넣어 인보이스·견적서를 만들고 인쇄하거나 PDF로 저장합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body data-page="invoice" data-title-key="invoice.title" data-desc-key="invoice.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+      <a href="vat-unit-calculator.html" data-nav="vat" data-i18n="nav.vat"></a>
+      <a href="ecommerce-margin.html" data-nav="margin" data-i18n="nav.margin"></a>
+      <a href="freelancer-tax.html" data-nav="tax" data-i18n="nav.tax"></a>
+      <a href="threads-counter.html" data-nav="threads" data-i18n="nav.threads"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="invoice.kicker"></span>
+      <h1 data-i18n="invoice.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="invoice.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="docTitle">
+          <h2 class="card__title" id="docTitle"><span class="num">01</span><span data-i18n="invoice.docTitle"></span></h2>
+          <p class="card__hint" data-i18n="invoice.docHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><span data-i18n="invoice.kind.label"></span></div>
+            <div class="seg" id="kindSeg" role="group" aria-label="Document type">
+              <button type="button" data-kind="invoice" aria-pressed="true" data-i18n="invoice.kind.invoice"></button>
+              <button type="button" data-kind="quote" aria-pressed="false" data-i18n="invoice.kind.quote"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="currencySel" data-i18n="invoice.currency.label"></label>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <select id="currencySel" class="select" aria-describedby="currencyHint">
+                <option value="KRW">KRW — 원</option>
+                <option value="USD">USD — 달러</option>
+                <option value="EUR">EUR — 유로</option>
+                <option value="JPY">JPY — 엔</option>
+              </select>
+            </div>
+            <p class="field__hint" id="currencyHint" data-i18n="invoice.currency.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="docNo" data-i18n="invoice.docNo.label"></label>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="docNo" type="text" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="issueDate" data-i18n="invoice.issueDate.label"></label>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="issueDate" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="dueDate" data-i18n="invoice.dueDate.label"></label>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="dueDate" type="date">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="fromTitle">
+          <h2 class="card__title" id="fromTitle"><span class="num">02</span><span data-i18n="invoice.from.title"></span></h2>
+          <p class="card__hint" data-i18n="invoice.from.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><label for="fromName" data-i18n="invoice.from.name"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="fromName" type="text" autocomplete="off" data-i18n-ph="invoice.from.namePh">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="fromRegNo" data-i18n="invoice.from.regNo"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="fromRegNo" type="text" autocomplete="off" data-i18n-ph="invoice.from.regNoPh">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="fromAddress" data-i18n="invoice.from.address"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="fromAddress" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="fromContact" data-i18n="invoice.from.contact"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="fromContact" type="text" autocomplete="off" data-i18n-ph="invoice.from.contactPh">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="toTitle">
+          <h2 class="card__title" id="toTitle"><span class="num">03</span><span data-i18n="invoice.to.title"></span></h2>
+          <p class="card__hint" data-i18n="invoice.to.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><label for="toName" data-i18n="invoice.to.name"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="toName" type="text" autocomplete="off" data-i18n-ph="invoice.to.namePh">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="toAddress" data-i18n="invoice.to.address"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="toAddress" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="toContact" data-i18n="invoice.to.contact"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="toContact" type="text" autocomplete="off">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="itemsTitle">
+          <h2 class="card__title" id="itemsTitle"><span class="num">04</span><span data-i18n="invoice.items.title"></span></h2>
+          <p class="card__hint" data-i18n="invoice.items.hint"></p>
+
+          <div class="item-head">
+            <span data-i18n="invoice.doc.desc"></span>
+            <span data-i18n="invoice.doc.qty"></span>
+            <span data-i18n="invoice.doc.price"></span>
+            <span data-i18n="invoice.doc.amount"></span>
+          </div>
+          <div id="itemsBody" class="item-body"></div>
+
+          <div class="actions">
+            <button type="button" class="btn" id="addItemBtn" data-i18n="invoice.items.add"></button>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><label for="taxSel" data-i18n="invoice.tax.label"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <select id="taxSel" class="select">
+                <option value="10">부가세 10%</option>
+                <option value="0">부가세 없음 (0%)</option>
+              </select>
+            </div>
+            <p class="field__hint" data-i18n="invoice.tax.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><label for="discountSel" data-i18n="invoice.discount.label"></label></div>
+            <div class="input-wrap input-wrap--sm">
+              <select id="discountSel" class="select">
+                <option value="none" data-i18n="invoice.discount.none"></option>
+                <option value="pct" data-i18n="invoice.discount.pct"></option>
+                <option value="amount" data-i18n="invoice.discount.amount"></option>
+              </select>
+              <input id="discountValue" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="discount value">
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="memoTitle">
+          <h2 class="card__title" id="memoTitle"><span class="num">05</span><span data-i18n="invoice.memo.title"></span></h2>
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><label for="invoiceNote" data-i18n="invoice.memo.note"></label></div>
+            <div class="input-wrap input-wrap--area">
+              <textarea id="invoiceNote" rows="3" data-i18n-ph="invoice.memo.notePh"></textarea>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__label"><label for="payInfo" data-i18n="invoice.memo.pay"></label></div>
+            <div class="input-wrap input-wrap--area">
+              <textarea id="payInfo" rows="2" data-i18n-ph="invoice.memo.payPh"></textarea>
+            </div>
+            <p class="field__hint" data-i18n="invoice.memo.hint"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="card print-hide" aria-labelledby="sumTitle">
+          <h2 class="card__title" id="sumTitle"><span class="num">06</span><span data-i18n="invoice.sum.title"></span></h2>
+          <div class="kpis kpis--flat mt-10">
+            <div class="kpi"><div class="kpi__k" data-i18n="invoice.doc.subtotal"></div><div class="kpi__v" id="invSubtotal">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="invoice.doc.discount"></div><div class="kpi__v" id="invDiscount">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="invoice.doc.tax"></div><div class="kpi__v" id="invTax">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="invoice.doc.total"></div><div class="kpi__v" id="invTotal">—</div></div>
+          </div>
+          <p class="fineprint mt-10" id="invLines"></p>
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="printBtn" data-i18n="invoice.btn.print"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+          <p class="fineprint mt-10" data-i18n="invoice.btn.printHint"></p>
+        </section>
+
+        <section class="card print-area" aria-labelledby="previewTitle">
+          <h2 class="card__title print-hide" id="previewTitle"><span class="num">07</span><span data-i18n="invoice.preview.title"></span></h2>
+          <div id="invoicePreview" class="invoice-preview"></div>
+        </section>
+
+        <section class="upsell upsell--accent print-hide">
+          <div class="upsell__kicker" data-i18n="invoice.upsell.kicker"></div>
+          <h3 data-i18n="invoice.upsell.title"></h3>
+          <p data-i18n="invoice.upsell.desc"></p>
+          <ul>
+            <li data-i18n="invoice.upsell.item1"></li>
+            <li data-i18n="invoice.upsell.item2"></li>
+            <li data-i18n="invoice.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/freelancer-finance-os" target="_blank" rel="noopener"><span data-i18n="invoice.upsell.cta"></span> →</a>
+            <span class="upsell__price" data-i18n="invoice.upsell.price" data-i18n-html></span>
+          </div>
+          <p class="upsell__note" data-i18n="invoice.upsell.note"></p>
+        </section>
+
+        <section class="card print-hide">
+          <h2 class="card__title"><span data-i18n="tax.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="invoice.note.1"></p>
+            <p class="fineprint" data-i18n="invoice.note.2"></p>
+            <p class="fineprint" data-i18n="invoice.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-invoice.js"></script>
+<script src="assets/page-invoice.js"></script>
+</body>
+</html>
