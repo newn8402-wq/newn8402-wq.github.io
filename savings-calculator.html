@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko" data-tool="sav" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 적금·예금 이자 계산기 — 단리·복리·세후 실수령 | CalcKit</title>
+<meta name="description" content="월 납입액과 금리만 넣으면 적금·예금 이자를 단리와 월복리로 각각 계산합니다. 일반과세 15.4%·세금우대 9.5%·비과세를 비교해 세후 이자와 만기 수령액을 보여줍니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/savings-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="2026 적금·예금 이자 계산기 — 단리·복리·세후 실수령">
+<meta property="og:description" content="월 30만원 3년이면 이자 얼마? 세금 떼고 실제로 받는 금액까지 계산합니다.">
+<meta property="og:url" content="https://newn8402-wq.github.io/savings-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-savings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="적금·예금 이자 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 적금·예금 이자 계산기 — 단리·복리·세후 실수령">
+<meta name="twitter:description" content="단리·월복리, 일반과세·세금우대·비과세를 한 화면에서 비교합니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-savings.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "적금·예금 이자 계산기 (단리·복리·세후)",
+  "url": "https://newn8402-wq.github.io/savings-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "월 납입액 또는 예치금, 연 이율, 기간을 넣으면 단리·월복리 이자와 일반과세 15.4%·세금우대·비과세 세후 이자, 만기 수령액을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "적금 이자가 예금보다 적게 나오는 이유는?",
+      "acceptedAnswer": { "@type": "Answer", "text": "적금은 매달 넣은 돈이 머문 기간만큼만 이자가 붙습니다. 12개월 적금이면 첫 회차는 12개월, 마지막 회차는 1개월만 이자가 붙어서 같은 금리라면 예금 이자의 절반 남짓이 됩니다. 그래서 12개월 단리 적금의 실효 수익률은 표시 금리의 약 54% 수준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이자 세금 15.4%는 어떻게 나온 숫자인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이자소득세 14%와 그 10%인 개인지방소득세 1.4%를 합친 세율입니다. 세금은 이자에만 붙고 원금은 그대로 돌아옵니다. 10원 미만은 절사합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "세금우대 9.5%와 비과세는 아무나 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세금우대종합저축은 2014년 12월 31일까지 가입한 계좌에만 적용되어 신규 가입은 없습니다. 비과세종합저축은 65세 이상 기초연금 수급자, 장애인, 독립유공자, 기초생활수급자 등 요건을 갖춘 사람이 원금 5,000만원까지 가입할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "복리로 계산하면 얼마나 더 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월복리는 매달 붙은 이자에 다시 이자가 붙습니다. 금리 3.5%·3년 기준으로 단리와 차이는 원금의 0.2~0.4% 수준이라, 기간이 짧으면 차이가 작습니다. 은행 정기예금은 대부분 만기 단리입니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="sav" data-title-key="sav.title" data-desc-key="sav.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="severance-calculator.html" data-nav="sev" data-i18n="nav.sev"></a>
+      <a href="unemployment-calculator.html" data-nav="une" data-i18n="nav.une"></a>
+      <a href="weekly-holiday-pay.html" data-nav="wk" data-i18n="nav.wk"></a>
+      <a href="savings-calculator.html" data-nav="sav" data-i18n="nav.sav"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="sav.kicker"></span>
+      <h1 data-i18n="sav.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="sav.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="sav.inputTitle"></span></h2>
+          <p class="card__hint" data-i18n="sav.inputHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label"><span data-i18n="sav.mode.label"></span></div>
+            <div class="seg" id="modeSeg" role="group" aria-label="상품 유형">
+              <button type="button" data-mode="installment" aria-pressed="true" data-i18n="sav.mode.installment"></button>
+              <button type="button" data-mode="deposit" aria-pressed="false" data-i18n="sav.mode.deposit"></button>
+            </div>
+            <p class="field__hint" data-i18n="sav.mode.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="amount" id="amountLabel" data-i18n="sav.amount.labelMonthly"></label>
+              <span class="unit" id="amountUnit" data-i18n="sav.amount.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="amount" type="text" inputmode="numeric" autocomplete="off" value="500,000" aria-describedby="amountHint">
+            </div>
+            <p class="field__hint" id="amountHint" data-i18n="sav.amount.hintMonthly"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-sav-preset="300000" data-i18n="sav.preset300"></button>
+              <button type="button" class="chip" data-sav-preset="500000" data-i18n="sav.preset500"></button>
+              <button type="button" class="chip" data-sav-preset="1000000" data-i18n="sav.preset1000"></button>
+              <button type="button" class="chip" data-sav-preset="10000000" data-i18n="sav.preset10m"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="rate" data-i18n="sav.rate.label"></label>
+              <span class="unit" data-i18n="sav.rate.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="rate" type="text" inputmode="decimal" autocomplete="off" value="3.5" aria-describedby="rateHint">
+            </div>
+            <p class="field__hint" id="rateHint" data-i18n="sav.rate.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="months" data-i18n="sav.months.label"></label>
+              <span class="unit" data-i18n="sav.months.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="months" type="text" inputmode="numeric" autocomplete="off" value="36" aria-describedby="monthsHint">
+            </div>
+            <p class="field__hint" id="monthsHint" data-i18n="sav.months.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-sav-months="12" data-i18n="sav.months12"></button>
+              <button type="button" class="chip" data-sav-months="24" data-i18n="sav.months24"></button>
+              <button type="button" class="chip" data-sav-months="36" data-i18n="sav.months36"></button>
+              <button type="button" class="chip" data-sav-months="60" data-i18n="sav.months60"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span data-i18n="sav.type.label"></span></div>
+            <div class="seg" id="typeSeg" role="group" aria-label="이자 방식">
+              <button type="button" data-type="simple" aria-pressed="true" data-i18n="sav.type.simple"></button>
+              <button type="button" data-type="compound" aria-pressed="false" data-i18n="sav.type.compound"></button>
+            </div>
+            <p class="field__hint" data-i18n="sav.type.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span data-i18n="sav.tax.label"></span></div>
+            <div class="seg" id="taxSeg" role="group" aria-label="과세 방식">
+              <button type="button" data-tax="general" aria-pressed="true" data-i18n="sav.tax.general"></button>
+              <button type="button" data-tax="preferred" aria-pressed="false" data-i18n="sav.tax.preferred"></button>
+              <button type="button" data-tax="none" aria-pressed="false" data-i18n="sav.tax.none"></button>
+            </div>
+            <p class="field__hint" data-i18n="sav.tax.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="sav.result.label"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0원</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="sav.row.paid"></span><span class="row__v" id="rowPaid">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sav.row.interest"></span><span class="row__v" id="rowInterest">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="sav.row.incomeTax"></span><span class="row__v" id="rowIncomeTax">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="sav.row.otherTax"></span><span class="row__v" id="rowOtherTax">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sav.row.taxTotal"></span><span class="row__v" id="rowTaxTotal">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sav.row.netInterest"></span><span class="row__v" id="rowNetInterest">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="sav.row.maturity"></span><span class="row__v" id="rowMaturity">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="sav.kpi.netInterest"></div><div class="kpi__v" id="kpiNetInterest">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sav.kpi.effective"></div><div class="kpi__v" id="kpiEffective">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sav.kpi.monthly"></div><div class="kpi__v" id="kpiMonthly">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sav.kpi.taxShare"></div><div class="kpi__v" id="kpiTaxShare">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="sav.chart.title"></span></h2>
+          <p class="card__hint" data-i18n="sav.chart.hint"></p>
+          <div class="bar-stack mt-10" role="img" aria-label="만기 수령액 구성">
+            <span class="bg-net" id="barPrincipal" style="width:0%"></span>
+            <span class="bg-fee" id="barInterest" style="width:0%"></span>
+            <span class="bg-tax" id="barTax" style="width:0%"></span>
+          </div>
+          <div class="legend">
+            <div class="legend__item"><span class="legend__sw bg-net"></span><span class="legend__k" data-i18n="sav.chart.principal"></span><span class="legend__v" id="barPrincipalValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-fee"></span><span class="legend__k" data-i18n="sav.chart.interest"></span><span class="legend__v" id="barInterestValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-tax"></span><span class="legend__k" data-i18n="sav.chart.tax"></span><span class="legend__v" id="barTaxValue">—</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="sav.compare.title"></span></h2>
+          <p class="card__hint" data-i18n="sav.compare.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="sav.compare.col.type"></th>
+                  <th data-i18n="sav.compare.col.tax"></th>
+                  <th data-i18n="sav.compare.col.net"></th>
+                  <th data-i18n="sav.compare.col.maturity"></th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">04</span><span data-i18n="sav.year.title"></span></h2>
+          <p class="card__hint" data-i18n="sav.year.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="sav.year.col.month"></th>
+                  <th data-i18n="sav.year.col.paid"></th>
+                  <th data-i18n="sav.year.col.interest"></th>
+                  <th data-i18n="sav.year.col.balance"></th>
+                </tr>
+              </thead>
+              <tbody id="yearBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.cross.title"></span></h2>
+          <p class="card__hint" data-i18n="money.cross.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+            <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+            <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+            <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="sav.note.1"></p>
+            <p class="fineprint" data-i18n="sav.note.2"></p>
+            <p class="fineprint" data-i18n="sav.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head"><h2 data-i18n="money.faq.title"></h2></div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="sav.faq1.q"></summary>
+          <p data-i18n="sav.faq1.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sav.faq2.q"></summary>
+          <p data-i18n="sav.faq2.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sav.faq3.q"></summary>
+          <p data-i18n="sav.faq3.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sav.faq4.q"></summary>
+          <p data-i18n="sav.faq4.a"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+        <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+        <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+        <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-savings.js"></script>
+<script src="assets/page-savings.js"></script>
+</body>
+</html>

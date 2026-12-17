@@ -1,12 +1,13 @@
 # CalcKit — free calculators and browser tools (ko/en)
-# 9 tools: salary, loan, VAT, invoice, freelancer tax, ecommerce margin, image converter, QR generator, Threads counter
-# Plus 8 Korean guides (/guides/), 8 English guides (/en/) and the link hub (/links/)
+# 13 tools: severance pay, unemployment benefit, weekly holiday pay, savings interest,
+# salary, loan, VAT, invoice, freelancer tax, ecommerce margin, image converter,
+# QR generator, Threads counter
 User-agent: *
 Allow: /
 
 # No admin, no account, no private paths — everything is public.
 Sitemap: https://newn8402-wq.github.io/sitemap.xml
-# Korean guides subsite (8 guides)
+# Korean guides subsite
 Sitemap: https://newn8402-wq.github.io/guides/sitemap.xml
-# English guides subsite (8 guides)
+# English guides subsite
 Sitemap: https://newn8402-wq.github.io/en/sitemap.xml

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko" data-tool="une" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 실업급여 계산기 — 1일 68,100원·120~270일 | CalcKit</title>
+<meta name="description" content="퇴직 전 월급과 나이, 고용보험 가입기간만 넣으면 2026년 실업급여(구직급여) 1일 금액과 소정급여일수, 총 예상 수급액을 계산합니다. 상한 68,100원·하한 66,048원 반영.">
+<link rel="canonical" href="https://newn8402-wq.github.io/unemployment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="2026 실업급여 계산기 — 1일 68,100원·120~270일">
+<meta property="og:description" content="실업급여 6개월이면 총 얼마? 나이와 가입기간으로 받는 날수와 총액을 계산합니다.">
+<meta property="og:url" content="https://newn8402-wq.github.io/unemployment-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-unemployment.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="실업급여 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 실업급여 계산기 — 1일 68,100원·120~270일">
+<meta name="twitter:description" content="나이·가입기간별 소정급여일수와 1일 상·하한액을 반영해 총 수급액을 계산합니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-unemployment.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 실업급여(구직급여) 계산기",
+  "url": "https://newn8402-wq.github.io/unemployment-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "퇴직 전 월급, 나이, 고용보험 가입기간으로 2026년 구직급여 1일 금액, 소정급여일수, 총 예상 수급액을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실업급여는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직 전 3개월 평균임금의 60%를 1일 구직급여로 하되, 2026년 이직자는 상한 68,100원과 하한 66,048원(8시간 기준) 사이로 맞춥니다. 여기에 나이와 고용보험 가입기간으로 정해지는 소정급여일수(120~270일)를 곱한 금액이 총 수급액입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월급 300만원이면 실업급여를 얼마 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "평균임금의 60%가 6만원이라 하한액 66,048원이 적용됩니다. 50세 미만이고 가입기간 3~5년이면 180일간 11,888,640원, 5~10년이면 210일간 13,870,080원입니다. 월급이 330만원 아래면 대부분 하한액을 받습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "자발적으로 퇴사해도 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로는 못 받지만 예외가 있습니다. 임금 체불·최저임금 위반·직장 내 괴롭힘·통근 불가·간병·육아·질병 등 정당한 사유가 있으면 인정될 수 있습니다. 다만 2026년부터는 자발적 퇴사자의 수급 요건이 더 엄격해졌으니 고용센터에서 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여에 세금이 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "구직급여와 조기재취업수당은 소득세법상 비과세입니다. 받은 금액이 그대로 통장에 들어오며, 건강보험료 소득으로도 잡히지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="une" data-title-key="une.title" data-desc-key="une.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="severance-calculator.html" data-nav="sev" data-i18n="nav.sev"></a>
+      <a href="unemployment-calculator.html" data-nav="une" data-i18n="nav.une"></a>
+      <a href="weekly-holiday-pay.html" data-nav="wk" data-i18n="nav.wk"></a>
+      <a href="savings-calculator.html" data-nav="sav" data-i18n="nav.sav"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="une.kicker"></span>
+      <h1 data-i18n="une.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="une.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="une.inputTitle"></span></h2>
+          <p class="card__hint" data-i18n="une.inputHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="monthlyWage" data-i18n="une.wage.label"></label>
+              <span class="unit" data-i18n="une.wage.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="monthlyWage" type="text" inputmode="numeric" autocomplete="off" value="3,000,000" aria-describedby="wageHint">
+            </div>
+            <p class="field__hint" id="wageHint" data-i18n="une.wage.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-une-preset="2500000" data-i18n="une.preset250"></button>
+              <button type="button" class="chip" data-une-preset="3000000" data-i18n="une.preset300"></button>
+              <button type="button" class="chip" data-une-preset="4000000" data-i18n="une.preset400"></button>
+              <button type="button" class="chip" data-une-preset="6000000" data-i18n="une.preset600"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="age" data-i18n="une.age.label"></label>
+              <span class="unit" data-i18n="une.age.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="age" type="text" inputmode="numeric" autocomplete="off" value="34" aria-describedby="ageHint">
+            </div>
+            <p class="field__hint" id="ageHint" data-i18n="une.age.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="insuredYears" data-i18n="une.years.label"></label>
+              <span class="unit" data-i18n="une.years.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="insuredYears" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="yearsHint">
+            </div>
+            <p class="field__hint" id="yearsHint" data-i18n="une.years.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-une-years="0.9" data-i18n="une.years.under1"></button>
+              <button type="button" class="chip" data-une-years="2" data-i18n="une.years.2"></button>
+              <button type="button" class="chip" data-une-years="4" data-i18n="une.years.4"></button>
+              <button type="button" class="chip" data-une-years="7" data-i18n="une.years.7"></button>
+              <button type="button" class="chip" data-une-years="12" data-i18n="une.years.12"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="dailyHours" data-i18n="une.hours.label"></label>
+              <span class="unit" data-i18n="une.hours.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="dailyHours" type="text" inputmode="numeric" autocomplete="off" value="8" aria-describedby="hoursHint">
+            </div>
+            <p class="field__hint" id="hoursHint" data-i18n="une.hours.hint"></p>
+          </div>
+
+          <div class="field">
+            <label class="check" for="disabled">
+              <input id="disabled" type="checkbox">
+              <span data-i18n="une.disabled.label"></span>
+            </label>
+            <p class="field__hint" data-i18n="une.disabled.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="une.result.label"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0원</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="une.row.dailyAvg"></span><span class="row__v" id="rowDailyAvg">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="une.row.base"></span><span class="row__v" id="rowBase">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="une.row.raw"></span><span class="row__v" id="rowRaw">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="une.row.lower"></span><span class="row__v" id="rowLower">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="une.row.upper"></span><span class="row__v" id="rowUpper">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="une.row.applied"></span><span class="row__v" id="rowApplied">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="une.row.days"></span><span class="row__v" id="rowDays">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="une.row.dailyBenefit"></span><span class="row__v" id="rowDailyBenefit">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="une.row.total"></span><span class="row__v" id="rowTotal">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="une.kpi.total"></div><div class="kpi__v" id="kpiTotal">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="une.kpi.daily"></div><div class="kpi__v" id="kpiDaily">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="une.kpi.days"></div><div class="kpi__v" id="kpiDays">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="une.kpi.ratio"></div><div class="kpi__v" id="kpiRatio">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="une.table.title"></span></h2>
+          <p class="card__hint" data-i18n="une.table.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="une.table.col.period"></th>
+                  <th data-i18n="une.table.col.under50"></th>
+                  <th data-i18n="une.table.col.over50"></th>
+                </tr>
+              </thead>
+              <tbody id="dayBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="une.tips.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="une.tips.1"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="une.tips.2"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="une.tips.3"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="une.tips.4"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.cross.title"></span></h2>
+          <p class="card__hint" data-i18n="money.cross.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+            <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+            <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+            <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="une.note.1"></p>
+            <p class="fineprint" data-i18n="une.note.2"></p>
+            <p class="fineprint" data-i18n="une.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head"><h2 data-i18n="money.faq.title"></h2></div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="une.faq1.q"></summary>
+          <p data-i18n="une.faq1.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="une.faq2.q"></summary>
+          <p data-i18n="une.faq2.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="une.faq3.q"></summary>
+          <p data-i18n="une.faq3.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="une.faq4.q"></summary>
+          <p data-i18n="une.faq4.a"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+        <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+        <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+        <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-unemployment.js"></script>
+<script src="assets/page-unemployment.js"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko" data-tool="sev" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 퇴직금 계산기 — 평균임금·상여금·퇴직소득세 | CalcKit</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 급여, 상여금, 연차수당만 넣으면 2026년 기준 퇴직금과 퇴직소득세를 계산합니다. 1일 평균임금 산정부터 세후 실수령액까지, 가입 없이 브라우저에서 바로.">
+<link rel="canonical" href="https://newn8402-wq.github.io/severance-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="2026 퇴직금 계산기 — 평균임금·상여금·퇴직소득세">
+<meta property="og:description" content="퇴직금 500만원, 세금 떼면 얼마? 3개월 평균임금에 상여금·연차수당 3/12을 더해 퇴직금과 퇴직소득세를 한 번에 계산합니다.">
+<meta property="og:url" content="https://newn8402-wq.github.io/severance-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-severance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퇴직금 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 퇴직금 계산기 — 평균임금·상여금·퇴직소득세">
+<meta name="twitter:description" content="상여금·연차수당까지 넣은 1일 평균임금으로 퇴직금과 세후 실수령액을 계산합니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-severance.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 퇴직금·퇴직소득세 계산기",
+  "url": "https://newn8402-wq.github.io/severance-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "입사일·퇴사일과 최근 3개월 급여, 상여금, 연차수당을 넣으면 1일 평균임금과 퇴직금, 퇴직소득세, 세후 실수령액을 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퇴직금은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1일 평균임금 × 30일 × 재직일수 ÷ 365입니다. 1일 평균임금은 퇴직일 이전 3개월 임금 총액을 그 기간의 총일수(89~92일)로 나눈 금액이고, 여기에는 3개월 급여와 연간 상여금의 3/12, 퇴직 전년도분 연차수당의 3/12이 들어갑니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "1년 미만으로 일하면 퇴직금이 없나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 계속근로기간이 1년 미만이거나 4주를 평균해 1주 소정근로시간이 15시간 미만이면 법정 퇴직금 지급 대상이 아닙니다. 이 계산기는 1년 미만이면 0원으로 표시하고 이유를 안내합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직소득세는 얼마나 떼나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "퇴직금에서 근속연수공제를 빼고 12개월분으로 환산한 뒤 환산급여공제와 기본세율을 적용하고, 다시 근속연수만큼 곱해 계산합니다(연분연승). 여기에 지방소득세 10%가 더해집니다. 근속이 길수록 공제가 커져 실효세율은 보통 1~10% 수준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직 전에 상여금을 몰아받으면 퇴직금이 오르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상여금은 연간 총액의 3/12만 평균임금에 반영되므로, 퇴직 직전에 받은 금액을 3개월 임금에 그대로 더하지는 않습니다. 다만 퇴직 전 3개월에 지급된 정기 상여금과 연차수당은 3/12 가산으로 반영되어 퇴직금이 조금 올라갑니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="sev" data-title-key="sev.title" data-desc-key="sev.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="severance-calculator.html" data-nav="sev" data-i18n="nav.sev"></a>
+      <a href="unemployment-calculator.html" data-nav="une" data-i18n="nav.une"></a>
+      <a href="weekly-holiday-pay.html" data-nav="wk" data-i18n="nav.wk"></a>
+      <a href="savings-calculator.html" data-nav="sav" data-i18n="nav.sav"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="sev.kicker"></span>
+      <h1 data-i18n="sev.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="sev.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <!-- ============ 입력 ============ -->
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="sev.inputTitle"></span></h2>
+          <p class="card__hint" data-i18n="sev.inputHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="hireDate" data-i18n="sev.hire.label"></label>
+            </div>
+            <div class="input-wrap">
+              <input id="hireDate" type="date" value="2023-01-02" aria-describedby="hireHint">
+            </div>
+            <p class="field__hint" id="hireHint" data-i18n="sev.hire.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="leaveDate" data-i18n="sev.leave.label"></label>
+            </div>
+            <div class="input-wrap">
+              <input id="leaveDate" type="date" value="2026-12-31" aria-describedby="leaveHint">
+            </div>
+            <p class="field__hint" id="leaveHint" data-i18n="sev.leave.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="monthlyWage" data-i18n="sev.wage.label"></label>
+              <span class="unit" data-i18n="sev.wage.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="monthlyWage" type="text" inputmode="numeric" autocomplete="off" value="3,500,000" aria-describedby="wageHint">
+            </div>
+            <p class="field__hint" id="wageHint" data-i18n="sev.wage.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-sev-preset="2500000" data-i18n="sev.preset250"></button>
+              <button type="button" class="chip" data-sev-preset="3000000" data-i18n="sev.preset300"></button>
+              <button type="button" class="chip" data-sev-preset="3500000" data-i18n="sev.preset350"></button>
+              <button type="button" class="chip" data-sev-preset="5000000" data-i18n="sev.preset500"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="annualBonus" data-i18n="sev.bonus.label"></label>
+              <span class="unit" data-i18n="sev.bonus.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="annualBonus" type="text" inputmode="numeric" autocomplete="off" value="4,200,000" aria-describedby="bonusHint">
+            </div>
+            <p class="field__hint" id="bonusHint" data-i18n="sev.bonus.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="annualLeavePay" data-i18n="sev.leavePay.label"></label>
+              <span class="unit" data-i18n="sev.leavePay.unit"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="annualLeavePay" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="leavePayHint">
+            </div>
+            <p class="field__hint" id="leavePayHint" data-i18n="sev.leavePay.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="weeklyHours" data-i18n="sev.weeklyHours.label"></label>
+              <span class="unit" data-i18n="sev.weeklyHours.unit"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="weeklyHours" type="text" inputmode="numeric" autocomplete="off" value="40" aria-describedby="weeklyHoursHint">
+            </div>
+            <p class="field__hint" id="weeklyHoursHint" data-i18n="sev.weeklyHours.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+
+        <div class="notice notice--warn mt-10" id="noticeBox" data-i18n="sev.notice.ineligible" hidden></div>
+      </div>
+
+      <!-- ============ 결과 ============ -->
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="sev.result.label"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0원</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="sev.row.serviceDays"></span><span class="row__v" id="rowServiceDays">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.period"></span><span class="row__v" id="rowPeriod">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.wage3"></span><span class="row__v" id="rowWage3">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="sev.row.bonusAdd"></span><span class="row__v" id="rowBonusAdd">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="sev.row.leaveAdd"></span><span class="row__v" id="rowLeaveAdd">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.dailyAvg"></span><span class="row__v" id="rowDailyAvg">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.severance"></span><span class="row__v" id="rowSeverance">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.yearDeduction"></span><span class="row__v" id="rowYearDeduction">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.converted"></span><span class="row__v" id="rowConverted">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.convDeduction"></span><span class="row__v" id="rowConvDeduction">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.taxBase"></span><span class="row__v" id="rowTaxBase">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.tax"></span><span class="row__v" id="rowTax">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="sev.row.localTax"></span><span class="row__v" id="rowLocalTax">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="sev.row.net"></span><span class="row__v" id="rowNet">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="sev.kpi.years"></div><div class="kpi__v" id="kpiYears">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sev.kpi.daily"></div><div class="kpi__v" id="kpiDaily">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sev.kpi.taxRate"></div><div class="kpi__v" id="kpiTaxRate">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="sev.kpi.monthly"></div><div class="kpi__v" id="kpiMonthly">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="sev.chart.title"></span></h2>
+          <p class="card__hint" data-i18n="sev.chart.hint"></p>
+          <div class="bar-stack mt-10" role="img" aria-label="퇴직금 구성">
+            <span class="bg-net" id="barNet" style="width:0%"></span>
+            <span class="bg-tax" id="barTax" style="width:0%"></span>
+          </div>
+          <div class="legend">
+            <div class="legend__item"><span class="legend__sw bg-net"></span><span class="legend__k" data-i18n="sev.chart.net"></span><span class="legend__v" id="barNetValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-tax"></span><span class="legend__k" data-i18n="sev.chart.tax"></span><span class="legend__v" id="barTaxValue">—</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="sev.preview.title"></span></h2>
+          <p class="card__hint" data-i18n="sev.preview.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="sev.preview.col.years"></th>
+                  <th data-i18n="sev.preview.col.severance"></th>
+                  <th data-i18n="sev.preview.col.tax"></th>
+                  <th data-i18n="sev.preview.col.net"></th>
+                </tr>
+              </thead>
+              <tbody id="previewBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">04</span><span data-i18n="sev.tips.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="sev.tips.1"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="sev.tips.2"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="sev.tips.3"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="sev.tips.4"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.cross.title"></span></h2>
+          <p class="card__hint" data-i18n="money.cross.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+            <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+            <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+            <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="sev.note.1"></p>
+            <p class="fineprint" data-i18n="sev.note.2"></p>
+            <p class="fineprint" data-i18n="sev.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head"><h2 data-i18n="money.faq.title"></h2></div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="sev.faq1.q"></summary>
+          <p data-i18n="sev.faq1.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sev.faq2.q"></summary>
+          <p data-i18n="sev.faq2.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sev.faq3.q"></summary>
+          <p data-i18n="sev.faq3.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="sev.faq4.q"></summary>
+          <p data-i18n="sev.faq4.a"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+        <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+        <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+        <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-severance.js"></script>
+<script src="assets/page-severance.js"></script>
+</body>
+</html>
