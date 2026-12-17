@@ -116,8 +116,7 @@
     var html = "";
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
-      var cls = row.delta === 0.5 || row.delta === -0.5 ? " class=\"is-active\"" : "";
-      if (Math.abs(row.rate - r.next.annualRate) < 0.001) cls = " class=\"is-active\"";
+      var cls = "";
       html += "<tr" + cls + ">" +
         "<td class=\"num\">" + CK.fmtDec(row.rate, 2) + "%</td>" +
         "<td class=\"num\">" + CK.fmt(row.monthlyPayment) + "</td>" +

@@ -1564,6 +1564,21 @@
     "hub.h1": "돈 계산부터 서류까지, <em>17가지</em> 무료 도구.",
     "hub.lead": "연말정산·월세·장려금·대출 갈아타기까지, 12월부터 2월에 가장 많이 찾는 돈 계산을 한 화면에 모았습니다. 엑셀도 설치도 없이 여기서 바로 끝냅니다.",
     "hub.sec.moneyLead": "매달, 매 건마다 되풀이하는 계산. 숫자만 넣으면 바로 나옵니다. 2026년 세법·요율 기준.",
+    "f.chip8": "800만",
+    "f.chip15": "1,500만",
+    "f.chip22": "2,200만",
+    "f.chip30": "3,000만",
+    "f.chip36": "3,600만",
+    "f.chip40": "4,000만",
+    "f.chip42": "4,200만",
+    "f.chip50": "5,000만",
+    "f.chip55": "5,500만",
+    "f.chip68": "6,800만",
+    "f.chip70": "7,000만",
+    "f.chip100": "1억",
+    "f.chip200": "2억",
+    "f.chip300": "3억",
+    "f.chip500": "5억",
   };
 
   var en = {
@@ -3125,6 +3140,21 @@
     "hub.h1": "From money maths to paperwork, <em>17</em> free tools.",
     "hub.lead": "Year-end tax, rent credit, EITC and refinancing join the money calculators Koreans search for most from December to February.",
     "hub.sec.moneyLead": "The calculations you repeat every month and every deal. Enter the numbers and you are done, on 2026 tax rates.",
+    "f.chip8": "8M",
+    "f.chip15": "15M",
+    "f.chip22": "22M",
+    "f.chip30": "30M",
+    "f.chip36": "36M",
+    "f.chip40": "40M",
+    "f.chip42": "42M",
+    "f.chip50": "50M",
+    "f.chip55": "55M",
+    "f.chip68": "68M",
+    "f.chip70": "70M",
+    "f.chip100": "100M",
+    "f.chip200": "200M",
+    "f.chip300": "300M",
+    "f.chip500": "500M",
   };
 
   global.I18N = { ko: ko, en: en };
