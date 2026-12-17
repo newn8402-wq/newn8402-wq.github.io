@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko" data-tool="refi" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대출 갈아타기 계산기 — 이자 절감·중도상환수수료 손익분기 | CalcKit</title>
+<meta name="description" content="기존 대출 잔액·금리와 새 대출 금리만 넣으면 이자 절감액, 중도상환수수료와 부대비용을 뺀 순이익, 원금 회수까지 걸리는 개월을 계산합니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/loan-refinance.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="대출 갈아타기 계산기 — 이자 절감·손익분기">
+<meta property="og:description" content="금리 1.1%p 낮추면 2억 대출에서 2,570만원이 남습니다. 수수료까지 빼고 계산하세요.">
+<meta property="og:url" content="https://newn8402-wq.github.io/loan-refinance.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-refi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="대출 갈아타기 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 갈아타기 계산기 — 이자 절감·손익분기">
+<meta name="twitter:description" content="이자 절감액에서 중도상환수수료를 빼고, 갈아타는 게 남는지 계산합니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-refi.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자·갈아타기 비교 계산기",
+  "url": "https://newn8402-wq.github.io/loan-refinance.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "기존 대출과 새 대출의 총이자, 중도상환수수료, 순절감, 손익분기를 계산합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "갈아타면 무조건 이득인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이자 절감액이 중도상환수수료와 인지세·근저당 설정·말소 비용을 넘어야 이득입니다. 금리 차가 0.3%p 안쪽이면 수수료를 회수하지 못하는 경우가 많으므로 남은 기간과 비용을 함께 계산해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "대출 상환금액의 0.5~1.5%가 보통이고, 3년 이상 지나면 면제되는 상품이 많습니다. 실제 요율은 금융사 약관과 남은 기간에 따라 다르므로, 갈아타기 전에 기존 대출의 중도상환수수료를 먼저 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "기간을 늘리면 왜 총이자가 늘어나나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월 상환액은 줄지만 이자를 내는 기간이 길어지기 때문입니다. 금리가 낮아져도 기간을 함께 늘리면 총이자가 늘 수 있으므로, 이 계산기의 ‘같은 기간으로 맞춘 비교’와 ‘기간 변화’를 함께 보세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "대환대출을 받으면 DSR은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기존 대출을 상환하면서 새 대출을 받으면 DSR은 보통 그대로이거나 낮아집니다. 다만 기간을 늘리거나 한도를 더하면 달라지므로, 은행 심사 기준으로 확인해야 합니다. 이 계산기는 DSR을 계산하지 않습니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="refi" data-title-key="refi.title" data-desc-key="refi.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="severance-calculator.html" data-nav="sev" data-i18n="nav.sev"></a>
+      <a href="unemployment-calculator.html" data-nav="une" data-i18n="nav.une"></a>
+      <a href="weekly-holiday-pay.html" data-nav="wk" data-i18n="nav.wk"></a>
+      <a href="savings-calculator.html" data-nav="sav" data-i18n="nav.sav"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="refi.kicker"></span>
+      <h1 data-i18n="refi.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="refi.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="refi.old.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.old.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="balance" data-i18n="refi.balance.label"></label>
+              <span class="unit" data-i18n="f.won"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="balance" type="text" inputmode="numeric" autocomplete="off" value="200,000,000">
+            </div>
+            <div class="chips">
+              <button type="button" class="chip" data-refi-balance="100000000">1억</button>
+              <button type="button" class="chip" data-refi-balance="200000000">2억</button>
+              <button type="button" class="chip" data-refi-balance="300000000">3억</button>
+              <button type="button" class="chip" data-refi-balance="500000000">5억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="oldRate" data-i18n="refi.rate.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="oldRate" type="text" inputmode="decimal" autocomplete="off" value="5.2">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="oldMonths" data-i18n="refi.months.label"></label>
+              <span class="unit" data-i18n="f.months"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="oldMonths" type="text" inputmode="numeric" autocomplete="off" value="240">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span data-i18n="refi.method.label"></span></div>
+            <div class="seg" id="oldMethodSeg" role="group" aria-label="기존 상환방식">
+              <button type="button" data-old-method="equal" aria-pressed="true" data-i18n="refi.method.equal"></button>
+              <button type="button" data-old-method="principal" aria-pressed="false" data-i18n="refi.method.principal"></button>
+              <button type="button" data-old-method="bullet" aria-pressed="false" data-i18n="refi.method.bullet"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="refi.new.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.new.hint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="newRate" data-i18n="refi.rate.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="newRate" type="text" inputmode="decimal" autocomplete="off" value="4.1">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="newMonths" data-i18n="refi.months.label"></label>
+              <span class="unit" data-i18n="f.months"></span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="newMonths" type="text" inputmode="numeric" autocomplete="off" value="240">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span data-i18n="refi.method.label"></span></div>
+            <div class="seg" id="newMethodSeg" role="group" aria-label="새 상환방식">
+              <button type="button" data-new-method="equal" aria-pressed="true" data-i18n="refi.method.equal"></button>
+              <button type="button" data-new-method="principal" aria-pressed="false" data-i18n="refi.method.principal"></button>
+              <button type="button" data-new-method="bullet" aria-pressed="false" data-i18n="refi.method.bullet"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="prepayRate" data-i18n="refi.prepay.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="prepayRate" type="text" inputmode="decimal" autocomplete="off" value="1.2" aria-describedby="prepayHint">
+            </div>
+            <p class="field__hint" id="prepayHint" data-i18n="refi.prepay.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="fees" data-i18n="refi.fees.label"></label>
+              <span class="unit" data-i18n="f.won"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="fees" type="text" inputmode="numeric" autocomplete="off" value="600,000" aria-describedby="feesHint">
+            </div>
+            <p class="field__hint" id="feesHint" data-i18n="refi.fees.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+
+        <div class="notice notice--warn mt-10" id="noticeBox" hidden></div>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="refi.result.label"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0원</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="refi.row.oldMonthly"></span><span class="row__v" id="rowOldMonthly">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.newMonthly"></span><span class="row__v" id="rowNewMonthly">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.monthlyDiff"></span><span class="row__v" id="rowMonthlyDiff">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.oldInterest"></span><span class="row__v" id="rowOldInterest">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.newInterest"></span><span class="row__v" id="rowNewInterest">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="refi.row.savings"></span><span class="row__v" id="rowSavings">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.prepay"></span><span class="row__v" id="rowPrepay">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.fees"></span><span class="row__v" id="rowFees">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="refi.row.net"></span><span class="row__v" id="rowNet">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.breakEven"></span><span class="row__v" id="rowBreakEven">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="refi.row.sameTerm"></span><span class="row__v" id="rowSameTerm">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="refi.kpi.monthly"></div><div class="kpi__v" id="kpiMonthly">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="refi.kpi.interest"></div><div class="kpi__v" id="kpiInterest">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="refi.kpi.breakeven"></div><div class="kpi__v" id="kpiBreakeven">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="refi.kpi.term"></div><div class="kpi__v" id="kpiTerm">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="refi.chart.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.chart.hint"></p>
+          <div class="bar-stack mt-10" role="img" aria-label="총이자 비교">
+            <span class="bg-tax" id="barOld" style="width:0%"></span>
+            <span class="bg-net" id="barNew" style="width:0%"></span>
+          </div>
+          <div class="legend">
+            <div class="legend__item"><span class="legend__sw bg-tax"></span><span class="legend__k" data-i18n="refi.chart.old"></span><span class="legend__v" id="barOldValue">—</span></div>
+            <div class="legend__item"><span class="legend__sw bg-net"></span><span class="legend__k" data-i18n="refi.chart.new"></span><span class="legend__v" id="barNewValue">—</span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="refi.scenario.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.scenario.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="refi.scenario.col.rate"></th>
+                  <th data-i18n="refi.scenario.col.monthly"></th>
+                  <th data-i18n="refi.scenario.col.savings"></th>
+                  <th data-i18n="refi.scenario.col.net"></th>
+                </tr>
+              </thead>
+              <tbody id="scenarioBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">04</span><span data-i18n="refi.schedule.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.schedule.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="refi.schedule.col.year"></th>
+                  <th data-i18n="refi.schedule.col.oldBalance"></th>
+                  <th data-i18n="refi.schedule.col.oldInterest"></th>
+                  <th data-i18n="refi.schedule.col.newBalance"></th>
+                  <th data-i18n="refi.schedule.col.newInterest"></th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">05</span><span data-i18n="refi.tips.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="refi.tips.1"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="refi.tips.2"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="refi.tips.3"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="refi.tips.4"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.cross.title"></span></h2>
+          <p class="card__hint" data-i18n="money.cross.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+            <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+            <a href="rent-tax-credit.html" data-i18n="nav.rent"></a>
+            <a href="yearend-tax.html" data-i18n="nav.ye"></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="refi.guides.title"></span></h2>
+          <p class="card__hint" data-i18n="refi.guides.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a class="text-link" href="/guides/loan-repayment-comparison.html" data-i18n="refi.guides.link1"></a>
+            <a class="text-link" href="/guides/" data-i18n="refi.guides.link2"></a>
+          </div>
+        </section>
+
+        <section class="upsell upsell--accent">
+          <div class="upsell__kicker" data-i18n="refi.upsell.kicker"></div>
+          <h3 data-i18n="refi.upsell.title"></h3>
+          <p data-i18n="refi.upsell.desc"></p>
+          <ul>
+            <li data-i18n="refi.upsell.item1"></li>
+            <li data-i18n="refi.upsell.item2"></li>
+            <li data-i18n="refi.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/rental-property-roi-calculator" target="_blank" rel="noopener"><span data-i18n="refi.upsell.cta"></span> →</a>
+            <span class="upsell__price" data-i18n="refi.upsell.price" data-i18n-html></span>
+          </div>
+          <p class="upsell__note" data-i18n="refi.upsell.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="refi.note.1"></p>
+            <p class="fineprint" data-i18n="refi.note.2"></p>
+            <p class="fineprint" data-i18n="refi.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head"><h2 data-i18n="money.faq.title"></h2></div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="refi.faq1.q"></summary>
+          <p data-i18n="refi.faq1.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="refi.faq2.q"></summary>
+          <p data-i18n="refi.faq2.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="refi.faq3.q"></summary>
+          <p data-i18n="refi.faq3.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="refi.faq4.q"></summary>
+          <p data-i18n="refi.faq4.a"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="yearend-tax.html" data-i18n="nav.ye"></a>
+        <a href="rent-tax-credit.html" data-i18n="nav.rent"></a>
+        <a href="eitc-calculator.html" data-i18n="nav.eitc"></a>
+        <a href="loan-refinance.html" data-i18n="nav.refi"></a>
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+        <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+        <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+        <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-refi.js"></script>
+<script src="assets/page-refi.js"></script>
+</body>
+</html>
