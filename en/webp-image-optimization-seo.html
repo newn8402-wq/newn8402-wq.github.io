@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-tool="image" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebP Compression & Core Web Vitals Guide | CalcKit Guides</title>
+<meta name="description" content="How WebP compression improves Largest Contentful Paint and the other Core Web Vitals: the 2.5 s LCP, 200 ms INP and 0.1 CLS thresholds, quality settings, responsive image markup, and a browser-side converter workflow that cuts image bytes by 65–75%.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/webp-image-optimization-seo.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="WebP compression and Core Web Vitals: the 65–75% you can cut">
+<meta property="og:description" content="LCP 2.5 s, INP 200 ms, CLS 0.1 — and how one WebP conversion took a 1.2 MB hero to 360 KB.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/webp-image-optimization-seo.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/assets/og/og-webp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WebP compression and Core Web Vitals guide">
+<meta property="article:published_time" content="2026-12-17T10:55:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T10:55:00+09:00">
+<meta property="article:section" content="SEO · Performance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebP compression and Core Web Vitals">
+<meta name="twitter:description" content="Thresholds, quality settings, markup and a worked 1.2 MB → 360 KB example.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/assets/og/og-webp.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "WebP Compression & Core Web Vitals Guide",
+  "description": "How WebP compression improves Largest Contentful Paint and the other Core Web Vitals: the 2.5 s LCP, 200 ms INP and 0.1 CLS thresholds, quality settings, responsive image markup, and a browser-side converter workflow that cuts image bytes by 65–75%.",
+  "inLanguage": "en-US",
+  "datePublished": "2026-12-17T10:55:00+09:00",
+  "dateModified": "2026-12-17T10:55:00+09:00",
+  "articleSection": "SEO · Performance",
+  "keywords": "WebP, Core Web Vitals, Largest Contentful Paint, LCP, INP, CLS, image compression, image optimization, responsive images, fetchpriority",
+  "author": {
+    "@type": "Person",
+    "name": "Dongyoung Lim",
+    "url": "https://newn8402-wq.github.io/en/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcKit Guides",
+    "url": "https://newn8402-wq.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://newn8402-wq.github.io/en/webp-image-optimization-seo.html"
+  },
+  "image": "https://newn8402-wq.github.io/en/assets/og/og-webp.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Core Web Vitals thresholds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Good is LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less, measured at the 75th percentile of page views. Poor is LCP above 4 seconds, INP above 500 milliseconds and CLS above 0.25. Google's field data, including the Search Console Core Web Vitals report, is evaluated at the 75th percentile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much smaller is WebP than JPEG or PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google reports WebP typically achieves about 30% more compression than JPEG without a loss of quality, and lossless WebP images are about 26% smaller than comparable PNGs. In a worked example a 1.2 MB JPEG resized to 1600 px and saved as WebP at quality 80 came to 360 KB — 70% smaller — and a 480 KB PNG came to 120 KB, 75% smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does WebP improve LCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can, because images are often the largest contentful paint element and LCP includes the time to download and render them. Smaller files plus correct dimensions and fetchpriority can cut LCP from 3.8 seconds to 1.9 seconds in a typical hero-image case. Compression alone will not fix slow server response or render-blocking scripts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality setting should I use for WebP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quality 75 to 80 is a good starting point for photographs; check text-heavy graphics and fine detail by eye. Resize to the maximum dimensions the page actually displays before compressing, never upscale, and compare the result with the original. If the WebP file is larger than the source, lower the quality or keep the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are all browsers and image tools able to open WebP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All current major browsers do: Chrome, Edge, Firefox and Safari 14 or later support WebP, including transparency. Some older desktop tools and email clients do not, so keep a JPEG or PNG fallback for places outside the browser. In HTML, a picture element with a WebP source and a JPEG fallback handles this automatically."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit Guides home">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">Practical guides</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html">Guides</a>
+      <a href="https://newn8402-wq.github.io/">Free calculators</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">Margin calculator</a>
+      <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Guides</a></li>
+        <li>SEO · Performance</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">SEO · Performance</span>
+      <h1>WebP Compression &amp; Core Web Vitals Guide</h1>
+      <p class="article-head__lead">Images are usually the largest element on the page and the first thing to fix when Largest Contentful Paint is slow. This guide lays out the 2026 Core Web Vitals thresholds, where WebP fits, the settings that matter, and a worked example that turns a 1.2 MB hero JPEG into a <strong>360 KB WebP</strong> — cutting LCP from 3.8 seconds to 1.9 seconds.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>Published December 17, 2026</span>
+        <span>12 min read</span>
+        <span>Checked 2026-12-17</span>
+        <span>Dongyoung Lim</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">In three lines</span>
+      <ul>
+        <li><strong>The thresholds:</strong> good is LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of page views; poor is LCP &gt; 4 s, INP &gt; 500 ms and CLS &gt; 0.25.</li>
+        <li><strong>WebP is typically about 30% smaller than JPEG</strong> and lossless WebP about 26% smaller than PNG, with support in every current major browser. Resize before you compress — 4032 px photos do not belong in an 800 px box.</li>
+        <li><strong>Compression alone is not enough:</strong> set width and height to stop layout shift, use fetchpriority="high" on the LCP image, lazy-load only below the fold, and check field data in Search Console.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="why-images">1. Why images are the first place to look</h2>
+        <p>When a page takes four seconds to load, the cause is usually near the top of the page: a hero image, a banner, or a product photo. Images are often the largest content element in the viewport, so they are the element that decides Largest Contentful Paint (LCP) — one of the three Core Web Vitals Google uses to describe real page experience. They are also the easiest part of a page to shrink without changing a line of design.</p>
+        <p>Compression is not only a technical nicety. Every extra hundred kilobytes is downloaded on every visit, with a particular cost on mobile connections where latency and slower CPUs make large, badly sized images expensive. A 2.4 MB PNG hero turned into an 840 KB WebP saves 1.56 MB on the first view and on every repeat visitor with an empty cache.</p>
+        <p>This guide explains the Core Web Vitals thresholds, where WebP fits, how to choose settings, and how to verify the result — using the same client-side converter that runs in your browser.</p>
+
+        <h2 id="cwl">2. The Core Web Vitals thresholds in 2026</h2>
+        <p>Core Web Vitals are three field metrics: loading (LCP), interactivity (INP) and visual stability (CLS). Google classifies a page using the 75th percentile of page views, which means at least 75% of visits must meet the “good” bar. A long tail of slow mobile visits hurts more than a single fast test suggests.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 1. Core Web Vitals thresholds (75th percentile)</caption>
+            <thead>
+              <tr><th>Metric</th><th>Good</th><th>Needs improvement</th><th>Poor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Largest Contentful Paint (LCP)</strong></td><td class="num">≤ 2.5 s</td><td class="num">≤ 4.0 s</td><td class="num">&gt; 4.0 s</td></tr>
+              <tr><td><strong>Interaction to Next Paint (INP)</strong></td><td class="num">≤ 200 ms</td><td class="num">≤ 500 ms</td><td class="num">&gt; 500 ms</td></tr>
+              <tr><td><strong>Cumulative Layout Shift (CLS)</strong></td><td class="num">≤ 0.1</td><td class="num">≤ 0.25</td><td class="num">&gt; 0.25</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>LCP is the one images most directly affect. It measures when the largest text block or image in the viewport finishes rendering. Image weight, wrong dimensions, late discovery in the HTML and no width or height attributes all push it later. INP is about responsiveness to taps and clicks, so images matter there only if decoding or layout work blocks the main thread. CLS is about unexpected movement — an image without reserved space is a classic cause.</p>
+
+        <h2 id="webp">3. Where WebP fits</h2>
+        <p>WebP is an image format developed by Google with both lossy and lossless modes, transparency and animation. Its lossy compression is based on VP8 video keyframe coding and is designed to deliver smaller files than JPEG at similar perceived quality. Google's own documentation states WebP typically achieves about 30% more compression than JPEG without a loss of quality, and lossless WebP is about 26% smaller than PNG.</p>
+        <p>Browser support is no longer a reason to hesitate. Chrome, Edge, Firefox and Safari 14 or later all decode WebP, including transparent images. If you need to support very old tools or email clients, keep a JPEG or PNG fallback and serve WebP through a <code>&lt;picture&gt;</code> element.</p>
+        <p>When not to use WebP: tiny icons and QR codes that are better as inline SVG, already-compressed camera originals that you cannot re-encode without a visible loss, and graphics where a vector format stays sharp at every size. For photographs, product shots, screenshots and most social images, WebP is the default choice.</p>
+
+        <h2 id="settings">4. The settings that matter</h2>
+        <ul>
+          <li><strong>Resize first.</strong> Do not serve a 4032 × 3024 phone photo in a 800-pixel container. Resize to the largest size the page displays, then compress.</li>
+          <li><strong>Never upscale.</strong> A canvas or converter should cap output at the original dimensions; upscaling adds bytes and blur.</li>
+          <li><strong>Quality 75–80</strong> for photos is a good starting point. Lower it for background images; raise it only when fine text or sharp edges are visible in the comparison.</li>
+          <li><strong>Keep transparency</strong> on logos and cut-out product images by using WebP with alpha rather than flattening to JPEG.</li>
+          <li><strong>Compare sizes.</strong> If the converted WebP is larger than the source — possible when a small PNG is converted to lossy — keep the original or lower the quality.</li>
+          <li><strong>One file per display size</strong> where it matters, using <code>srcset</code> for mobile and desktop variants rather than one oversized image.</li>
+        </ul>
+
+        <h2 id="worked">5. Worked example: bytes saved and LCP</h2>
+        <div class="example">
+          <div class="example__head">From a 1.2 MB camera JPEG to a 360 KB WebP hero</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Source: JPEG 4032 × 3024, 1.2 MB</span><span class="row__v">1,200 KB</span></div>
+              <div class="row"><span class="row__k">Resize to 1600 × 1200 (no upscaling)</span><span class="row__v">step 1</span></div>
+              <div class="row"><span class="row__k">Convert to WebP, quality 80</span><span class="row__v">360 KB</span></div>
+              <div class="row row--total"><span class="row__k">Bytes saved</span><span class="row__v">70.0%</span></div>
+              <div class="row"><span class="row__k">LCP before (mobile field)</span><span class="row__v">3.8 s</span></div>
+              <div class="row"><span class="row__k">LCP after</span><span class="row__v">1.9 s</span></div>
+              <div class="row"><span class="row__k">LCP improvement</span><span class="row__v">1.9 s faster</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 2. Compression savings on typical page images</caption>
+            <thead>
+              <tr><th>Original</th><th class="num">Original size</th><th class="num">WebP result</th><th class="num">Saved</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Phone JPEG 4032 × 3024 → 1600 px</td><td class="num">1,200 KB</td><td class="num">360 KB</td><td class="num">70.0%</td></tr>
+              <tr><td>Flat-colour PNG → WebP</td><td class="num">480 KB</td><td class="num">120 KB</td><td class="num">75.0%</td></tr>
+              <tr><td>Screenshot PNG</td><td class="num">2,400 KB</td><td class="num">840 KB</td><td class="num">65.0%</td></tr>
+              <tr><td>Product photo JPEG</td><td class="num">380 KB</td><td class="num">96 KB</td><td class="num">74.7%</td></tr>
+              <tr><td>Blog hero JPEG</td><td class="num">640 KB</td><td class="num">150 KB</td><td class="num">76.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The savings depend on the image: a noisy photograph saves less than a flat graphic, and a small PNG converted to lossy WebP can even grow. The pattern holds, though — resizing to the display size and encoding at quality 75–80 removes the majority of bytes before any other performance work. In the example above, the LCP fell from 3.8 seconds to 1.9 seconds, crossing from “poor” into “good” territory, and CLS improved from 0.18 to 0.04 once the image had explicit width and height.</p>
+
+        <h2 id="html">6. Markup that keeps the gains</h2>
+        <p>Compression only helps if the browser also knows what it is getting. Four attributes matter most:</p>
+        <pre><code>&lt;picture&gt;
+  &lt;source srcset="hero-1600.webp 1600w, hero-800.webp 800w"
+          sizes="(max-width: 800px) 100vw, 800px" type="image/webp"&gt;
+  &lt;img src="hero-1600.jpg" width="1600" height="1200" alt="Product on a desk"
+       fetchpriority="high" decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+        <ul>
+          <li><strong>width and height</strong> on every image so the browser reserves space and CLS stays near zero.</li>
+          <li><strong>fetchpriority="high"</strong> on the LCP image so it is discovered and fetched early; do not give it <code>loading="lazy"</code>.</li>
+          <li><strong>loading="lazy"</strong> only for images below the fold.</li>
+          <li><strong>srcset and sizes</strong> so phones do not download desktop-sized files.</li>
+        </ul>
+        <p>Also check what discovery looks like in the HTML: a hero image set through CSS background-image is found later than an <code>img</code> or <code>picture</code>, and often delayed the most. Preloading a critical hero or moving it into markup is usually worth more than a few extra kilobytes of compression.</p>
+
+        <h2 id="measure">7. Measure in the field, not only in a lab test</h2>
+        <p>Run PageSpeed Insights or Lighthouse to find the obvious problems, but remember that it is a lab test with one device and one network. The number Google uses is field data from real users in the Chrome User Experience Report, surfaced in the Search Console Core Web Vitals report. Check the mobile tab and the 75th percentile; a page that passes on a fast desktop can still fail on mobile.</p>
+        <p>When you change an image, compare before and after in the same conditions: file size, dimensions, LCP and CLS. If LCP does not move, the bottleneck is elsewhere — server response time, render-blocking CSS or a late-loading script — and more compression will not fix it.</p>
+
+        <div class="toolbox">
+          <span class="toolbox__k">Free tool</span>
+          <h3>Convert and resize images in the browser — nothing is uploaded</h3>
+          <p>CalcKit's image converter uses the HTML5 Canvas in your own browser to turn PNG, JPG and WebP files into WebP, JPG or PNG. Set a maximum width and height (1,600 px by default), choose a quality value and download the result. No file ever leaves the device, which also makes it safe for private screenshots and client images.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/image-converter.html">Open the free image converter →</a>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">Tool for this job</span>
+          <h3>130 Practical AI Prompts &amp; Workflows — $9</h3>
+          <p>Once the page is fast, the next bottleneck is usually the copy around the images: titles, alt text, landing pages and SEO briefs. This pack holds 130 reusable prompts across ten parts of a one-person business — including SEO, content, ads and landing pages — plus 12 chained workflows and a searchable CSV.</p>
+          <ul>
+            <li>130 prompts with named roles, variables and output formats</li>
+            <li>12 workflows from offer launch to a month of content</li>
+            <li>PDF guide, CSV library and Markdown version for Notion or Obsidian</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/ai-prompt-workflow-pack" target="_blank" rel="noopener sponsored">See the AI Prompt &amp; Workflow Pack ($9) →</a>
+            <span class="promo__price">$9</span>
+          </div>
+          <p class="promo__note">This article is general information about web performance, not professional advice for a specific site. Verify Core Web Vitals in Search Console and PageSpeed Insights for your own pages.</p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What are the Core Web Vitals thresholds?</summary>
+            <p>Good is LCP of 2.5 seconds or less, INP of 200 milliseconds or less, and CLS of 0.1 or less, measured at the 75th percentile of page views. Poor is LCP above 4 seconds, INP above 500 milliseconds and CLS above 0.25. Google's field data, including the Search Console Core Web Vitals report, is evaluated at the 75th percentile.</p>
+          </details>
+          <details>
+            <summary>How much smaller is WebP than JPEG or PNG?</summary>
+            <p>Google reports WebP typically achieves about 30% more compression than JPEG without a loss of quality, and lossless WebP images are about 26% smaller than comparable PNGs. In a worked example a 1.2 MB JPEG resized to 1600 px and saved as WebP at quality 80 came to 360 KB — 70% smaller — and a 480 KB PNG came to 120 KB, 75% smaller.</p>
+          </details>
+          <details>
+            <summary>Does WebP improve LCP?</summary>
+            <p>It can, because images are often the largest contentful paint element and LCP includes the time to download and render them. Smaller files plus correct dimensions and fetchpriority can cut LCP from 3.8 seconds to 1.9 seconds in a typical hero-image case. Compression alone will not fix slow server response or render-blocking scripts.</p>
+          </details>
+          <details>
+            <summary>What quality setting should I use for WebP?</summary>
+            <p>Quality 75 to 80 is a good starting point for photographs; check text-heavy graphics and fine detail by eye. Resize to the maximum dimensions the page actually displays before compressing, never upscale, and compare the result with the original. If the WebP file is larger than the source, lower the quality or keep the original.</p>
+          </details>
+          <details>
+            <summary>Are all browsers and image tools able to open WebP?</summary>
+            <p>All current major browsers do: Chrome, Edge, Firefox and Safari 14 or later support WebP, including transparency. Some older desktop tools and email clients do not, so keep a JPEG or PNG fallback for places outside the browser. In HTML, a picture element with a WebP source and a JPEG fallback handles this automatically.</p>
+          </details>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>Sources and dates checked</h2>
+          <ol>
+            <li>web.dev — <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener nofollow">Web Vitals</a> (Core Web Vitals thresholds and the 75th percentile rule), updated 2024-10-31, checked 2026-12-17.</li>
+            <li>web.dev — <a href="https://web.dev/articles/defining-core-web-vitals-thresholds" target="_blank" rel="noopener nofollow">How the Core Web Vitals metrics thresholds were defined</a>, checked 2026-12-17.</li>
+            <li>web.dev — <a href="https://web.dev/learn/images/webp" target="_blank" rel="noopener nofollow">Image formats: WebP</a>, checked 2026-12-17.</li>
+            <li>Google for Developers — <a href="https://developers.google.com/speed/webp/faq" target="_blank" rel="noopener nofollow">WebP FAQ</a> (30% smaller than JPEG, 26% smaller than PNG lossless; browser support), checked 2026-12-17.</li>
+            <li>MDN — <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" target="_blank" rel="noopener nofollow">HTMLCanvasElement.toBlob()</a> (image/webp and quality parameter), checked 2026-12-17.</li>
+            <li>Google Search Console Help — <a href="https://support.google.com/webmasters/answer/9205520?hl=en" target="_blank" rel="noopener nofollow">Core Web Vitals report</a>, checked 2026-12-17.</li>
+          </ol>
+          <p class="small mt-10">Checked December 17, 2026. Rules, rates and thresholds change; verify current official guidance before relying on a figure.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>Disclosure</b> · This article is general information — not tax, legal, accounting or business advice. It links to a digital product sold by this site's owner, and a purchase generates revenue for the site.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>Copy link</button></span>
+          <span>First published 2026-12-17 · Last updated 2026-12-17</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="Contents">
+        <div class="toc__k">Contents</div>
+        <ol>
+          <li><a href="#why-images">Why images come first</a></li>
+          <li><a href="#cwl">Core Web Vitals thresholds</a></li>
+          <li><a href="#webp">Where WebP fits</a></li>
+          <li><a href="#settings">Settings that matter</a></li>
+          <li><a href="#worked">Worked example</a></li>
+          <li><a href="#html">Markup that keeps the gains</a></li>
+          <li><a href="#measure">Measure in the field</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>Read 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>Read next</h2>
+      <div class="related__grid">
+        <a href="etsy-seller-fees/">
+          <span class="related__tag">E-commerce</span>
+          <div class="related__title">Etsy seller fees and net profit margin</div>
+          <div class="related__desc">Product photos convert better when the page loads fast.</div>
+        </a>
+        <a href="breakeven-roas/">
+          <span class="related__tag">Advertising</span>
+          <div class="related__title">Break-even ROAS and the ad spend formula</div>
+          <div class="related__desc">Faster landing pages lower the CPC you can afford.</div>
+        </a>
+        <a href="qr-code-marketing-use-cases.html">
+          <span class="related__tag">Marketing</span>
+          <div class="related__title">QR code sizing, print specs and use cases</div>
+          <div class="related__desc">Another browser-only tool for small businesses.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">Money math for freelancers, sellers and creators — with the numbers shown.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="index.html">Guides</a>
+        <a href="about.html">Editorial policy</a>
+        <a href="privacy.html">Privacy &amp; ads</a>
+        <a href="https://newn8402-wq.github.io/">Free calculators</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+      </div>
+      <small>Every figure here is a model, not a promise. Business, tax and investment decisions remain yours.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

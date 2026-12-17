@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-tool="qr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Sizing, Print Specs &amp; Small Business Use Cases | CalcKit Guides</title>
+<meta name="description" content="How QR codes work — versions 1–40, the 4-module quiet zone, L/M/Q/H error correction — how big to print them for a given scan distance, how much data fits, small-business use cases and the seven mistakes that stop a code scanning.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/qr-code-marketing-use-cases.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="QR code sizing, print specs and small business use cases">
+<meta property="og:description" content="From 2.5 cm business cards to 50 cm window signs — the distance rule, capacity table and print checklist.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/qr-code-marketing-use-cases.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/assets/og/og-qr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR code sizing, print specifications and small business use cases">
+<meta property="article:published_time" content="2026-12-17T10:55:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T10:55:00+09:00">
+<meta property="article:section" content="Marketing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QR code sizing, print specs and use cases">
+<meta name="twitter:description" content="The 10:1 rule, 4-module quiet zone, capacity by version — and seven mistakes to avoid.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/assets/og/og-qr.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "QR Code Sizing, Print Specs &amp; Small Business Use Cases",
+  "description": "How QR codes work — versions 1–40, the 4-module quiet zone, L/M/Q/H error correction — how big to print them for a given scan distance, how much data fits, small-business use cases and the seven mistakes that stop a code scanning.",
+  "inLanguage": "en-US",
+  "datePublished": "2026-12-17T10:55:00+09:00",
+  "dateModified": "2026-12-17T10:55:00+09:00",
+  "articleSection": "Marketing",
+  "keywords": "QR code size, QR code print specifications, quiet zone, error correction level, QR code capacity, QR code business card, small business QR marketing",
+  "author": {
+    "@type": "Person",
+    "name": "Dongyoung Lim",
+    "url": "https://newn8402-wq.github.io/en/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcKit Guides",
+    "url": "https://newn8402-wq.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://newn8402-wq.github.io/en/qr-code-marketing-use-cases.html"
+  },
+  "image": "https://newn8402-wq.github.io/en/assets/og/og-qr.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How big should I print a QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For handheld scanning at about 15–25 cm, print the code at least 2 cm (0.8 in) square, and keep each module at 0.4 mm or wider. A common rule of thumb is a 10:1 ratio between scan distance and code width: a 3 cm code is comfortable at about 30 cm, and a 10 cm poster code at about 1 metre. Always include the 4-module quiet zone in the footprint."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a QR code's quiet zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The quiet zone is a clear margin around the symbol that contains no other graphics. ISO/IEC 18004 requires at least four modules wide on all four sides. Without it, the scanner cannot separate the code from the surrounding design; on a coloured or busy background, place the code on a white box that includes the margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which error correction level should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Level L recovers about 7% of damaged modules, M about 15%, Q about 25% and H about 30%. Use M for ordinary print, Q for outdoors or rough handling, and H when a logo or text is placed over the centre of the code. Higher levels add data and can push the code to the next version, making modules smaller unless the printed size grows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much text or URL fits in a QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard goes up to version 40, but for small-business codes versions 1 to 10 are plenty. In byte mode the calculator's encoder handles up to 14 bytes at version 1-M and 42 bytes at version 3-M, up to 213 bytes at version 10-M. A 30-byte URL such as https://newn8402-wq.github.io/ fits at version 3-M with room to spare. Shorter links make simpler codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do QR codes expire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A static QR code never expires: the encoded data is in the pattern itself. A “dynamic” QR code from a third-party service points to a short link on that service, which can be edited or stopped if you stop paying. For print that must last — packaging, signs, invoices — generate a static code and keep the destination URL under your own control."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit Guides home">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">Practical guides</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html">Guides</a>
+      <a href="https://newn8402-wq.github.io/">Free calculators</a>
+      <a href="https://newn8402-wq.github.io/ecommerce-margin.html">Margin calculator</a>
+      <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Guides</a></li>
+        <li>Marketing</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">Marketing · Print</span>
+      <h1>QR Code Sizing, Print Specs &amp; Small Business Use Cases</h1>
+      <p class="article-head__lead">A QR code is a grid of modules, a four-module quiet zone and a version number that grows with the payload. Print it too small, put a logo on it without error correction, or wrap a 120-character tracking URL into a 2 cm label, and the phone simply will not read it. Here is how to size, print and use QR codes that work.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>Published December 17, 2026</span>
+        <span>11 min read</span>
+        <span>Checked 2026-12-17</span>
+        <span>Dongyoung Lim</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">In three lines</span>
+      <ul>
+        <li><strong>Size by distance:</strong> a 10:1 rule of thumb — 1 cm of code width per 10 cm of scan distance — and at least 2 cm (0.8 in) square for handheld scanning. Keep modules 0.4 mm or wider.</li>
+        <li><strong>Capacity grows with versions:</strong> a 30-byte URL fits version 3-M (29 × 29 modules, 42-byte capacity). Longer tracking URLs force a higher version and smaller modules at the same print size.</li>
+        <li><strong>Leave the quiet zone:</strong> four modules of clear space on all sides, dark modules on a light background, error correction M for clean print and H when a logo sits in the centre.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="how-qr-works">1. What is inside a QR code</h2>
+        <p>A QR code is a square grid of black and white modules. Three large squares in the corners are the finder patterns that tell a scanner how to orient the code; smaller alignment patterns help with larger symbols. Everything else is data plus Reed-Solomon error correction, which lets a scanner still read the code when part of it is smudged, printed on a curve or covered by a logo.</p>
+        <p>The grid comes in versions. Version 1 has 21 × 21 modules, and every step up adds 4 modules to a side: the side length is <code>17 + 4 × version</code>, up to version 40 at 177 × 177. Around the grid, ISO/IEC 18004 requires a <strong>quiet zone of at least four modules</strong> on all four sides. That margin is not decoration; it is how the scanner finds the edge of the symbol.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 1. QR error correction levels</caption>
+            <thead>
+              <tr><th>Level</th><th class="num">Recoverable damage</th><th>Use it for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>L</strong></td><td class="num">~7%</td><td>Clean digital displays, short links, maximum data in a small symbol.</td></tr>
+              <tr><td><strong>M</strong></td><td class="num">~15%</td><td>The default for office print, flyers and packaging.</td></tr>
+              <tr><td><strong>Q</strong></td><td class="num">~25%</td><td>Outdoor posters, surfaces that can scuff or get dirty.</td></tr>
+              <tr><td><strong>H</strong></td><td class="num">~30%</td><td>Any code with a logo or text over the centre.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Higher correction sounds strictly better, but it is a trade: more redundancy means more data codewords for the same payload, so the symbol moves to a higher version and each module gets smaller at a fixed print size. For a clean flyer, M is usually the right balance; for a code on the back of a van or with a logo in the middle, H earns its extra density.</p>
+
+        <h2 id="capacity">2. How much data fits (and why the URL length matters)</h2>
+        <p>The encoder in the CalcKit QR generator uses byte mode, which handles any UTF-8 text, with versions 1 to 10 and all four error correction levels. The byte capacity for a version is limited by the number of data codewords: a short capacity table makes the trade-offs obvious.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 2. Byte-mode capacity by version and error correction level</caption>
+            <thead>
+              <tr><th>Version</th><th class="num">Modules</th><th class="num">L</th><th class="num">M</th><th class="num">Q</th><th class="num">H</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="num">21 × 21</td><td class="num">17 B</td><td class="num">14 B</td><td class="num">11 B</td><td class="num">7 B</td></tr>
+              <tr><td>2</td><td class="num">25 × 25</td><td class="num">32 B</td><td class="num">26 B</td><td class="num">20 B</td><td class="num">14 B</td></tr>
+              <tr><td>3</td><td class="num">29 × 29</td><td class="num">53 B</td><td class="num">42 B</td><td class="num">32 B</td><td class="num">24 B</td></tr>
+              <tr><td>4</td><td class="num">33 × 33</td><td class="num">78 B</td><td class="num">62 B</td><td class="num">46 B</td><td class="num">34 B</td></tr>
+              <tr><td>5</td><td class="num">37 × 37</td><td class="num">106 B</td><td class="num">84 B</td><td class="num">60 B</td><td class="num">44 B</td></tr>
+              <tr><td>6</td><td class="num">41 × 41</td><td class="num">134 B</td><td class="num">106 B</td><td class="num">74 B</td><td class="num">58 B</td></tr>
+              <tr><td>7</td><td class="num">45 × 45</td><td class="num">154 B</td><td class="num">122 B</td><td class="num">86 B</td><td class="num">64 B</td></tr>
+              <tr><td>8</td><td class="num">49 × 49</td><td class="num">192 B</td><td class="num">152 B</td><td class="num">108 B</td><td class="num">84 B</td></tr>
+              <tr><td>9</td><td class="num">53 × 53</td><td class="num">230 B</td><td class="num">180 B</td><td class="num">130 B</td><td class="num">98 B</td></tr>
+              <tr><td>10</td><td class="num">57 × 57</td><td class="num">271 B</td><td class="num">213 B</td><td class="num">151 B</td><td class="num">119 B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A URL gets longer very quickly. <code>https://newn8402-wq.github.io/</code> is 30 bytes: at error correction M it fits in version 3 (42-byte capacity), while at L it slips into version 2 (32 bytes). At H it needs version 4. Same link, three different grid sizes — and the smaller grid means bigger modules at the same printed size, which is exactly what you want on a product label.</p>
+        <p>Long UTM parameters are the usual culprit. If a tracking URL pushes the code from version 3 to version 8, the modules shrink by half on the same label. Use a short link or a redirect under your own domain, and keep the source parameters in the redirect if you need attribution.</p>
+
+        <h2 id="sizing">3. Sizing and print specifications</h2>
+        <p>Two rules cover most print decisions. First, the <strong>10:1 distance rule</strong>: the outer width of the code (excluding the quiet zone, or the printed symbol itself) should be at least one tenth of the scanning distance. A 3 cm code is comfortable at roughly 30 cm; a 10 cm poster code at about 1 metre. Second, the <strong>module floor</strong>: keep each module at 0.4 mm or wider in commercial print so ink spread on paper does not merge neighbouring squares.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 3. QR sizing by placement</caption>
+            <thead>
+              <tr><th>Placement</th><th>Typical scan distance</th><th>Recommended code size</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Business card</td><td>15–20 cm</td><td>2.5 cm square</td><td>Short URL only; keep a white margin.</td></tr>
+              <tr><td>Product label / packaging</td><td>20–30 cm</td><td>2–3 cm square</td><td>Matte or coated stock; avoid curved seams.</td></tr>
+              <tr><td>Table tent / receipt</td><td>30–50 cm</td><td>3–4 cm square</td><td>High contrast, no lamination glare.</td></tr>
+              <tr><td>Flyer / poster</td><td>0.5–1.5 m</td><td>5–15 cm square</td><td>Increase size if the poster is above eye level.</td></tr>
+              <tr><td>Outdoor sign / window</td><td>2–5 m</td><td>20–50 cm square</td><td>Use level Q or H; proof with a phone at the real distance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Contrast matters as much as size. Dark modules on a light background scan best; inverted codes (light on dark) fail on some readers. Avoid placing the code over photography or a gradient — put it on a solid white or light rectangle that includes the four-module margin. For digital use, export SVG so the code stays sharp at any zoom; for print, a PNG at 300 DPI or an SVG placed in the layout works well.</p>
+        <div class="example">
+          <div class="example__head">Worked example — 30-byte URL at error correction M</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">URL https://newn8402-wq.github.io/</span><span class="row__v">30 bytes → version 3, 29 modules</span></div>
+              <div class="row"><span class="row__k">With 4-module quiet zone</span><span class="row__v">29 + 8 = 37 modules across</span></div>
+              <div class="row"><span class="row__k">0.5 mm per module</span><span class="row__v">14.5 mm code · 18.5 mm with margin</span></div>
+              <div class="row"><span class="row__k">2.0 mm per module</span><span class="row__v">58 mm code · 74 mm with margin</span></div>
+              <div class="row row--total"><span class="row__k">10:1 rule</span><span class="row__v">18.5 mm code ≈ 18.5 cm scan distance</span></div>
+            </div>
+          </div>
+        </div>
+        <p>At 0.5 mm per module, the 18.5 mm footprint is fine for a business card or a small product label. For a flyer read at arm’s length, scale the modules to about 1 mm (37 mm total) or 2 mm (74 mm total); the same grid then carries comfortably to a metre or more.</p>
+
+        <h2 id="use-cases">4. Small-business use cases that actually get scanned</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>Table 4. QR code placements for a small business</caption>
+            <thead>
+              <tr><th>Placement</th><th>Send people to</th><th>Why it works</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Product packaging or hang tag</td><td>How-to video, care guide or reorder page</td><td>Answers the question a buyer has while holding the product.</td></tr>
+              <tr><td>Invoice or receipt footer</td><td>Payment page or next-order offer</td><td>Paying is one scan away instead of typing a long URL.</td></tr>
+              <tr><td>Table tent / counter card</td><td>Menu, review form or loyalty sign-up</td><td>Captures the customer at the moment they are deciding.</td></tr>
+              <tr><td>Flyer / window poster</td><td>Booking page or limited-time offer</td><td>Turns offline attention into a measurable visit and lets you track print runs with a unique link.</td></tr>
+              <tr><td>Business card</td><td>Portfolio, contact card or booking calendar</td><td>Replaces a long URL and can add a vCard download.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The best QR campaigns answer a specific question or remove one step. “See how to refill it” on a cleaning product, “leave a review” on a receipt, “join the loyalty list” on a table tent. One destination per code, one short URL, and a landing page that works on a phone. If you want to compare two placements, generate two short links or two codes pointing to URLs with different UTM parameters.</p>
+
+        <h2 id="mistakes">5. Seven mistakes that stop a QR code scanning</h2>
+        <ul>
+          <li><strong>Too small for the distance.</strong> A 1.5 cm code on a poster read from two metres fails the 10:1 rule no matter how good the printer is.</li>
+          <li><strong>No quiet zone.</strong> Placing the code flush against text, a border or another image removes the four-module margin the scanner needs.</li>
+          <li><strong>Low contrast or inverted colours.</strong> Light code on a dark background may work on one phone and fail on another; keep dark on light.</li>
+          <li><strong>A long URL with tracking parameters.</strong> The longer the payload, the higher the version and the smaller each module becomes on the same label.</li>
+          <li><strong>A logo without enough error correction.</strong> Use level H and keep the logo within about a quarter of the code area.</li>
+          <li><strong>Stretched or skewed printing.</strong> Keep the square aspect ratio and check on curved packaging where the pattern warps.</li>
+          <li><strong>Not testing the final print.</strong> Scan the actual printed sample from the actual distance with two different phones before the run.</li>
+        </ul>
+
+        <h2 id="toolbox">6. Generate one in the browser</h2>
+        <div class="toolbox">
+          <span class="toolbox__k">Free tool</span>
+          <h3>CalcKit QR generator — SVG and PNG download, no tracking</h3>
+          <p>The CalcKit QR generator encodes text in byte mode with versions 1 to 10, error correction L/M/Q/H and a built-in four-module quiet zone. Choose the error correction level and size, and download as SVG (best for print) or PNG. The code is generated entirely in your browser by JavaScript — nothing is sent to a server, there is no account, and the code never expires.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/qr-generator.html">Open the free QR code generator →</a>
+        </div>
+
+        <div class="promo">
+          <span class="promo__k">Tool for this job</span>
+          <h3>100 Viral Hooks + 90-Day Content Calendar OS — $7</h3>
+          <p>If a QR code sends people to your Threads, Reels or Shorts, the next problem is what they find. This pack gives you 100 openers across ten categories and a 90-day content calendar linked to a hook bank, with a dashboard for views, engagement rate and best platform.</p>
+          <ul>
+            <li>100 hooks with a template, a worked example and platform notes</li>
+            <li>90-day dated calendar (XLSX) with dropdowns and auto-filled hooks</li>
+            <li>Hook bank with a “used” counter, plus a platform and pillar dashboard</li>
+          </ul>
+          <div class="promo__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/viral-hooks-content-calendar" target="_blank" rel="noopener sponsored">See the Hooks &amp; Content Calendar ($7) →</a>
+            <span class="promo__price">$7</span>
+          </div>
+          <p class="promo__note">This article is general information about QR code standards and printing, not professional design or print advice. Verify print proofs with your own devices before a production run.</p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How big should I print a QR code?</summary>
+            <p>For handheld scanning at about 15–25 cm, print the code at least 2 cm (0.8 in) square, and keep each module at 0.4 mm or wider. A common rule of thumb is a 10:1 ratio between scan distance and code width: a 3 cm code is comfortable at about 30 cm, and a 10 cm poster code at about 1 metre. Always include the 4-module quiet zone in the footprint.</p>
+          </details>
+          <details>
+            <summary>What is a QR code's quiet zone?</summary>
+            <p>The quiet zone is a clear margin around the symbol that contains no other graphics. ISO/IEC 18004 requires at least four modules wide on all four sides. Without it, the scanner cannot separate the code from the surrounding design; on a coloured or busy background, place the code on a white box that includes the margin.</p>
+          </details>
+          <details>
+            <summary>Which error correction level should I choose?</summary>
+            <p>Level L recovers about 7% of damaged modules, M about 15%, Q about 25% and H about 30%. Use M for ordinary print, Q for outdoors or rough handling, and H when a logo or text is placed over the centre of the code. Higher levels add data and can push the code to the next version, making modules smaller unless the printed size grows.</p>
+          </details>
+          <details>
+            <summary>How much text or URL fits in a QR code?</summary>
+            <p>The standard goes up to version 40, but for small-business codes versions 1 to 10 are plenty. In byte mode the calculator's encoder handles up to 14 bytes at version 1-M and 42 bytes at version 3-M, up to 213 bytes at version 10-M. A 30-byte URL such as https://newn8402-wq.github.io/ fits at version 3-M with room to spare. Shorter links make simpler codes.</p>
+          </details>
+          <details>
+            <summary>Do QR codes expire?</summary>
+            <p>A static QR code never expires: the encoded data is in the pattern itself. A “dynamic” QR code from a third-party service points to a short link on that service, which can be edited or stopped if you stop paying. For print that must last — packaging, signs, invoices — generate a static code and keep the destination URL under your own control.</p>
+          </details>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>Sources and dates checked</h2>
+          <ol>
+            <li>DENSO WAVE — <a href="https://www.qrcode.com/en/howto/code.html" target="_blank" rel="noopener nofollow">Point for determining the code area</a> (four-module quiet zone and worked area calculation), checked 2026-12-17.</li>
+            <li>DENSO WAVE — <a href="https://www.qrcode.com/en/faq.html" target="_blank" rel="noopener nofollow">QR code FAQ</a> (version sizes, minimum printable module, capacity), checked 2026-12-17.</li>
+            <li>DENSO WAVE — <a href="https://www.qrcode.com/en/howto/cell.html" target="_blank" rel="noopener nofollow">Point for setting the module size</a>, checked 2026-12-17.</li>
+            <li>ISO/IEC 18004:2024 — <a href="https://www.iso.org/standard/83346.html" target="_blank" rel="noopener nofollow">QR code bar code symbology specification</a> (Model 2, versions 1–40, error correction L/M/Q/H, quiet zone), checked 2026-12-17.</li>
+          </ol>
+          <p class="small mt-10">Checked December 17, 2026. Rules, rates and thresholds change; verify current official guidance before relying on a figure.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>Disclosure</b> · This article is general information — not tax, legal, accounting or business advice. It links to a digital product sold by this site's owner, and a purchase generates revenue for the site.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>Copy link</button></span>
+          <span>First published 2026-12-17 · Last updated 2026-12-17</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="Contents">
+        <div class="toc__k">Contents</div>
+        <ol>
+          <li><a href="#how-qr-works">What is inside a QR code</a></li>
+          <li><a href="#capacity">Capacity and URL length</a></li>
+          <li><a href="#sizing">Sizing and print specs</a></li>
+          <li><a href="#use-cases">Small-business use cases</a></li>
+          <li><a href="#mistakes">Seven common mistakes</a></li>
+          <li><a href="#toolbox">Generate one in the browser</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>Read 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>Read next</h2>
+      <div class="related__grid">
+        <a href="webp-image-optimization-seo.html">
+          <span class="related__tag">Marketing</span>
+          <div class="related__title">WebP compression and Core Web Vitals</div>
+          <div class="related__desc">Make the page your QR code points to load faster.</div>
+        </a>
+        <a href="etsy-seller-fees/">
+          <span class="related__tag">E-commerce</span>
+          <div class="related__title">Etsy seller fees and net profit margin</div>
+          <div class="related__desc">Plan the product margins that pay for the print run.</div>
+        </a>
+        <a href="creator-sponsorship-pricing/">
+          <span class="related__tag">Creators</span>
+          <div class="related__title">Creator sponsorship pricing and invoices</div>
+          <div class="related__desc">Turn offline attention into invoiceable brand deals.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">Money math for freelancers, sellers and creators — with the numbers shown.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="index.html">Guides</a>
+        <a href="about.html">Editorial policy</a>
+        <a href="privacy.html">Privacy &amp; ads</a>
+        <a href="https://newn8402-wq.github.io/">Free calculators</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+      </div>
+      <small>Every figure here is a model, not a promise. Business, tax and investment decisions remain yours.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
