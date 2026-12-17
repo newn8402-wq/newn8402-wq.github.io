@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko" data-tool="loan" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>원리금균등 vs 원금균등 대출 이자 차이 계산법 | CalcKit Guides</title>
+<meta name="description" content="같은 3억 원·4.5%·30년 대출도 원리금균등은 총 이자 247,220,135원, 원금균등은 203,062,500원입니다. 두 상환 방식의 월 상환액·총 이자 차이 44,157,635원과 계산 공식, 본인에게 맞는 선택 기준을 정리했습니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/guides/loan-repayment-comparison.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="임동영">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CalcKit Guides">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="원리금균등 vs 원금균등 — 총 이자 4,400만 원 차이">
+<meta property="og:description" content="3억 원·4.5%·30년 비교. 월 상환액과 총 이자를 숫자로 확인하세요.">
+<meta property="og:url" content="https://newn8402-wq.github.io/guides/loan-repayment-comparison.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/guides/assets/og/og-loan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="원리금균등과 원금균등 대출 상환 방식 비교">
+<meta property="article:published_time" content="2026-12-17T10:50:00+09:00">
+<meta property="article:modified_time" content="2026-12-17T10:50:00+09:00">
+<meta property="article:section" content="대출·금융">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="원리금균등 vs 원금균등, 총 이자 차이">
+<meta name="twitter:description" content="3억 원·4.5%·30년이면 44,157,635원 차이. 계산 공식과 선택 기준.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/guides/assets/og/og-loan.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "원리금균등 vs 원금균등 대출 이자 차이 계산법",
+  "description": "같은 3억 원·4.5%·30년 대출도 원리금균등은 총 이자 247,220,135원, 원금균등은 203,062,500원입니다. 두 상환 방식의 월 상환액·총 이자 차이 44,157,635원과 계산 공식, 본인에게 맞는 선택 기준을 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-17T10:50:00+09:00",
+  "dateModified": "2026-12-17T10:50:00+09:00",
+  "articleSection": "대출·금융",
+  "keywords": "원리금균등, 원금균등, 대출 이자 계산, 대출 상환 방식, 중도상환수수료, 거치기간, 2026 대출",
+  "author": {
+    "@type": "Person",
+    "name": "임동영",
+    "url": "https://newn8402-wq.github.io/guides/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcKit Guides",
+    "url": "https://newn8402-wq.github.io/guides/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://newn8402-wq.github.io/guides/loan-repayment-comparison.html"
+  },
+  "image": "https://newn8402-wq.github.io/guides/assets/og/og-loan.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "원리금균등과 원금균등은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원리금균등은 매달 내는 총 상환액(원금+이자)이 같습니다. 초기에는 이자 비중이 크고 원금이 조금씩 줄어듭니다. 원금균등은 매달 갚는 원금이 같고, 남은 잔액에 이자를 붙이므로 첫 달 상환액이 가장 많고 매달 줄어듭니다. 그 결과 총 이자는 원금균등이 더 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3억 원·4.5%·30년이면 총 이자 차이는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원리금균등은 총 이자 247,220,135원, 원금균등은 203,062,500원으로 차이는 44,157,635원입니다. 원금균등이 첫 달 1,958,333원으로 원리금균등(1,520,056원)보다 438,277원 더 내는 대신 원금을 빨리 줄여 이자를 4,400만 원 이상 아낍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원금균등이 항상 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총이자만 보면 원금균등이 유리하지만 초기 월 상환액이 약 29% 높습니다. 월 여유자금이 충분하면 원금균등이, 초기 현금흐름이 빠듯하면 원리금균등이 안전합니다. 원리금균등으로 받다가 여유가 생기면 중도상환하면 같은 효과를 낼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료가 있으면 계산이 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "달라집니다. 중도상환수수료는 보통 대출 잔액의 일정 비율(예: 0.5~1.5%)이나 기간별 차등으로 받습니다. 원금균등의 이자 절감액이 수수료보다 큰지 확인해야 하며, 금융회사에 중도상환수수료율을 먼저 물어보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "거치기간이 있으면 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거치기간에는 원금을 갚지 않고 이자만 냅니다. 거치기간이 끝나면 남은 기간에 원금을 나눠 갚으므로, 같은 대출금·금리라면 거치기간이 길수록 총 이자가 늘어납니다. 계산기에서 거치기간을 조절해 비교해 보세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="article">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit Guides 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit Guides</span>
+      <span class="brand__sub">실무 가이드</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">가이드</a>
+      <a href="https://newn8402-wq.github.io/">무료 계산기 9종</a>
+      <a href="https://newn8402-wq.github.io/freelancer-tax.html">세금 계산기</a>
+      <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">스토어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wrap--article">
+    <nav class="crumb" aria-label="위치">
+      <ol>
+        <li><a href="index.html">가이드</a></li>
+        <li>대출·금융</li>
+      </ol>
+    </nav>
+
+    <header class="article-head">
+      <span class="article-head__kicker">대출 · 상환</span>
+      <h1>원리금균등 vs 원금균등 <em>대출 이자</em> 차이 계산법</h1>
+      <p class="article-head__lead">같은 3억 원, 연 4.5%, 30년 대출인데 총 이자가 <strong>247,220,135원</strong>과 <strong>203,062,500원</strong>으로 갈립니다. 차이는 44,157,635원. 두 상환 방식의 월 상환액과 총 이자를 계산기 공식으로 직접 비교해 보겠습니다.</p>
+      <div class="article-meta">
+        <span><i class="dot"></i>2026년 12월 17일 발행</span>
+        <span>읽는 시간 약 10분</span>
+        <span>기준일 2026-12-17</span>
+        <span>임동영</span>
+      </div>
+    </header>
+
+    <div class="tldr">
+      <span class="tldr__k">3줄 요약</span>
+      <ul>
+        <li><strong>원리금균등</strong>은 매달 총 상환액이 같고, <strong>원금균등</strong>은 매달 갚는 원금이 같아 첫 달에 가장 많이 내고 매달 줄어듭니다.</li>
+        <li>3억 원·4.5%·30년이면 총 이자는 원리금균등 247,220,135원, 원금균등 203,062,500원으로 <strong>원금균등이 44,157,635원 적습니다</strong>.</li>
+        <li>대신 원금균등의 첫 달 상환액은 1,958,333원으로 원리금균등(1,520,056원)보다 <strong>438,277원 많습니다</strong>. 월 여유자금이 선택의 기준입니다.</li>
+      </ul>
+    </div>
+
+    <div class="article-body">
+      <div class="prose">
+
+        <h2 id="two-methods">1. 두 방식의 차이는 “원금을 언제 갚는가”</h2>
+        <p>은행에서 대출을 받을 때 상환 방식은 크게 <strong>원리금균등</strong>과 <strong>원금균등</strong>으로 나뉩니다. 이름이 비슷해 헷갈리지만 차이는 하나입니다. <strong>매달 갚는 원금의 양이 일정한가, 아니면 총 상환액이 일정한가</strong>입니다.</p>
+        <ul>
+          <li><strong>원리금균등</strong> — 매달 내는 원금+이자의 합계가 같습니다. 이자가 붙는 기준인 잔액이 천천히 줄어들기 때문에 초기에는 이자 비중이 큽니다.</li>
+          <li><strong>원금균등</strong> — 매달 갚는 원금이 같습니다. 잔액이 빠르게 줄어 이자도 매달 줄고, 첫 달 상환액이 가장 많습니다.</li>
+        </ul>
+        <p>은행이 기본으로 권하는 방식은 대개 원리금균등입니다. 매달 나가는 돈이 일정해 가계에 부담이 덜하고, 은행 입장에서는 이자가 조금 더 오래 붙기 때문입니다. 반대로 총이자만 보면 원금균등이 적습니다. 두 방식의 차이를 숫자로 확인해 보겠습니다.</p>
+
+        <h2 id="formula">2. 계산 공식은 어렵지 않습니다</h2>
+        <p>대출 이자는 <strong>남은 원금 × 월 이자율</strong>로 계산합니다. 연이율 4.5%라면 월 이자율은 4.5% ÷ 12 = 0.375%입니다. 이 기본 식에서 두 방식의 차이가 나옵니다.</p>
+        <pre><code>월 이자율 r = 연이율 ÷ 12 ÷ 100
+원리금균등 월 상환액 = P × r ÷ (1 − (1 + r)^(−n))
+원금균등   월 원금     = P ÷ n
+           월 상환액   = P ÷ n + 남은 원금 × r</code></pre>
+        <p>(P = 대출 원금, n = 전체 상환 개월 수). 원리금균등은 복리 공식이라 계산기가 필요하지만, 원금균등은 나눗셈과 곱셈만으로 계산할 수 있습니다. 어느 방식이든 <strong>총 이자 = 매달 낸 이자의 합계</strong>입니다.</p>
+        <div class="callout">
+          <span class="callout__k">첫 달에 주목</span>
+          어느 방식이든 첫 달의 이자는 같습니다. 대출금 3억 원 × 0.375% = 1,125,000원입니다. 차이는 이 첫 이자를 내고 얼마만큼 원금을 갚느냐에서 생깁니다. 원리금균등은 395,056원, 원금균등은 833,333원을 원금으로 갚습니다.
+        </div>
+
+        <h2 id="compare">3. 3억 원·연 4.5%·30년으로 비교</h2>
+        <p>CalcKit 대출 계산기 기본값과 같은 조건(3억 원, 연 4.5%, 30년 = 360개월, 거치기간 없음)으로 계산해 보겠습니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 1. 원리금균등 vs 원금균등 (3억 원 · 4.5% · 30년)</caption>
+            <thead>
+              <tr><th>항목</th><th class="num">원리금균등</th><th class="num">원금균등</th><th class="num">차이</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>첫 달 상환액</td><td class="num">1,520,056원</td><td class="num">1,958,333원</td><td class="num">+438,277원</td></tr>
+              <tr><td>마지막 달 상환액</td><td class="num">1,520,056원</td><td class="num">836,458원</td><td class="num">−683,598원</td></tr>
+              <tr><td>총 이자</td><td class="num">247,220,135원</td><td class="num">203,062,500원</td><td class="num"><strong>−44,157,635원</strong></td></tr>
+              <tr><td>총 상환액</td><td class="num">547,220,135원</td><td class="num">503,062,500원</td><td class="num">−44,157,635원</td></tr>
+              <tr><td>첫 달 이자 비중</td><td class="num">74.0%</td><td class="num">57.4%</td><td class="num">−16.6%p</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>원리금균등은 30년 내내 매달 1,520,056원을 냅니다. 원금균등은 첫 달 1,958,333원으로 더 내지만, 마지막 달에는 836,458원으로 줄어듭니다. 총이자는 원금균등이 <strong>44,157,635원</strong> 적습니다. 원리금균등의 이자 2억 4,722만 원에서 보면 17.9% 절감입니다.</p>
+        <div class="example">
+          <div class="example__head">첫 달 상환액이 어떻게 구성되는가</div>
+          <div class="example__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">대출금 3억 · 월 이자율 0.375%</span><span class="row__v">월 이자 1,125,000원</span></div>
+              <div class="row"><span class="row__k">원리금균등 첫 달</span><span class="row__v">이자 1,125,000 + 원금 395,056 = 1,520,056원</span></div>
+              <div class="row"><span class="row__k">원금균등 첫 달</span><span class="row__v">이자 1,125,000 + 원금 833,333 = 1,958,333원</span></div>
+              <div class="row row--total"><span class="row__k">첫 달 차이</span><span class="row__v">438,277원 (원금 상환 차이)</span></div>
+            </div>
+          </div>
+        </div>
+        <p>시간이 지나면서 차이는 더 벌어집니다. 10년(120개월)이 지나면 원리금균등의 남은 원금은 240,268,304원, 원금균등은 200,000,000원입니다. 같은 기간 원리금균등이 낸 이자는 122,675,016원, 원금균등은 112,687,500원으로 9,987,516원 차이가 납니다. 원금을 빨리 갚는 만큼 이자가 붙는 잔액이 작아지기 때문입니다.</p>
+
+        <h2 id="cashflow">4. 월 상환액 부담은 어디서 갈리나</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 2. 기간별 남은 원금과 월 상환액</caption>
+            <thead>
+              <tr><th>시점</th><th class="num">원리금균등 월 상환액</th><th class="num">원리금균등 잔액</th><th class="num">원금균등 월 상환액</th><th class="num">원금균등 잔액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1개월</td><td class="num">1,520,056원</td><td class="num">299,604,944원</td><td class="num">1,958,333원</td><td class="num">299,166,667원</td></tr>
+              <tr><td>5년</td><td class="num">1,520,056원</td><td class="num">273,473,751원</td><td class="num">1,773,958원</td><td class="num">250,000,000원</td></tr>
+              <tr><td>10년</td><td class="num">1,520,056원</td><td class="num">240,268,304원</td><td class="num">1,586,458원</td><td class="num">200,000,000원</td></tr>
+              <tr><td>15년</td><td class="num">1,520,056원</td><td class="num">198,701,865원</td><td class="num">1,398,958원</td><td class="num">150,000,000원</td></tr>
+              <tr><td>20년</td><td class="num">1,520,056원</td><td class="num">146,669,169원</td><td class="num">1,211,458원</td><td class="num">100,000,000원</td></tr>
+              <tr><td>30년</td><td class="num">1,520,056원</td><td class="num">0원</td><td class="num">836,458원</td><td class="num">0원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>원금균등은 초기 부담이 29%가량 크지만, 5년쯤 지나면 월 상환액이 1,773,958원으로 줄고 10년에는 1,586,458원, 20년에는 1,211,458원까지 내려갑니다. 시간이 지날수록 월 부담이 가벼워지는 구조입니다. 반대로 원리금균등은 30년 동안 같은 금액을 내야 하므로, 소득이 줄어드는 은퇴 후까지 상환 부담이 이어질 수 있습니다.</p>
+
+        <h2 id="cases">5. 조건별 총 이자 차이</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <caption>표 3. 대출 조건별 원리금균등·원금균등 총 이자</caption>
+            <thead>
+              <tr><th>조건</th><th class="num">원리금균등 월</th><th class="num">원금균등 첫 달</th><th class="num">총 이자 차이</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3억 원 · 4.5% · 20년</td><td class="num">1,897,948원</td><td class="num">2,375,000원</td><td class="num">19,945,051원</td></tr>
+              <tr><td>3억 원 · 4.5% · 30년</td><td class="num">1,520,056원</td><td class="num">1,958,333원</td><td class="num">44,157,635원</td></tr>
+              <tr><td>1억 원 · 4.5% · 10년</td><td class="num">1,036,384원</td><td class="num">1,208,333원</td><td class="num">1,678,591원</td></tr>
+              <tr><td>5,000만 원 · 5.0% · 5년</td><td class="num">943,562원</td><td class="num">1,041,667원</td><td class="num">259,534원</td></tr>
+              <tr><td>2,000만 원 · 6.0% · 3년</td><td class="num">608,439원</td><td class="num">655,556원</td><td class="num">53,795원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>금액이 크고 기간이 길수록 두 방식의 차이가 커집니다. 같은 3억 원·4.5%라도 20년이면 차이는 1,994만 원, 30년이면 4,415만 원으로 벌어집니다. 반대로 2,000만 원·6%·3년처럼 소액·단기면 차이는 5만 원 남짓입니다. 대출 기간이 길수록 상환 방식 선택이 중요해진다는 뜻입니다.</p>
+
+        <h2 id="choose">6. 어떤 사람에게 유리한가</h2>
+        <ul>
+          <li><strong>월 여유자금이 있고 총이자를 줄이고 싶다면</strong> — 원금균등. 첫 달 부담이 높은 대신 이자 절감 효과가 큽니다.</li>
+          <li><strong>초기 현금흐름이 빠듯하고 월 상환액을 일정하게 유지하고 싶다면</strong> — 원리금균등. 매달 같은 금액이라 가계 계획을 세우기 쉽습니다.</li>
+          <li><strong>보너스·성과급이 있는 직장인</strong> — 원리금균등으로 받고 여유가 생길 때 중도상환하는 방법도 같은 효과를 냅니다. 중도상환수수료가 없거나 낮다면 비교해 볼 가치가 있습니다.</li>
+          <li><strong>대출을 받기 전</strong> — 은행에 “상환 방식 변경이 가능한지, 중도상환수수료율은 얼마인지”를 먼저 물어보세요. 상환 방식은 계약 후에도 바꿀 수 있는 경우가 있습니다.</li>
+        </ul>
+        <p>어느 방식이든 <strong>이자율이 높을수록, 기간이 길수록 이자 총액이 커집니다</strong>. 상환 방식을 고르기 전에 대출 한도와 금리를 먼저 비교하고, 가능하면 기간을 줄이는 것이 가장 큰 절약입니다.</p>
+
+        <div class="toolbox">
+          <span class="toolbox__k">계산기</span>
+          <h3>내 대출 조건으로 상환 방식 비교하기</h3>
+          <p>CalcKit 대출 계산기에 대출금·금리·기간을 넣으면 원리금균등·원금균등·만기일시 상환의 월 상환액, 총 이자, 연도별 상환표를 한눈에 비교할 수 있습니다. 거치기간도 반영됩니다.</p>
+          <a class="btn" href="https://newn8402-wq.github.io/loan-calculator.html">무료 대출 이자 계산기 열기 →</a>
+        </div>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>원리금균등과 원금균등은 무엇이 다른가요?</summary>
+            <p>원리금균등은 매달 내는 총 상환액(원금+이자)이 같습니다. 초기에는 이자 비중이 크고 원금이 조금씩 줄어듭니다. 원금균등은 매달 갚는 원금이 같고, 남은 잔액에 이자를 붙이므로 첫 달 상환액이 가장 많고 매달 줄어듭니다. 그 결과 총 이자는 원금균등이 더 적습니다.</p>
+          </details>
+          <details>
+            <summary>3억 원·4.5%·30년이면 총 이자 차이는 얼마인가요?</summary>
+            <p>원리금균등은 총 이자 247,220,135원, 원금균등은 203,062,500원으로 차이는 44,157,635원입니다. 원금균등이 첫 달 1,958,333원으로 원리금균등(1,520,056원)보다 438,277원 더 내는 대신 원금을 빨리 줄여 이자를 4,400만 원 이상 아낍니다.</p>
+          </details>
+          <details>
+            <summary>원금균등이 항상 유리한가요?</summary>
+            <p>총이자만 보면 원금균등이 유리하지만 초기 월 상환액이 약 29% 높습니다. 월 여유자금이 충분하면 원금균등이, 초기 현금흐름이 빠듯하면 원리금균등이 안전합니다. 원리금균등으로 받다가 여유가 생기면 중도상환하면 같은 효과를 낼 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>중도상환수수료가 있으면 계산이 달라지나요?</summary>
+            <p>달라집니다. 중도상환수수료는 보통 대출 잔액의 일정 비율(예: 0.5~1.5%)이나 기간별 차등으로 받습니다. 원금균등의 이자 절감액이 수수료보다 큰지 확인해야 하며, 금융회사에 중도상환수수료율을 먼저 물어보세요.</p>
+          </details>
+          <details>
+            <summary>거치기간이 있으면 어떻게 계산되나요?</summary>
+            <p>거치기간에는 원금을 갚지 않고 이자만 냅니다. 거치기간이 끝나면 남은 기간에 원금을 나눠 갚으므로, 같은 대출금·금리라면 거치기간이 길수록 총 이자가 늘어납니다. 계산기에서 거치기간을 조절해 비교해 보세요.</p>
+          </details>
+        </div>
+
+        <section class="sources" id="sources">
+          <h2>출처 및 확인일</h2>
+          <ol>
+            <li>한국은행 — 기준금리 및 시장금리 안내 — <a href="https://www.bok.or.kr" target="_blank" rel="noopener nofollow">bok.or.kr</a></li>
+            <li>금융위원회 — 가계대출·금융소비자 보호 정책 안내 — <a href="https://www.fsc.go.kr" target="_blank" rel="noopener nofollow">fsc.go.kr</a></li>
+            <li>이자제한법·대부업법 최고이자율 — <a href="https://www.law.go.kr/" target="_blank" rel="noopener nofollow">국가법령정보센터</a></li>
+            <li>금융소비자 정보포털 파인 — 대출 상환 방식 비교 안내 — <a href="https://www.fine.fss.or.kr" target="_blank" rel="noopener nofollow">fine.fss.or.kr</a></li>
+            <li>한국은행 기준금리·예금은행 대출금리 통계 — <a href="https://ecos.bok.or.kr" target="_blank" rel="noopener nofollow">ecos.bok.or.kr</a></li>
+          </ol>
+          <p class="small mt-10">2026년 12월 17일 확인 기준입니다. 법령·요율·고시는 바뀔 수 있으므로 신고·계약 전 최신 원문을 확인하세요.</p>
+        </section>
+
+        <div class="disclosure">
+          <b>고지</b> · 이 글은 일반 정보 제공을 위한 것이며 세무·법률·투자 자문이 아닙니다. 자사 디지털 상품 링크가 포함되어 있고, 구매 시 사이트 운영자에게 수익이 발생합니다.
+        </div>
+
+        <div class="article-meta mt-16">
+          <span><button class="btn btn--sm" type="button" data-copy-link>링크 복사</button></span>
+          <span>최초 발행 2026-12-17 · 최종 수정 2026-12-17</span>
+        </div>
+      </div>
+
+      <aside class="toc" data-toc aria-label="목차">
+        <div class="toc__k">목차</div>
+        <ol>
+          <li><a href="#two-methods">두 방식의 차이</a></li>
+          <li><a href="#formula">계산 공식</a></li>
+          <li><a href="#compare">3억·4.5%·30년 비교</a></li>
+          <li><a href="#cashflow">월 부담과 잔액 변화</a></li>
+          <li><a href="#cases">조건별 이자 차이</a></li>
+          <li><a href="#choose">유리한 선택 기준</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#sources">출처</a></li>
+        </ol>
+        <div class="toc__progress" data-toc-progress>읽은 분량 0%</div>
+      </aside>
+    </div>
+
+    <section class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <div class="related__grid">
+        <a href="2026-salary-net-pay-table.html">
+          <span class="related__tag">세금</span>
+          <div class="related__title">2026 연봉별 실수령액표·4대보험 요율</div>
+          <div class="related__desc">대출 상환 계획을 세울 때 필요한 월 실수령액.</div>
+        </a>
+        <a href="rental-net-yield/">
+          <span class="related__tag">부동산</span>
+          <div class="related__title">임대수익률 착시, 대출·공실·취득세 뺀 실질 수익률</div>
+          <div class="related__desc">레버리지 대출이 수익률을 바꾸는 방식.</div>
+        </a>
+        <a href="https://newn8402-wq.github.io/loan-calculator.html">
+          <span class="related__tag">도구</span>
+          <div class="related__title">무료 대출 이자 계산기</div>
+          <div class="related__desc">원리금균등·원금균등·만기일시 비교.</div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit Guides</span></a>
+      <p class="small muted mt-6">프리랜서·셀러·크리에이터의 돈 계산을 숫자로 정리하는 실무 가이드.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="index.html">가이드</a>
+        <a href="about.html">편집 정책</a>
+        <a href="privacy.html">개인정보·광고 고지</a>
+        <a href="https://newn8402-wq.github.io/">무료 계산기</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">스토어</a>
+      </div>
+      <small>세무·법률·투자 판단의 최종 책임은 이용자에게 있습니다. 이 사이트의 글은 참고용 정보이며 개별 자문이 아닙니다.</small>
+      <small><span>2026</span> · CalcKit Guides</small>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
