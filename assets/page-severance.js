@@ -120,7 +120,7 @@
       var row = rows[i];
       var active = row.years === current ? " class=\"is-active\"" : "";
       html += "<tr" + active + ">" +
-        "<td class=\"num\">" + withUnit(CK.fmt(row.years), "unit.years") + "</td>" +
+        "<td class=\"num\">" + (CK.getLang() === "en" ? CK.fmt(row.years) + "y" : CK.fmt(row.years) + "년") + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.severance) + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.tax) + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.net) + "</td>" +
