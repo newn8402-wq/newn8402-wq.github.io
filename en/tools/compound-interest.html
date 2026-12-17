@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-tool="compound">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compound Interest Calculator — Monthly Contributions &amp; Yearly Growth | CalcKit</title>
+<meta name="description" content="Free compound interest calculator: starting amount, monthly contributions, annual rate and years. See the future value, interest earned, effective annual rate, a year-by-year table and a growth chart. No sign-up, runs in your browser.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/tools/compound-interest.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Compound Interest Calculator — monthly contributions and yearly growth">
+<meta property="og:description" content="What $500 a month becomes in 20 years at 7%. Future value, interest, effective annual rate, year-by-year table.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/tools/compound-interest.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/tools/og-compound.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compound interest calculator — CalcKit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest Calculator — CalcKit">
+<meta name="twitter:description" content="Starting amount + monthly contributions + rate + years → future value and a year-by-year table.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/tools/og-compound.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  [data-tool="compound"] { --accent: #0e6b4f; --accent-soft: #e4f1eb; --accent-ink: #0a4e3a; }
+  @media (prefers-color-scheme: dark) {
+    [data-tool="compound"] { --accent: #5ad1a5; --accent-soft: #12352a; --accent-ink: #8ee7c5; }
+  }
+  .cur-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); margin-bottom: 2px; }
+  .cur-row label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  select.sel {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 7px 28px 7px 10px; cursor: pointer; max-width: 60%;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  select.sel:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart text { font-family: var(--mono); font-size: 9.5px; fill: var(--muted); }
+  .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .chart-area { fill: var(--accent); opacity: 0.12; }
+  .chart-contrib { fill: var(--line-strong); opacity: 0.55; }
+  .chart-grid { stroke: var(--line); stroke-width: 1; }
+  .chart-dot { fill: var(--accent); }
+  .table-scroll { max-height: 360px; overflow-y: auto; }
+  .table-scroll thead th { position: sticky; top: 0; background: var(--card); z-index: 1; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Compound Interest Calculator",
+      "url": "https://newn8402-wq.github.io/en/tools/compound-interest.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Compound interest with monthly contributions: future value, interest earned, effective annual rate, year-by-year table and growth chart."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does this calculator assume contributions go in at the end of each month?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Contributions are treated as end-of-month deposits, which is how most automatic transfer plans work. A deposit made at the start of the month earns one extra month of interest, so a start-of-month plan comes out slightly higher." } },
+        { "@type": "Question", "name": "What is the difference between the annual rate and the effective annual rate?", "acceptedAnswer": { "@type": "Answer", "text": "The annual rate is the quoted nominal rate. The effective annual rate (APY) is what the balance actually grows by in a year once compounding is included. At 7% compounded monthly the effective rate is 7.23%." } },
+        { "@type": "Question", "name": "Why does my bank's number differ by a few dollars?", "acceptedAnswer": { "@type": "Answer", "text": "Banks round interest monthly, use a 365-day actual/365 convention, or credit interest on a specific day of the month. Any of those moves the last digits. A difference of a few dollars over 20 years is rounding, not a mistake in the formula." } },
+        { "@type": "Question", "name": "Does this account for taxes and inflation?", "acceptedAnswer": { "@type": "Answer", "text": "No. The result is pre-tax and in today's currency. To see purchasing power, subtract your expected inflation rate from the annual rate before entering it: 7% nominal with 3% inflation is about 4% real." } },
+        { "@type": "Question", "name": "Can I use this for a loan or a mortgage?", "acceptedAnswer": { "@type": "Answer", "text": "This page models money growing, not money being repaid. For a loan, use an amortising calculator where each payment covers interest first and the rest reduces the principal; the balance falls instead of rising." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "CalcKit", "item": "https://newn8402-wq.github.io/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://newn8402-wq.github.io/en/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Compound interest calculator", "item": "https://newn8402-wq.github.io/en/tools/compound-interest.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="compound">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit free calculators">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub">Free calculators</span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="index.html">All calculators</a>
+      <a href="compound-interest.html" aria-current="page">Compound</a>
+      <a href="freelance-rate.html">Freelance rate</a>
+      <a href="creator-fee-calculator.html">Creator fee</a>
+      <a href="break-even-roas.html">Break-even ROAS</a>
+      <a href="../">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker">Compound interest</span>
+      <h1>What $500 a month becomes in <em>20 years</em></h1>
+      <p class="hero__lead">Most compounding calculators show you one big number and stop. This one shows the number, the interest behind it, the effective annual rate you are really getting, and the year it overtakes your deposits — so you can see whether the plan is worth the monthly commitment.</p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i>No sign-up</span>
+        <span><i class="dot" aria-hidden="true"></i>Runs entirely in your browser</span>
+        <span><i class="dot" aria-hidden="true"></i>12 currencies</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span>Your numbers</h2>
+          <p class="card__hint">Change any field — the result updates as you type. Nothing is sent anywhere.</p>
+
+          <div class="cur-row">
+            <label for="cur">Currency</label>
+            <select class="sel" id="cur">
+              <option value="USD" selected>USD — $</option>
+              <option value="EUR">EUR — €</option>
+              <option value="GBP">GBP — £</option>
+              <option value="CAD">CAD — C$</option>
+              <option value="AUD">AUD — A$</option>
+              <option value="INR">INR — ₹</option>
+              <option value="JPY">JPY — ¥</option>
+              <option value="KRW">KRW — ₩</option>
+              <option value="SGD">SGD — S$</option>
+              <option value="BRL">BRL — R$</option>
+              <option value="MXN">MXN — MX$</option>
+              <option value="ZAR">ZAR — R</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="principal">Starting amount</label>
+              <span class="unit" id="unitP">USD</span>
+            </div>
+            <div class="input-wrap"><input id="principal" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-describedby="principalHint"></div>
+            <p class="field__hint" id="principalHint">What you already have invested or saved. Use 0 if you are starting from nothing.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="monthly">Monthly contribution</label>
+              <span class="unit" id="unitC">USD / month</span>
+            </div>
+            <div class="input-wrap"><input id="monthly" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="monthlyHint"></div>
+            <p class="field__hint" id="monthlyHint">Deposited at the end of each month, after the month's interest is credited.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="rate">Annual interest rate</label>
+              <span class="unit">% per year</span>
+            </div>
+            <div class="input-wrap"><input id="rate" type="text" inputmode="decimal" autocomplete="off" value="7" aria-describedby="rateHint"></div>
+            <p class="field__hint" id="rateHint">The nominal rate before inflation and tax. Long-run global equity returns have been about 7% a year in nominal terms; a savings account is closer to 2–5%.</p>
+            <div class="chips" role="group" aria-label="Rate presets">
+              <button type="button" class="chip" data-rate="2">2% savings</button>
+              <button type="button" class="chip" data-rate="4.5">4.5% bonds</button>
+              <button type="button" class="chip" data-rate="7">7% equities</button>
+              <button type="button" class="chip" data-rate="10">10% aggressive</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="years">Years</label>
+              <span class="unit">1 – 60</span>
+            </div>
+            <div class="input-wrap"><input id="years" type="text" inputmode="numeric" autocomplete="off" value="20"></div>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span id="freqLabel">Compounding frequency</span></div>
+            <div class="seg" role="group" aria-labelledby="freqLabel">
+              <button type="button" data-freq="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" data-freq="quarterly" aria-pressed="false">Quarterly</button>
+              <button type="button" data-freq="annually" aria-pressed="false">Annually</button>
+            </div>
+            <p class="field__hint" id="freqHint">Monthly is the usual default. Choosing quarterly or annually lowers the result, because interest is credited less often.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="copyBtn">Copy result</button>
+            <button type="button" class="btn" id="resetBtn">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel">Future value</div>
+            <div class="result__value" id="resultValue" aria-live="polite">$300,851</div>
+            <div class="result__sub" id="resultSub">after 20 years · 240 monthly deposits</div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Starting amount</span><span class="row__v" id="rowStart">$10,000</span></div>
+              <div class="row"><span class="row__k">Your contributions</span><span class="row__v" id="rowContrib">$130,000</span></div>
+              <div class="row"><span class="row__k">Interest earned</span><span class="row__v" id="rowInterest">$170,851</span></div>
+              <div class="row row--total"><span class="row__k">Balance at the end</span><span class="row__v" id="rowBalance">$300,851</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k">Interest as a share of the balance</div><div class="kpi__v" id="kpiShare">57%</div></div>
+            <div class="kpi"><div class="kpi__k">Effective annual rate (APY)</div><div class="kpi__v" id="kpiApy">7.23%</div></div>
+            <div class="kpi"><div class="kpi__k">A lump sum doubles in</div><div class="kpi__v" id="kpiDouble">9.9 <small>years</small></div></div>
+            <div class="kpi"><div class="kpi__k">4% rule monthly income</div><div class="kpi__v" id="kpiDraw">$1,003</div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="chartTitle">
+          <h2 class="card__title" id="chartTitle"><span class="num">02</span>Growth over time</h2>
+          <p class="card__hint">The grey block is money you paid in. The green area is interest the balance earned.</p>
+          <svg class="chart" id="chart" viewBox="0 0 620 240" role="img" aria-label="Balance against contributions over time"></svg>
+          <div class="legend">
+            <div class="legend__item"><span class="legend__sw bg-mine"></span><span class="legend__k">Balance</span><span class="legend__v" id="legendBalance">$300,851</span></div>
+            <div class="legend__item"><span class="legend__sw bg-cost"></span><span class="legend__k">Paid in</span><span class="legend__v" id="legendPaid">$130,000</span></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="yearTitle">
+          <h2 class="card__title" id="yearTitle"><span class="num">03</span>Year by year</h2>
+          <p class="card__hint" id="yearHint">Interest is what the balance earned in that year alone.</p>
+          <div class="table-wrap table-scroll">
+            <table class="tbl">
+              <thead><tr><th scope="col">Year</th><th scope="col">Paid in</th><th scope="col">Balance</th><th scope="col">Interest that year</th></tr></thead>
+              <tbody id="yearBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="duo">
+        <div>
+          <div class="section__head"><h2 id="howTitle">How the compound interest formula works here</h2></div>
+          <div class="prose" style="font-size:15.5px">
+            <p>Compounding is interest that earns interest. The calculator applies the same two lines every month, which is exactly what a monthly-credited savings or brokerage account does:</p>
+            <pre><code>monthly rate   i = (1 + annual/compounds per year)^(1/months per compound) − 1
+balance(n)     = P × (1 + i)^n  +  C × ((1 + i)^n − 1) / i</code></pre>
+            <p><strong>P</strong> is the starting amount, <strong>C</strong> the monthly contribution, <strong>n</strong> the number of months. The first term grows what you started with; the second is the future value of a series of deposits, an ordinary annuity with the payment at the end of each month.</p>
+            <p>When you switch the frequency to quarterly or annually, the annual rate is converted to the equivalent monthly rate so that the effective annual yield matches that frequency. That is why 7% compounded monthly ends higher than 7% compounded annually at the same contributions — a higher APY, not a higher quoted rate.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card__title"><span class="num">04</span>Worked example</h2>
+          <p class="card__hint">The default numbers on this page, step by step.</p>
+          <div class="rows">
+            <div class="row"><span class="row__k">Monthly rate (7% ÷ 12)</span><span class="row__v tnum">0.5833%</span></div>
+            <div class="row"><span class="row__k">Months (20 × 12)</span><span class="row__v tnum">240</span></div>
+            <div class="row"><span class="row__k">Growth factor 1.005833<sup>240</sup></span><span class="row__v tnum">4.0387×</span></div>
+            <div class="row"><span class="row__k">Starting amount grows to</span><span class="row__v tnum">$40,387</span></div>
+            <div class="row"><span class="row__k">$500 × 240 deposits</span><span class="row__v tnum">$120,000</span></div>
+            <div class="row"><span class="row__k">Deposits grow to</span><span class="row__v tnum">$260,464</span></div>
+            <div class="row row--total"><span class="row__k">Balance after 20 years</span><span class="row__v tnum">$300,851</span></div>
+          </div>
+          <p class="fineprint mt-10">$130,000 paid in, $170,851 of interest — 1.31 dollars earned for every dollar deposited over the period.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-bottom:0">
+        <div class="section__head">
+          <h2>What actually moves the answer</h2>
+          <p class="section__lead">Four inputs, but they do not pull equally.</p>
+        </div>
+        <div class="toolcards">
+          <div class="toolcard"><span class="toolcard__tag">Time</span><h3>The last five years do the most</h3><p>Going from 20 to 25 years on the default numbers adds about $135,000 — more than the first ten years combined added. Cutting the plan short is the most expensive change you can make.</p></div>
+          <div class="toolcard"><span class="toolcard__tag">Rate</span><h3>2% versus 7% is a different life</h3><p>At 2% the same $500 a month ends near $160,000 after 20 years instead of $300,851. The rate is a guess about markets, not a setting you control — treat it as a range, not a promise.</p></div>
+          <div class="toolcard"><span class="toolcard__tag">Contribution</span><h3>Early dollars weigh more</h3><p>Raising the monthly contribution by $100 from year one adds roughly $52,000 over 20 years. The same $100 added only in year 15 adds about $17,000. Consistency beats the size of any single deposit.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section__head"><h2>Questions this calculator gets asked</h2></div>
+        <div class="faq">
+          <details><summary>Does this assume contributions go in at the end of the month?</summary><p>Yes — end-of-month deposits, the way most automatic transfer plans work. A deposit made at the start of the month earns one extra month of interest, so a start-of-month plan comes out slightly higher (about 0.58% higher at a 7% rate over a long horizon).</p></details>
+          <details><summary>What is the difference between annual rate and effective annual rate?</summary><p>The annual rate is what the product quotes. The effective annual rate (APY) is what the balance actually grows by in a year once compounding is included. At 7% compounded monthly, the APY is 7.23% — that is the number to compare across products.</p></details>
+          <details><summary>Why does my bank's number differ by a few dollars?</summary><p>Banks round interest to the cent each month, count days with an actual/365 convention, and credit on a fixed day. Each of those moves the last digits. A few dollars over 20 years is rounding, not a broken formula.</p></details>
+          <details><summary>Does it account for taxes and inflation?</summary><p>No. The result is pre-tax in today's currency. For purchasing power, subtract expected inflation from the rate before entering it: 7% nominal with 3% inflation is about 4% real, which on the defaults lands near $180,000 in today's money.</p></details>
+          <details><summary>Can I use this for a loan or mortgage?</summary><p>No. This page models money growing. In a loan the balance falls, because each payment covers interest first and only the remainder reduces principal. Use an amortising loan calculator for that direction.</p></details>
+          <details><summary>Is the 4% rule income figure a recommendation?</summary><p>It is a common retirement planning heuristic: withdraw 4% of the balance in year one, then adjust for inflation. It is not advice and it is not guaranteed. It is here so you can see the monthly figure the balance translates into.</p></details>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section__head">
+          <h2>If you want the next step</h2>
+          <p class="section__lead">A calculator tells you the size of the plan. These two take it further.</p>
+        </div>
+        <div class="split">
+          <div class="upsell">
+            <div class="upsell__kicker">Spreadsheet · $9</div>
+            <h3>Freelancer Finance OS</h3>
+            <p>Income, expenses, invoices and tax in one Excel dashboard — the place to keep the monthly contribution this page just sized, next to the income that has to cover it.</p>
+            <ul>
+              <li>Monthly cash-flow dashboard, no formulas to build</li>
+              <li>Invoice and receivables tracker</li>
+              <li>Tax set-aside column so the deposit does not eat the tax bill</li>
+            </ul>
+            <div class="upsell__cta">
+              <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/freelancer-finance-os" target="_blank" rel="noopener">Get it on Gumroad →</a>
+              <span class="upsell__price">$9 · instant download</span>
+            </div>
+            <p class="upsell__note">Also read: <a class="text-link" href="../rental-property-net-yield/">what a 7% compound return looks like on a rental property →</a></p>
+          </div>
+          <div class="upsell">
+            <div class="upsell__kicker">Code · $12</div>
+            <h3>Micro-Tool Boilerplate Pack</h3>
+            <p>Eight zero-dependency HTML/JS tools — this page is built the same way. If you want a calculator like this under your own domain, start from working code instead of a blank file.</p>
+            <ul>
+              <li>8 complete tools, no build step, no framework</li>
+              <li>Design system and print styles included</li>
+              <li>Guide to hosting it for $0</li>
+            </ul>
+            <div class="upsell__cta">
+              <a class="btn btn--primary" href="https://calckitstudio.itch.io/html-microtools-starter-kit" target="_blank" rel="noopener">Get it on itch.io →</a>
+              <span class="upsell__price"><s>$15</s> $12 · instant download</span>
+            </div>
+            <p class="upsell__note">Prefer a ready-made spreadsheet? <a class="text-link" href="https://newninja6.gumroad.com/l/ecommerce-profit-calculator" target="_blank" rel="noopener">E-commerce Profit Calculator, $7 →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6">Free calculators that show the numbers behind the answer.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="index.html">All calculators</a>
+        <a href="../">English guides</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+        <a href="https://calckitstudio.itch.io" target="_blank" rel="noopener">itch.io</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+      <small>Every figure is a model, not a promise. Investment, tax and business decisions remain yours. Rates and figures checked 2026-12-17.</small>
+      <small><span>2026</span> · CalcKit</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CUR = {
+    USD: { s: "$", d: 2 }, EUR: { s: "€", d: 2 }, GBP: { s: "£", d: 2 },
+    CAD: { s: "C$", d: 2 }, AUD: { s: "A$", d: 2 }, INR: { s: "₹", d: 0 },
+    JPY: { s: "¥", d: 0 }, KRW: { s: "₩", d: 0 }, SGD: { s: "S$", d: 2 },
+    BRL: { s: "R$", d: 2 }, MXN: { s: "MX$", d: 2 }, ZAR: { s: "R", d: 2 }
+  };
+
+  var DEFAULTS = { principal: "10,000", monthly: "500", rate: "7", years: "20", cur: "USD", freq: "monthly" };
+  var state = { cur: "USD", freq: "monthly" };
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseNum(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/[^0-9.\-]/g, "");
+    var x = parseFloat(s);
+    return isFinite(x) ? x : 0;
+  }
+
+  function money(v, decimals) {
+    var c = CUR[state.cur] || CUR.USD;
+    var d = decimals === undefined ? c.d : decimals;
+    var x = Math.abs(v) < 0.005 ? 0 : v;
+    var neg = x < 0;
+    var out = Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (neg ? "−" : "") + c.s + out;
+  }
+
+  function moneyShort(v) {
+    var c = CUR[state.cur] || CUR.USD;
+    var a = Math.abs(v);
+    var sign = v < 0 ? "−" : "";
+    if (a >= 1e9) return sign + c.s + (a / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
+    if (a >= 1e6) return sign + c.s + (a / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+    if (a >= 1e3) return sign + c.s + Math.round(a / 1e3) + "k";
+    return sign + c.s + Math.round(a);
+  }
+
+  function pct(v, d) { return (isFinite(v) ? v : 0).toFixed(d === undefined ? 2 : d) + "%"; }
+
+  function monthlyRate(annualPct, freq) {
+    var a = annualPct / 100;
+    if (a <= -1) return 0;
+    if (freq === "quarterly") return Math.pow(1 + a / 4, 1 / 3) - 1;
+    if (freq === "annually") return Math.pow(1 + a, 1 / 12) - 1;
+    return a / 12;
+  }
+
+  function balanceAt(p, c, i, months) {
+    var n = Math.max(0, Math.floor(months));
+    if (i === 0) return p + c * n;
+    var g = Math.pow(1 + i, n);
+    return p * g + c * ((g - 1) / i);
+  }
+
+  function compute(inp) {
+    var p = Math.max(0, inp.principal);
+    var c = Math.max(0, inp.monthly);
+    var years = Math.min(60, Math.max(0, Math.floor(inp.years)));
+    var rate = Math.min(50, Math.max(0, inp.rate));
+    var i = monthlyRate(rate, inp.freq);
+    var months = years * 12;
+    var fv = balanceAt(p, c, i, months);
+    var paid = p + c * months;
+    var interest = fv - paid;
+    var apy = Math.pow(1 + i, 12) - 1;
+    var rows = [];
+    for (var y = 1; y <= years; y++) {
+      var bal = balanceAt(p, c, i, y * 12);
+      var paidY = p + c * 12 * y;
+      var prevBal = y === 1 ? p : balanceAt(p, c, i, (y - 1) * 12);
+      rows.push({ year: y, paid: paidY, balance: bal, interest: bal - paidY, yearInterest: bal - prevBal - c * 12 });
+    }
+    return {
+      p: p, c: c, years: years, rate: rate, i: i, months: months,
+      fv: fv, paid: paid, interest: interest, apy: apy, rows: rows,
+      doubleYears: i > 0 ? Math.log(2) / Math.log(1 + i) / 12 : Infinity,
+      draw4: fv * 0.04 / 12
+    };
+  }
+
+  function readInputs() {
+    return {
+      principal: parseNum($("principal").value),
+      monthly: parseNum($("monthly").value),
+      rate: parseNum($("rate").value),
+      years: parseNum($("years").value),
+      freq: state.freq
+    };
+  }
+
+  function paintChart(r) {
+    var svg = $("chart");
+    var W = 620, H = 240, L = 46, R = 10, T = 12, B = 26;
+    var iw = W - L - R, ih = H - T - B;
+    var n = r.years;
+    var maxV = Math.max(r.fv, 1);
+    function x(m) { return L + (n === 0 ? iw : (m / n) * iw); }
+    function y(v) { return T + ih - (v / maxV) * ih; }
+
+    var balPts = [], paidPts = [];
+    for (var m = 0; m <= n; m++) {
+      var bal = balanceAt(r.p, r.c, r.i, m * 12);
+      var paid = r.p + r.c * m * 12;
+      balPts.push([x(m), y(bal)]);
+      paidPts.push([x(m), y(paid)]);
+    }
+    function line(pts) {
+      return pts.map(function (pt, k) { return (k ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1); }).join(" ");
+    }
+    var area = line(balPts) + " L" + x(n).toFixed(1) + " " + y(0).toFixed(1) + " L" + x(0).toFixed(1) + " " + y(0).toFixed(1) + " Z";
+
+    var grid = "";
+    for (var g = 0; g <= 4; g++) {
+      var val = (maxV / 4) * g;
+      var gy = y(val).toFixed(1);
+      grid += '<line class="chart-grid" x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '"/>';
+      grid += '<text x="' + (L - 6) + '" y="' + (+gy + 3) + '" text-anchor="end">' + moneyShort(val) + "</text>";
+    }
+    var xt = "";
+    [0, Math.round(n / 2), n].forEach(function (m) {
+      if (n === 0) return;
+      xt += '<text x="' + x(m).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + (m === 0 ? "now" : "yr " + m) + "</text>";
+    });
+
+    svg.innerHTML =
+      grid +
+      '<path class="chart-area" d="' + area + '"/>' +
+      '<path class="chart-contrib" d="' + line(paidPts) + " L" + x(n).toFixed(1) + " " + y(0).toFixed(1) + " L" + x(0).toFixed(1) + " " + y(0).toFixed(1) + ' Z" opacity="0.35"/>' +
+      '<path class="chart-contrib" d="' + line(paidPts) + '" fill="none" stroke-width="1.4" stroke="#8b95a3"/>' +
+      '<path class="chart-line" d="' + line(balPts) + '"/>' +
+      '<circle class="chart-dot" cx="' + x(n).toFixed(1) + '" cy="' + y(r.fv).toFixed(1) + '" r="3.4"/>' +
+      xt +
+      '<text x="' + (W - R) + '" y="' + (y(r.fv) - 8).toFixed(1) + '" text-anchor="end" style="font-weight:700;fill:var(--accent)">' + moneyShort(r.fv) + "</text>";
+
+    svg.setAttribute("aria-label", "Starting at " + money(r.p) + ", the balance reaches " + money(r.fv) + " after " + r.years + " years, while money paid in reaches " + money(r.paid) + ".");
+  }
+
+  function paintRows(r) {
+    var body = $("yearBody");
+    var html = "";
+    var step = r.years > 40 ? 5 : (r.years > 25 ? 2 : 1);
+    for (var k = 0; k < r.rows.length; k++) {
+      var row = r.rows[k];
+      var isEnd = k === r.rows.length - 1;
+      if (!isEnd && row.year % step !== 0) continue;
+      html += '<tr' + (isEnd ? ' class="is-active"' : "") + ">" +
+        '<td class="tnum">' + (isEnd ? "Year " + row.year : row.year) + "</td>" +
+        '<td class="num">' + money(row.paid) + "</td>" +
+        '<td class="num">' + money(row.balance) + "</td>" +
+        '<td class="num">' + money(row.yearInterest) + "</td></tr>";
+    }
+    if (!html) html = '<tr><td colspan="4" class="muted">Set a period longer than zero years.</td></tr>';
+    body.innerHTML = html;
+  }
+
+  function update() {
+    var r = compute(readInputs());
+    var c = CUR[state.cur] || CUR.USD;
+
+    $("resultValue").textContent = money(r.fv, 0);
+    $("resultSub").textContent = "after " + r.years + (r.years === 1 ? " year" : " years") + " · " + r.months.toLocaleString("en-US") + " monthly deposits";
+    $("rowStart").textContent = money(r.p);
+    $("rowContrib").textContent = money(r.c * r.months);
+    $("rowInterest").textContent = money(r.interest);
+    $("rowBalance").textContent = money(r.fv);
+
+    $("kpiShare").textContent = r.fv > 0 ? pct((r.interest / r.fv) * 100, 0) : "—";
+    $("kpiApy").textContent = pct(r.apy * 100, 2);
+    $("kpiDouble").innerHTML = (isFinite(r.doubleYears) ? r.doubleYears.toFixed(1) : "—") + " <small>years</small>";
+    $("kpiDraw").textContent = money(r.draw4);
+    $("legendBalance").textContent = money(r.fv);
+    $("legendPaid").textContent = money(r.paid);
+
+    $("unitP").textContent = state.cur;
+    $("unitC").textContent = state.cur + " / month";
+    document.title = money(r.fv, 0) + " after " + r.years + " years — Compound Interest Calculator | CalcKit";
+
+    paintChart(r);
+    paintRows(r);
+  }
+
+  function syncSeg() {
+    var btns = document.querySelectorAll("[data-freq]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-freq") === state.freq ? "true" : "false");
+    }
+  }
+
+  ["principal", "monthly", "rate", "years"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+  });
+  $("cur").addEventListener("change", function () { state.cur = this.value; update(); });
+  document.querySelectorAll("[data-freq]").forEach(function (b) {
+    b.addEventListener("click", function () { state.freq = this.getAttribute("data-freq"); syncSeg(); update(); });
+  });
+  document.querySelectorAll("[data-rate]").forEach(function (b) {
+    b.addEventListener("click", function () { $("rate").value = this.getAttribute("data-rate"); update(); });
+  });
+  $("resetBtn").addEventListener("click", function () {
+    $("principal").value = DEFAULTS.principal;
+    $("monthly").value = DEFAULTS.monthly;
+    $("rate").value = DEFAULTS.rate;
+    $("years").value = DEFAULTS.years;
+    $("cur").value = DEFAULTS.cur;
+    state.cur = DEFAULTS.cur;
+    state.freq = DEFAULTS.freq;
+    syncSeg();
+    update();
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var r = compute(readInputs());
+    var text = "Future value: " + money(r.fv) + " after " + r.years + " years\n" +
+      "Paid in: " + money(r.paid) + "\nInterest: " + money(r.interest) + "\n" +
+      "Effective annual rate: " + pct(r.apy * 100, 2) + "\ncalc: " + location.href;
+    var btn = this;
+    function done(ok) {
+      btn.textContent = ok ? "Copied" : "Select the result manually";
+      setTimeout(function () { btn.textContent = "Copy result"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+
+  syncSeg();
+  update();
+})();
+</script>
+</body>
+</html>

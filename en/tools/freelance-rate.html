@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en" data-tool="freelance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freelance Hourly Rate Calculator — What to Charge From Your Target Income | CalcKit</title>
+<meta name="description" content="Turn the income you want to keep into an hourly rate, day rate and project quote. Accounts for business expenses, self-employment tax, billable hours and weeks off. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://newn8402-wq.github.io/en/tools/freelance-rate.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Dongyoung Lim">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Freelance rate calculator — from target income to hourly rate">
+<meta property="og:description" content="Target take-home + expenses + tax + billable hours → the hourly rate, day rate and project quote that actually pays you.">
+<meta property="og:url" content="https://newn8402-wq.github.io/en/tools/freelance-rate.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/en/tools/og-freelance.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Freelance rate calculator — CalcKit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance rate calculator — CalcKit">
+<meta name="twitter:description" content="What you need to charge per hour to keep the income you want, after tax and expenses.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/en/tools/og-freelance.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  [data-tool="freelance"] { --accent: #1d4ed8; --accent-soft: #e7edfd; --accent-ink: #173da8; }
+  @media (prefers-color-scheme: dark) {
+    [data-tool="freelance"] { --accent: #93b4ff; --accent-soft: #1a2440; --accent-ink: #b9cdff; }
+  }
+  .cur-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); margin-bottom: 2px; }
+  .cur-row label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  select.sel {
+    appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 7px 28px 7px 10px; cursor: pointer; max-width: 60%;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  select.sel:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .split2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 520px) { .split2 { grid-template-columns: minmax(0, 1fr); } }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  .flow { display: grid; gap: 8px; margin-top: 12px; }
+  .flow__step { display: flex; align-items: center; gap: 10px; font-size: 13.5px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+  .flow__n { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; display: grid; place-items: center; flex: none; }
+  .flow__v { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Freelance Hourly Rate Calculator",
+      "url": "https://newn8402-wq.github.io/en/tools/freelance-rate.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Converts a target take-home income into an hourly rate, day rate and project quote after expenses, tax and billable hours."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How many billable hours a week is realistic?", "acceptedAnswer": { "@type": "Answer", "text": "For solo freelancers, 20 to 30 billable hours in a 40-hour week is a realistic range. Sales, admin, invoicing, learning and unpaid revisions take the rest. Agency owners with staff often plan 60 to 70% utilisation." } },
+        { "@type": "Question", "name": "Should I use my target income before or after tax?", "acceptedAnswer": { "@type": "Answer", "text": "Enter what you want to keep after tax. The calculator grosses it up with the tax rate you enter, because you have to earn the tax as well. If you enter a pre-tax number, the hourly rate will be too low." } },
+        { "@type": "Question", "name": "Why is the hourly rate higher than a salaried equivalent?", "acceptedAnswer": { "@type": "Answer", "text": "You are covering what an employer would cover: unpaid holiday, sick days, equipment, software, insurance, pension contributions and the time you spend selling. A freelance rate of roughly 1.5 to 2 times the salaried hourly rate is normal once those are priced in." } },
+        { "@type": "Question", "name": "What is a project buffer for?", "acceptedAnswer": { "@type": "Answer", "text": "Scope creep, revisions and the week that goes wrong. Ten to twenty percent on top of estimated hours is common. Without it, every project that overruns eats your margin instead of being paid for." } },
+        { "@type": "Question", "name": "Can I charge a day rate instead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, and clients often prefer it. The day rate here is the hourly rate times the hours you count as a billable day. Use eight hours for a full day and six for a working day where you also handle admin." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "CalcKit", "item": "https://newn8402-wq.github.io/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://newn8402-wq.github.io/en/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "Freelance rate calculator", "item": "https://newn8402-wq.github.io/en/tools/freelance-rate.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="freelance">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit free calculators">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub">Free calculators</span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="index.html">All calculators</a>
+      <a href="compound-interest.html">Compound</a>
+      <a href="freelance-rate.html" aria-current="page">Freelance rate</a>
+      <a href="creator-fee-calculator.html">Creator fee</a>
+      <a href="break-even-roas.html">Break-even ROAS</a>
+      <a href="../">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker">Freelance pricing</span>
+      <h1>The hourly rate that actually pays you <em>$80,000</em></h1>
+      <p class="hero__lead">Most rate advice starts from what other people charge. This one starts from what you need to keep: your target income, your real costs, your tax, and the hours you can honestly bill. The gap between those hours and a 40-hour week is the number that breaks most freelance budgets.</p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i>Hourly, day and project rate</span>
+        <span><i class="dot" aria-hidden="true"></i>Tax and expenses included</span>
+        <span><i class="dot" aria-hidden="true"></i>Nothing leaves your browser</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span>What you need to earn</h2>
+          <p class="card__hint">All figures are yearly unless the label says per week.</p>
+
+          <div class="cur-row">
+            <label for="cur">Currency</label>
+            <select class="sel" id="cur">
+              <option value="USD" selected>USD — $</option>
+              <option value="EUR">EUR — €</option>
+              <option value="GBP">GBP — £</option>
+              <option value="CAD">CAD — C$</option>
+              <option value="AUD">AUD — A$</option>
+              <option value="INR">INR — ₹</option>
+              <option value="JPY">JPY — ¥</option>
+              <option value="KRW">KRW — ₩</option>
+              <option value="SGD">SGD — S$</option>
+              <option value="BRL">BRL — R$</option>
+              <option value="MXN">MXN — MX$</option>
+              <option value="ZAR">ZAR — R</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="targetNet">Target take-home income</label>
+              <span class="unit" id="unitT">USD / year</span>
+            </div>
+            <div class="input-wrap"><input id="targetNet" type="text" inputmode="decimal" autocomplete="off" value="80,000" aria-describedby="targetHint"></div>
+            <p class="field__hint" id="targetHint">What you want to keep after tax — the money that pays rent. Not your revenue.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="expenses">Business expenses</label>
+              <span class="unit" id="unitE">USD / year</span>
+            </div>
+            <div class="input-wrap"><input id="expenses" type="text" inputmode="decimal" autocomplete="off" value="12,000" aria-describedby="expHint"></div>
+            <p class="field__hint" id="expHint">Software, equipment, insurance, accounting, coworking, health cover you pay yourself. Leave out income tax — that is the next field.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="taxPct">Tax + self-employment rate</label>
+              <span class="unit">% of revenue</span>
+            </div>
+            <div class="input-wrap"><input id="taxPct" type="text" inputmode="decimal" autocomplete="off" value="25" aria-describedby="taxHint"></div>
+            <p class="field__hint" id="taxHint">Effective rate on profit, including self-employment or social contributions. Check your own country's brackets; 20–35% is a common solo range.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span>Time you can bill</span></div>
+            <div class="split2">
+              <div>
+                <div class="input-wrap input-wrap--sm"><input id="hoursWeek" type="text" inputmode="decimal" autocomplete="off" value="25" aria-label="Billable hours per week"><span class="suffix">h / week</span></div>
+              </div>
+              <div>
+                <div class="input-wrap input-wrap--sm"><input id="weeksYear" type="text" inputmode="decimal" autocomplete="off" value="46" aria-label="Weeks worked per year"><span class="suffix">weeks / year</span></div>
+              </div>
+            </div>
+            <p class="field__hint">Billable hours only — not the hours you sit at the desk. Six weeks off is 46 weeks worked.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label"><span>Quoting</span></div>
+            <div class="split2">
+              <div>
+                <div class="input-wrap input-wrap--sm"><input id="dayHours" type="text" inputmode="decimal" autocomplete="off" value="8" aria-label="Hours in a billable day"><span class="suffix">h / day</span></div>
+              </div>
+              <div>
+                <div class="input-wrap input-wrap--sm"><input id="bufferPct" type="text" inputmode="decimal" autocomplete="off" value="15" aria-label="Project buffer percent"><span class="suffix">% buffer</span></div>
+              </div>
+            </div>
+            <p class="field__hint">Buffer covers revisions and scope creep on a fixed-price project.</p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="projectHours">Hours per project</label>
+              <span class="unit">for the quote</span>
+            </div>
+            <div class="input-wrap"><input id="projectHours" type="text" inputmode="decimal" autocomplete="off" value="20"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="copyBtn">Copy rate card</button>
+            <button type="button" class="btn" id="resetBtn">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel">Hourly rate</div>
+            <div class="result__value" id="resultValue" aria-live="polite">$107</div>
+            <div class="result__sub" id="resultSub">to keep $80,000 after tax and cover $12,000 of costs</div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k">Revenue before tax</span><span class="row__v" id="rowGross">$122,667</span></div>
+              <div class="row"><span class="row__k">Business expenses</span><span class="row__v" id="rowExp">−$12,000</span></div>
+              <div class="row"><span class="row__k">Tax set aside</span><span class="row__v" id="rowTax">−$30,667</span></div>
+              <div class="row"><span class="row__k">Billable hours a year</span><span class="row__v" id="rowHours">1,150</span></div>
+              <div class="row row--total"><span class="row__k">Kept after everything</span><span class="row__v" id="rowNet">$80,000</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k">Day rate</div><div class="kpi__v" id="kpiDay">$853</div></div>
+            <div class="kpi"><div class="kpi__k">Monthly revenue needed</div><div class="kpi__v" id="kpiMonth">$10,222</div></div>
+            <div class="kpi"><div class="kpi__k" id="kpiProjectLabel">Project quote (20 h + 15%)</div><div class="kpi__v" id="kpiProject">$2,453</div></div>
+            <div class="kpi"><div class="kpi__k">Break-even hourly</div><div class="kpi__v" id="kpiBreak">$14</div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ladderTitle">
+          <h2 class="card__title" id="ladderTitle"><span class="num">02</span>The rate at different billable hours</h2>
+          <p class="card__hint">The same income target, spread over fewer or more billable hours.</p>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th scope="col">Billable h / week</th><th scope="col">Hours / year</th><th scope="col">Hourly rate</th><th scope="col">Day rate</th></tr></thead>
+              <tbody id="ladderBody"></tbody>
+            </table>
+          </div>
+          <p class="fineprint mt-10">This is why "just work more hours" fails. Capacity is the constraint; the rate is the consequence.</p>
+        </section>
+
+        <section class="card" aria-labelledby="flowTitle">
+          <h2 class="card__title" id="flowTitle"><span class="num">03</span>How the number is built</h2>
+          <div class="flow" id="flow"></div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="duo">
+        <div>
+          <div class="section__head"><h2>Why the rate feels high — and why it is not</h2></div>
+          <div class="prose" style="font-size:15.5px">
+            <p>A salaried job hides four things a freelance rate has to include. An employer pays for your holiday, your sick days, your software and your pension, and still has you available for 40 hours a week. A freelancer pays all of it out of the same 25 billable hours — and then spends the remaining 15 hours selling, invoicing and doing the admin that no client is billed for.</p>
+            <p>The result is the number most people find uncomfortable. A salaried job at $80,000 pays about $38 an hour across 2,080 hours; add 25–30% for the holiday, pension and insurance an employer provides and the true cost of that role is closer to $50 an hour. This calculator spreads that same cost over 1,150 billable hours instead of 2,080 paid ones, which is why the number comes out at $107 — not greed, replacement cost.</p>
+            <p>Two mistakes account for most freelance cash problems. First, pricing off the market instead of off the arithmetic — the answer sounds high, so it gets cut by a third, and the shortfall shows up eight months later. Second, treating all 40 hours as billable: at 40 billable hours a week the rate drops to about $67 on these defaults, but you still have to sell, invoice and answer email, so the real working week becomes 55 hours.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card__title"><span class="num">04</span>The formula</h2>
+          <pre style="overflow-x:auto"><code>revenue   = (target take-home + expenses) ÷ (1 − tax rate)
+hourly    = revenue ÷ (billable h/week × weeks/year)
+day rate  = hourly × hours per billable day
+quote     = hourly × project hours × (1 + buffer)</code></pre>
+          <p class="fineprint mt-10">Tax is applied to revenue, not to what is left after expenses, which is the conservative reading. If your country taxes only profit, the true rate is slightly lower — enter the effective rate on profit and the difference disappears.</p>
+          <div class="notice mt-16"><span class="notice__icon" aria-hidden="true">!</span><span><b>Check the floor.</b> The break-even hourly is what covers costs with nothing left over. If a client offers less than that, the work loses money before your time is counted.</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section__head"><h2>Questions freelancers ask before quoting</h2></div>
+        <div class="faq">
+          <details><summary>How many billable hours a week is realistic?</summary><p>20 to 30 billable hours in a 40-hour week is the usual solo range. Sales, admin, invoicing, learning and unpaid revisions take the rest. Agencies with staff plan 60–70% utilisation, which is why their rates can look lower per hour.</p></details>
+          <details><summary>Should I enter my income before or after tax?</summary><p>After tax — what you want in your pocket. The calculator grosses it up by the tax rate you enter, because you have to earn the tax too. Entering a pre-tax figure is the single most common way this calculation comes out 25% too low.</p></details>
+          <details><summary>Why is this higher than a salaried equivalent?</summary><p>Because it replaces what an employer provides: paid holiday, sick leave, equipment, software, insurance, pension and the unbilled time spent finding work. One and a half to two times the salaried hourly rate is normal once those are priced.</p></details>
+          <details><summary>What should the project buffer be?</summary><p>10–20% for defined work, more for new clients or vague briefs. The buffer is not profit: it is the expected overrun. Projects quoted without one are quietly discounted every time they run long.</p></details>
+          <details><summary>Do I raise the rate or bill more hours?</summary><p>Raise the rate. Hours are capped by the week and by your health; the rate is not. The table on this page is there to show that pushing from 25 to 40 billable hours buys about 37% more capacity — the same as a 37% rate rise, but paid for with your evenings.</p></details>
+          <details><summary>How often should I re-run this?</summary><p>Once a year, and after any change in rent, tax band, software stack or health cover. Rates that are never revisited are the most common reason experienced freelancers earn less than they did in year two.</p></details>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section__head">
+          <h2>Next step: quote it and get paid</h2>
+          <p class="section__lead">Two spreadsheets that take the rate from this page and put it into an invoice.</p>
+        </div>
+        <div class="split">
+          <div class="upsell">
+            <div class="upsell__kicker">Spreadsheet · $9</div>
+            <h3>Freelancer Finance OS</h3>
+            <p>Income, expenses, invoices and tax in one Excel dashboard — built to show whether the rate you just calculated is actually holding up month to month.</p>
+            <ul>
+              <li>Monthly cash-flow dashboard with tax set-aside</li>
+              <li>Invoice and receivables tracker</li>
+              <li>Expense categories that match a tax return</li>
+            </ul>
+            <div class="upsell__cta">
+              <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/freelancer-finance-os" target="_blank" rel="noopener">Get it on Gumroad →</a>
+              <span class="upsell__price">$9 · instant download</span>
+            </div>
+          </div>
+          <div class="upsell">
+            <div class="upsell__kicker">Templates · $9</div>
+            <h3>Invoice, Quote &amp; Contract Kit</h3>
+            <p>Quote, invoice and contract templates with the payment terms that stop late payment — the paperwork that makes the rate enforceable.</p>
+            <ul>
+              <li>Quote and invoice templates (Word/Excel)</li>
+              <li>Contract terms: deposits, late fees, kill fee</li>
+              <li>Tracker showing who owes you money</li>
+            </ul>
+            <div class="upsell__cta">
+              <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/invoice-quote-contract-kit" target="_blank" rel="noopener">Get it on Gumroad →</a>
+              <span class="upsell__price">$9 · instant download</span>
+            </div>
+            <p class="upsell__note">Read first: <a class="text-link" href="../freelance-invoice-payment-terms-guide.html">invoice and payment terms that prevent late payment →</a> · <a class="text-link" href="https://calckitstudio.itch.io/html-microtools-starter-kit" target="_blank" rel="noopener">build your own tool page, $12 →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6">Free calculators that show the numbers behind the answer.</p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="index.html">All calculators</a>
+        <a href="../">English guides</a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener">Store</a>
+        <a href="https://calckitstudio.itch.io" target="_blank" rel="noopener">itch.io</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+      <small>Every figure is a model, not a promise. Tax rules differ by country; check yours. Figures checked 2026-12-17.</small>
+      <small><span>2026</span> · CalcKit</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var CUR = {
+    USD: { s: "$", d: 0 }, EUR: { s: "€", d: 0 }, GBP: { s: "£", d: 0 },
+    CAD: { s: "C$", d: 0 }, AUD: { s: "A$", d: 0 }, INR: { s: "₹", d: 0 },
+    JPY: { s: "¥", d: 0 }, KRW: { s: "₩", d: 0 }, SGD: { s: "S$", d: 0 },
+    BRL: { s: "R$", d: 0 }, MXN: { s: "MX$", d: 0 }, ZAR: { s: "R", d: 0 }
+  };
+
+  var DEFAULTS = { targetNet: "80,000", expenses: "12,000", taxPct: "25", hoursWeek: "25", weeksYear: "46", dayHours: "8", bufferPct: "15", projectHours: "20", cur: "USD" };
+  var state = { cur: "USD" };
+
+  function $(id) { return document.getElementById(id); }
+
+  function parseNum(v) {
+    if (v === null || v === undefined) return 0;
+    var x = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+    return isFinite(x) ? x : 0;
+  }
+
+  function money(v, decimals) {
+    var c = CUR[state.cur] || CUR.USD;
+    var d = decimals === undefined ? c.d : decimals;
+    var x = Math.abs(v) < 0.005 ? 0 : v;
+    var neg = x < 0;
+    var out = Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (neg ? "−" : "") + c.s + out;
+  }
+
+  function compute(inp) {
+    var net = Math.max(0, inp.targetNet);
+    var exp = Math.max(0, inp.expenses);
+    var tax = Math.min(90, Math.max(0, inp.taxPct)) / 100;
+    var hoursWeek = Math.max(1, inp.hoursWeek);
+    var weeks = Math.max(1, Math.min(52, inp.weeksYear));
+    var dayHours = Math.max(1, Math.min(24, inp.dayHours));
+    var projectHours = Math.max(0, inp.projectHours);
+    var buffer = Math.max(0, inp.bufferPct) / 100;
+
+    var gross = (net + exp) / (1 - tax);
+    var hours = hoursWeek * weeks;
+    var hourly = gross / hours;
+    var taxAmount = gross * tax;
+
+    var ladder = [10, 15, 20, 25, 30, 35, 40].map(function (h) {
+      var hrs = h * weeks;
+      return { h: h, hours: hrs, hourly: gross / hrs, day: (gross / hrs) * dayHours };
+    });
+
+    return {
+      net: net, exp: exp, taxPct: tax * 100, gross: gross, taxAmount: taxAmount,
+      hours: hours, hourly: hourly, day: hourly * dayHours,
+      weekly: gross / weeks, monthly: gross / 12,
+      breakEven: (exp / (1 - tax)) / hours,
+      effective40: gross / (40 * weeks),
+      project: hourly * projectHours * (1 + buffer),
+      ladder: ladder
+    };
+  }
+
+  function readInputs() {
+    return {
+      targetNet: parseNum($("targetNet").value),
+      expenses: parseNum($("expenses").value),
+      taxPct: parseNum($("taxPct").value),
+      hoursWeek: parseNum($("hoursWeek").value),
+      weeksYear: parseNum($("weeksYear").value),
+      dayHours: parseNum($("dayHours").value),
+      bufferPct: parseNum($("bufferPct").value),
+      projectHours: parseNum($("projectHours").value)
+    };
+  }
+
+  function update() {
+    var i = readInputs();
+    var r = compute(i);
+
+    $("resultValue").textContent = money(r.hourly, 0) + "/h";
+    $("resultSub").textContent = "to keep " + money(r.net) + " after " + r.taxPct.toFixed(0) + "% tax and cover " + money(r.exp) + " of costs";
+
+    $("rowGross").textContent = money(r.gross);
+    $("rowExp").textContent = "−" + money(r.exp);
+    $("rowTax").textContent = "−" + money(r.taxAmount);
+    $("rowHours").textContent = Math.round(r.hours).toLocaleString("en-US") + " h";
+    $("rowNet").textContent = money(r.net);
+
+    $("kpiDay").textContent = money(r.day, 0);
+    $("kpiMonth").textContent = money(r.monthly, 0);
+    $("kpiProject").textContent = money(r.project, 0);
+    $("kpiProjectLabel").textContent = "Project quote (" + i.projectHours + " h + " + i.bufferPct + "%)";
+    $("kpiBreak").textContent = money(r.breakEven, 0);
+
+    $("unitT").textContent = state.cur + " / year";
+    $("unitE").textContent = state.cur + " / year";
+
+    var body = $("ladderBody");
+    var html = "";
+    for (var k = 0; k < r.ladder.length; k++) {
+      var row = r.ladder[k];
+      var active = Math.abs(row.h - Math.round(i.hoursWeek)) < 0.5;
+      html += "<tr" + (active ? ' class="is-active"' : "") + ">" +
+        '<td class="tnum">' + row.h + " h</td>" +
+        '<td class="num">' + Math.round(row.hours).toLocaleString("en-US") + "</td>" +
+        '<td class="num">' + money(row.hourly, 0) + "/h</td>" +
+        '<td class="num">' + money(row.day, 0) + "</td></tr>";
+    }
+    body.innerHTML = html;
+
+    $("flow").innerHTML =
+      '<div class="flow__step"><span class="flow__n">1</span><span>Income + costs to cover</span><span class="flow__v">' + money(r.net + r.exp) + "</span></div>" +
+      '<div class="flow__step"><span class="flow__n">2</span><span>÷ (1 − ' + r.taxPct.toFixed(0) + "% tax) → revenue</span><span class=\"flow__v\">" + money(r.gross) + "</span></div>" +
+      '<div class="flow__step"><span class="flow__n">3</span><span>÷ ' + Math.round(r.hours).toLocaleString("en-US") + " billable hours</span><span class=\"flow__v\">" + money(r.hourly, 0) + "/h</span></div>" +
+      '<div class="flow__step"><span class="flow__n">4</span><span>× ' + i.dayHours + " h day</span><span class=\"flow__v\">" + money(r.day, 0) + "</span></div>";
+
+    document.title = money(r.hourly, 0) + "/hour to keep " + money(r.net) + " — Freelance Rate Calculator | CalcKit";
+  }
+
+  ["targetNet", "expenses", "taxPct", "hoursWeek", "weeksYear", "dayHours", "bufferPct", "projectHours"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+  });
+  $("cur").addEventListener("change", function () { state.cur = this.value; update(); });
+  $("resetBtn").addEventListener("click", function () {
+    Object.keys(DEFAULTS).forEach(function (k) {
+      if (k === "cur") { $("cur").value = DEFAULTS.cur; state.cur = DEFAULTS.cur; }
+      else $(k).value = DEFAULTS[k];
+    });
+    update();
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var i = readInputs();
+    var r = compute(i);
+    var text = "Rate card\n" +
+      "Hourly: " + money(r.hourly, 0) + "\n" +
+      "Day rate: " + money(r.day, 0) + "\n" +
+      "Monthly revenue target: " + money(r.monthly, 0) + "\n" +
+      "Quote for " + i.projectHours + " h + " + i.bufferPct + "% buffer: " + money(r.project, 0) + "\n" +
+      "calc: " + location.href;
+    var btn = this;
+    function done(ok) {
+      btn.textContent = ok ? "Copied" : "Copy blocked by browser";
+      setTimeout(function () { btn.textContent = "Copy rate card"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
