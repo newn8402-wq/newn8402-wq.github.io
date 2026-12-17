@@ -53,12 +53,12 @@
     var effectiveHourly = weekly > 0 ? weeklyTotal / weekly : 0;
 
     var mHours = monthlyHours(weekly, eligible ? holidayHours : 0);
-    var monthlyPay = Math.floor(monthlyHours(weekly, holidayHours) * wage);
+    var monthlyPay = Math.floor(mHours * wage);
     var monthlyPayNoHoliday = Math.floor(monthlyHours(weekly, 0) * wage);
 
     var belowMinimum = wage > 0 && wage < RULES.minWage;
     var shortfallPerHour = belowMinimum ? RULES.minWage - wage : 0;
-    var monthlyShortfall = belowMinimum ? Math.floor(monthlyHours(weekly, holidayHours) * shortfallPerHour) : 0;
+    var monthlyShortfall = belowMinimum ? Math.floor(mHours * shortfallPerHour) : 0;
 
     return {
       hourlyWage: wage,

@@ -63,7 +63,7 @@
     CK.setText("rowWage3", won(r.wage3));
     CK.setText("rowBonusAdd", r.bonusAdd > 0 ? "+" + won(r.bonusAdd) : won(0));
     CK.setText("rowLeaveAdd", r.leaveAdd > 0 ? "+" + won(r.leaveAdd) : won(0));
-    CK.setText("rowDailyAvg", CK.fmtDec(r.dailyAvg, 0) + "원");
+    CK.setText("rowDailyAvg", CK.won(Math.floor(r.dailyAvg)));
     CK.setText("rowSeverance", won(r.severance));
     CK.setText("rowYearDeduction", neg(r.serviceYearDeduction));
     CK.setText("rowConverted", won(r.convertedWage));
@@ -74,7 +74,7 @@
     CK.setText("rowNet", won(r.netSeverance));
 
     CK.setText("kpiYears", withUnit(CK.fmtDec(r.serviceYearsRaw, 1), "unit.years"));
-    CK.setText("kpiDaily", CK.fmt(Math.floor(r.dailyAvg)) + "원");
+    CK.setText("kpiDaily", CK.won(Math.floor(r.dailyAvg)));
     CK.setText("kpiTaxRate", CK.pct(r.effectiveRate, 1));
     CK.setText("kpiMonthly", won(r.monthlyAvg));
 
@@ -120,7 +120,7 @@
       var row = rows[i];
       var active = row.years === current ? " class=\"is-active\"" : "";
       html += "<tr" + active + ">" +
-        "<td class=\"num\">" + CK.fmt(row.years) + "년</td>" +
+        "<td class=\"num\">" + withUnit(CK.fmt(row.years), "unit.years") + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.severance) + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.tax) + "</td>" +
         "<td class=\"num\">" + CK.fmt(row.net) + "</td>" +
