@@ -523,7 +523,7 @@ target ROAS     = price ÷ (contribution − price × target margin)</code></pre
         '<td class="tnum">' + row.roas.toFixed(1) + "×</td>" +
         '<td class="num">' + money(row.ad) + "</td>" +
         '<td class="num">' + money(row.profit) + "</td>" +
-        '<td class="num">' + (row.margin * 100).toFixed(1) + "%</td></tr>";
+        '<td class="num">' + (row.margin * 100).toFixed(1).replace("-", "−") + "%</td></tr>";
     }
     body.innerHTML = html;
 
