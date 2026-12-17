@@ -88,7 +88,7 @@
     "card.loan.tag": "대출",
     "card.loan.title": "대출 이자·상환 스케줄",
     "card.loan.desc": "원리금균등·원금균등·만기일시의 월 상환액과 총 이자, 거치기간, 금리별 차이까지 비교합니다.",
-    "card.loan.sample": "3억 · 4.5% · 30년 → 월 1,520,055원",
+    "card.loan.sample": "3억 · 4.5% · 30년 → 월 1,520,056원",
     "card.loan.go": "이자 계산하기",
     "card.vat.tag": "실무",
     "card.vat.title": "부가세·퍼센트·할인 계산",

@@ -696,7 +696,7 @@ input.range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; b
 @media print {
   @page { size: A4; margin: 14mm; }
   .site-header, .site-footer, .upsell, .actions, .nav, .lang, .mini-result, .toast,
-  .print-hide, .card__title, .card__hint, .tool-grid__left { display: none !important; }
+  .hero, .section, .print-hide, .card__title, .card__hint, .tool-grid__left { display: none !important; }
   body { background: #fff; }
   .tool-grid { grid-template-columns: 1fr; display: block; }
   .tool-grid__right { display: block; }
