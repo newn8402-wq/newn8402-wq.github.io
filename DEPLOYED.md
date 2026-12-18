@@ -1,5 +1,7 @@
 # 배포 기록 — CalcKit
 
+> ✅ **2026-12-18 14:20 KST**: 3탄 계산기 4종(중개보수·취득세·4대보험료·전월세 전환율)과 21종 허브·링크허브(Gumroad 16종 포함)가 라이브에 반영됐다 (아래 "3탄 4종" 절 참고).
+
 | 항목 | 값 |
 |---|---|
 | 라이브 주소 | <https://newn8402-wq.github.io/> |
@@ -108,6 +110,33 @@ python3 _verify/test_dom.py      166개 통과
 - 연결 상품(모두 HTTP 200 확인): Gumroad `freelancer-finance-os` $9 · `invoice-quote-contract-kit` $9 · `creator-sponsorship-os` $9 · `ecommerce-profit-calculator` $7 · itch `html-microtools-starter-kit` $12(정가 $15).
 - `/en/index.html`에 "Four free calculators" 섹션과 내비 링크 추가, `/en/sitemap.xml`에 5 URL 추가(총 16 URL).
 - 화면 증거: `_screenshots/2026-12-17/live-en-*.png` (라이브 5장), `en-*.png` (로컬, 폰트 대체 상태), `en-mobile-roas.png`.
+
+
+## 3탄 4종 — 중개보수·취득세·4대보험료·전월세 전환율 (2026-12-18 14:20 KST 배포)
+
+| 항목 | 값 |
+|---|---|
+| 라이브 | <https://newn8402-wq.github.io/> (허브 21종) |
+| 루트 커밋 | `06649fa` Add 4 Korean calculators: brokerage fee, acquisition tax, social insurance and rent conversion (HTML 4 + `index.html` + `sitemap.xml`) |
+| 자산 커밋 | `1f6c7d0` Add calculation and page scripts for the 4 new calculators and i18n entries (`calc-*`·`page-*` 8 + `i18n.js`) |
+| OG 커밋 | `84e42ca` Add OG images for the 4 new calculators and refresh the hub OG for 21 tools |
+| 링크허브 커밋 | `3cbdfbe` Update link hub: 21 calculators with 4 new tools and Gumroad 16 products (미배포였던 Gumroad 11~16번 카드 포함) |
+| 검증 | 로컬: `test_static.py` **605** · `test_calc.py` 287 · `test_calc2.py` 101 · `test_calc3.py` **114** · `test_dom.py` **272** — 실패 0. 라이브: 신규 4개 URL·`/links/`·허브·`sitemap.xml`·신규 자산(JS 8·i18n·OG 5) 모두 HTTP 200 |
+
+| 경로 | 내용 | 기본값 결과 |
+|---|---|---|
+| `/brokerage-fee-calculator.html` | 부동산 중개보수(복비) — 매매·임대차·주거용 오피스텔·상가·토지, 5천만~15억 상한요율표, 부가세, 협의 요율 초과 경고 | 매매 5억 → **2,000,000원** (부가세 200,000원, 쌍방 4,400,000원) |
+| `/acquisition-tax-calculator.html` | 부동산 취득세 — 1주택 1%/6억~9억 누진/3%, 다주택 8%·12%, 지방교육세, 85㎡ 초과 농특세, 생애최초 감면(200만·소형 300만) | 5억 1주택 → **5,500,000원** · 7억 생애최초 85㎡ 초과 → **12,659,000원** |
+| `/social-insurance-calculator.html` | 4대보험료 — 국민연금 9.5%(상한 6,590,000·하한 410,000), 건강 7.19%(상한 9,183,480), 장기요양 13.14%, 고용 1.8% + 사업주 0.25~0.85%, 산재, 2027 예고 인상분 | 월 400만 → 근로자 **388,690원** · 사업주 426,690원 · 합계 815,380원 |
+| `/rent-conversion-calculator.html` | 전월세 전환율 — 법정 상한 min(연 10%, 기준금리+2%p)=5.25%, 상한 월세, 초과 경고, 환산보증금, 전세대출 이자 비교 | 전세 3억→보증금 1억·월 80만 → **4.80%**, 상한 월세 875,000원, 대출 월이자 700,000원 |
+
+계산 근거 대조:
+- 중개보수: 공인중개사법 시행규칙 별표 1 — 매매 5억 0.4% = 2,000,000원, 4,500만 0.6%는 한도 250,000원, 1.8억 0.5%는 한도 800,000원, 임대차 3억 0.3% = 900,000원, 5천만 미만 임대차(5천만? 보증금 500만·월 30만) ×70 재계산 2,600만 → 0.5% = 130,000원
+- 취득세: 지방세법 제11조 — 6억 1% 6,600,000원, 7억 누진 1.67% 11,690,000원(+교육세 1,169,000), 9억 3% 29,700,000원, 13억 3% 42,900,000원, 조정 2주택 8% 42,000,000원, 생애최초 7억·85㎡ 초과 감면 후 12,659,000원(감면분 농특세 400,000)
+- 4대보험: 2026년 요율 — 월 400만 국민연금 190,000 · 건강 143,800 · 장기요양 18,890 · 고용 36,000 = 388,690원. 1,000만 국민연금 상한 6,590,000 → 313,020원, 2억 건강 상한 → 4,591,740원, 30만 하한 410,000 → 19,470원
+- 전월세 전환율: 주택임대차보호법 제7조의2 — 기준금리 3.25% + 2%p = 5.25%, 전환금액 2억·월 80만 = 4.80%, 상한 월세 875,000원, 월 90만은 5.40%로 초과(월 25,000원)
+- 라이브 화면 확인: 중개보수 5억 → 2,000,000원, 취득세 5억 → 5,500,000원, 4대보험 월 400만 → 388,690원, 전환율 → 4.80% (KR·EN 모두 렌더 확인)
+- 화면 증거: `_screenshots/2026-12-18/` (`01-hub-21tools.png`, `02-brokerage.png`, `03-acquisition.png`, `04-insurance.png`, `05-rentconv.png`)
 
 ## 앞으로 사이트를 고칠 때 (중요)
 
