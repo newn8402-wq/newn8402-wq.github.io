@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko" data-tool="rconv" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 전월세 전환율 계산기 — 법정 상한·전세대출 이자 비교 | CalcKit</title>
+<meta name="description" content="전세보증금과 보증금·월세를 넣으면 전월세 전환율과 법정 상한(기준금리+2%p, 최대 10%) 초과 여부를 계산합니다. 전세대출 이자와 월세 중 어느 쪽이 유리한지도 비교합니다.">
+<link rel="canonical" href="https://newn8402-wq.github.io/rent-conversion-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CalcKit">
+<meta property="og:title" content="2026 전월세 전환율·대출이자 비교 계산기">
+<meta property="og:description" content="전환율 4.80% vs 법정 상한 5.25%. 전세대출 이자와 월세를 나란히 비교합니다.">
+<meta property="og:url" content="https://newn8402-wq.github.io/rent-conversion-calculator.html">
+<meta property="og:image" content="https://newn8402-wq.github.io/assets/og/og-rconv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전월세 전환율·대출이자 비교 계산기 — CalcKit">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 전월세 전환율·대출이자 비교 계산기">
+<meta name="twitter:description" content="법정 상한 전환율과 상한 월세, 전세대출 월이자를 한 번에 계산합니다.">
+<meta name="twitter:image" content="https://newn8402-wq.github.io/assets/og/og-rconv.png">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314171c'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='15' width='10' height='3' rx='1.5' fill='%23faf7f1'/%3E%3Crect x='8' y='21' width='13' height='3' rx='1.5' fill='%23faf7f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 전월세 전환율·대출이자 비교 계산기",
+  "url": "https://newn8402-wq.github.io/rent-conversion-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "전세보증금·보증금·월세로 전월세 전환율과 법정 상한을 계산하고 전세대출 이자와 비교합니다.",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전월세 전환율은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월세 × 12를 전환금액(기존 전세보증금 − 전환 후 보증금)으로 나눈 비율입니다. 예를 들어 전세 3억을 보증금 1억·월세 80만원으로 바꾸면 80만×12÷2억 = 4.8%입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "법정 상한 전환율은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조의2에 따라 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율입니다. 기준금리가 3.25%인 2026년 11월 26일 이후에는 연 5.25%가 상한입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "상한을 넘는 월세를 냈다면 돌려받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 상한을 초과한 부분의 약정은 임차인에게 불리한 범위에서 효력이 없고, 초과 지급한 차임은 반환을 청구할 수 있습니다. 이 계산기의 초과 월세 표시로 월 기준 초과액을 확인할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 이자와 월세 중 어느 쪽이 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전세 유지 시 월 비용은 전세대출 월이자, 월세 유지 시 월 비용은 월세입니다. 전세보증금 3억·대출 80%·금리 3.5%면 월이자 70만원으로 월세 80만원보다 월 10만원 적습니다. 대출 한도와 보증료, 금리 변동은 별도로 확인하세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="rconv" data-title-key="rconv.title" data-desc-key="rconv.desc">
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="CalcKit 홈">
+      <span class="brand__mark" aria-hidden="true">C</span>
+      <span>CalcKit</span>
+      <span class="brand__sub" data-i18n="common.brandSub"></span>
+    </a>
+    <nav class="nav" aria-label="계산기">
+      <a href="index.html" data-nav="hub" data-i18n="nav.hub"></a>
+      <a href="salary-calculator.html" data-nav="salary" data-i18n="nav.salary"></a>
+      <a href="severance-calculator.html" data-nav="sev" data-i18n="nav.sev"></a>
+      <a href="unemployment-calculator.html" data-nav="une" data-i18n="nav.une"></a>
+      <a href="weekly-holiday-pay.html" data-nav="wk" data-i18n="nav.wk"></a>
+      <a href="savings-calculator.html" data-nav="sav" data-i18n="nav.sav"></a>
+      <a href="loan-calculator.html" data-nav="loan" data-i18n="nav.loan"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero__kicker" data-i18n="rconv.kicker"></span>
+      <h1 data-i18n="rconv.h1" data-i18n-html></h1>
+      <p class="hero__lead" data-i18n="rconv.lead"></p>
+      <div class="hero__meta">
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noSignup"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.noServer"></span></span>
+        <span><i class="dot" aria-hidden="true"></i><span data-i18n="badge.free"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-grid">
+      <div class="tool-grid__left">
+        <section class="card" aria-labelledby="inputTitle">
+          <h2 class="card__title" id="inputTitle"><span class="num">01</span><span data-i18n="rconv.inputTitle"></span></h2>
+          <p class="card__hint" data-i18n="rconv.inputHint"></p>
+
+          <div class="field" style="border-top:0;">
+            <div class="field__label">
+              <label for="jeonse" data-i18n="rconv.jeonse.label"></label>
+              <span class="unit" data-i18n="f.won"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="jeonse" type="text" inputmode="numeric" autocomplete="off" value="300,000,000" aria-describedby="jeonseHint">
+            </div>
+            <p class="field__hint" id="jeonseHint" data-i18n="rconv.jeonse.hint"></p>
+            <div class="chips">
+              <button type="button" class="chip" data-jeonse="200000000">2억</button>
+              <button type="button" class="chip" data-jeonse="300000000">3억</button>
+              <button type="button" class="chip" data-jeonse="400000000">4억</button>
+              <button type="button" class="chip" data-jeonse="500000000">5억</button>
+              <button type="button" class="chip" data-jeonse="600000000">6억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="deposit" data-i18n="rconv.deposit.label"></label>
+              <span class="unit" data-i18n="f.won"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="deposit" type="text" inputmode="numeric" autocomplete="off" value="100,000,000" aria-describedby="depositHint">
+            </div>
+            <p class="field__hint" id="depositHint" data-i18n="rconv.deposit.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="monthly" data-i18n="rconv.monthly.label"></label>
+              <span class="unit" data-i18n="f.wonMonth"></span>
+            </div>
+            <div class="input-wrap">
+              <input id="monthly" type="text" inputmode="numeric" autocomplete="off" value="800,000" aria-describedby="monthlyHint">
+            </div>
+            <p class="field__hint" id="monthlyHint" data-i18n="rconv.monthly.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="baseRate" data-i18n="rconv.base.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="baseRate" type="text" inputmode="decimal" autocomplete="off" value="3.25" aria-describedby="baseHint">
+            </div>
+            <p class="field__hint" id="baseHint" data-i18n="rconv.base.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="loanRatio" data-i18n="rconv.loanRatio.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="loanRatio" type="text" inputmode="decimal" autocomplete="off" value="80" aria-describedby="loanRatioHint">
+            </div>
+            <p class="field__hint" id="loanRatioHint" data-i18n="rconv.loanRatio.hint"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__label">
+              <label for="loanRate" data-i18n="rconv.loanRate.label"></label>
+              <span class="unit">%</span>
+            </div>
+            <div class="input-wrap input-wrap--sm">
+              <input id="loanRate" type="text" inputmode="decimal" autocomplete="off" value="3.5" aria-describedby="loanRateHint">
+            </div>
+            <p class="field__hint" id="loanRateHint" data-i18n="rconv.loanRate.hint"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="shareBtn" data-i18n="ui.share"></button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="ui.reset"></button>
+          </div>
+        </section>
+
+        <div class="notice notice--warn mt-10" id="noticeBox" hidden></div>
+      </div>
+
+      <div class="tool-grid__right">
+        <section class="result" aria-labelledby="resultLabel">
+          <div class="result__head">
+            <div class="result__label" id="resultLabel" data-i18n="rconv.result.labelOk"></div>
+            <div class="result__value" id="resultValue" aria-live="polite">0%</div>
+            <div class="result__sub" id="resultSub"></div>
+          </div>
+          <div class="result__body">
+            <div class="rows">
+              <div class="row"><span class="row__k" data-i18n="rconv.row.converted"></span><span class="row__v" id="rowConverted">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.monthly"></span><span class="row__v" id="rowMonthly">—</span></div>
+              <div class="row row--sub"><span class="row__k" data-i18n="rconv.row.rate"></span><span class="row__v" id="rowRate">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.cap"></span><span class="row__v" id="rowCap">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.capMonthly"></span><span class="row__v" id="rowCapMonthly">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.excess"></span><span class="row__v" id="rowExcess">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.effective"></span><span class="row__v" id="rowEffective">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.loanAmount"></span><span class="row__v" id="rowLoanAmount">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.loanInterest"></span><span class="row__v" id="rowLoanInterest">—</span></div>
+              <div class="row"><span class="row__k" data-i18n="rconv.row.monthDiff"></span><span class="row__v" id="rowMonthDiff">—</span></div>
+              <div class="row row--total"><span class="row__k" data-i18n="rconv.row.cheaper"></span><span class="row__v" id="rowCheaper">—</span></div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi__k" data-i18n="rconv.kpi.cap"></div><div class="kpi__v" id="kpiCap">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="rconv.kpi.capMonthly"></div><div class="kpi__v" id="kpiCapMonthly">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="rconv.kpi.per10m"></div><div class="kpi__v" id="kpiPer10m">—</div></div>
+            <div class="kpi"><div class="kpi__k" data-i18n="rconv.kpi.loanInterest"></div><div class="kpi__v" id="kpiLoanInterest">—</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">02</span><span data-i18n="rconv.table.title"></span></h2>
+          <p class="card__hint" data-i18n="rconv.table.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="rconv.table.col.converted"></th>
+                  <th data-i18n="rconv.table.col.monthly"></th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">03</span><span data-i18n="rconv.history.title"></span></h2>
+          <p class="card__hint" data-i18n="rconv.history.hint"></p>
+          <div class="table-wrap mt-10">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="rconv.history.col.date"></th>
+                  <th data-i18n="rconv.history.col.base"></th>
+                  <th data-i18n="rconv.history.col.cap"></th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span class="num">04</span><span data-i18n="rconv.tips.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="rconv.tips.1"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="rconv.tips.2"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="rconv.tips.3"></span></div>
+            <div class="notice"><span class="notice__icon" aria-hidden="true">✓</span><span data-i18n="rconv.tips.4"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.cross.title"></span></h2>
+          <p class="card__hint" data-i18n="money.cross.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a href="brokerage-fee-calculator.html" data-i18n="nav.brok"></a>
+            <a href="acquisition-tax-calculator.html" data-i18n="nav.acq"></a>
+            <a href="rent-tax-credit.html" data-i18n="nav.rent"></a>
+            <a href="loan-refinance.html" data-i18n="nav.refi"></a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="rconv.guides.title"></span></h2>
+          <p class="card__hint" data-i18n="rconv.guides.hint"></p>
+          <div class="stack stack--sm mt-10">
+            <a class="text-link" href="/guides/rent-tax-credit-guide-2026.html" data-i18n="rconv.guides.link1"></a>
+            <a class="text-link" href="/guides/" data-i18n="rconv.guides.link2"></a>
+          </div>
+        </section>
+
+        <section class="upsell upsell--accent">
+          <div class="upsell__kicker" data-i18n="rconv.upsell.kicker"></div>
+          <h3 data-i18n="rconv.upsell.title"></h3>
+          <p data-i18n="rconv.upsell.desc"></p>
+          <ul>
+            <li data-i18n="rconv.upsell.item1"></li>
+            <li data-i18n="rconv.upsell.item2"></li>
+            <li data-i18n="rconv.upsell.item3"></li>
+          </ul>
+          <div class="upsell__cta">
+            <a class="btn btn--primary" href="https://newninja6.gumroad.com/l/rental-property-roi-calculator" target="_blank" rel="noopener"><span data-i18n="rconv.upsell.cta"></span> →</a>
+            <span class="upsell__price" data-i18n="rconv.upsell.price" data-i18n-html></span>
+          </div>
+          <p class="upsell__note" data-i18n="rconv.upsell.note"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title"><span data-i18n="money.note.title"></span></h2>
+          <div class="stack stack--sm mt-10">
+            <p class="fineprint" data-i18n="rconv.note.1"></p>
+            <p class="fineprint" data-i18n="rconv.note.2"></p>
+            <p class="fineprint" data-i18n="rconv.note.3"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="section__head"><h2 data-i18n="money.faq.title"></h2></div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="rconv.faq1.q"></summary>
+          <p data-i18n="rconv.faq1.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="rconv.faq2.q"></summary>
+          <p data-i18n="rconv.faq2.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="rconv.faq3.q"></summary>
+          <p data-i18n="rconv.faq3.a"></p>
+        </details>
+        <details>
+          <summary data-i18n="rconv.faq4.q"></summary>
+          <p data-i18n="rconv.faq4.a"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">C</span><span>CalcKit</span></a>
+      <p class="small muted mt-6" data-i18n="footer.tag"></p>
+    </div>
+    <div>
+      <div class="site-footer__links">
+        <a href="yearend-tax.html" data-i18n="nav.ye"></a>
+        <a href="rent-tax-credit.html" data-i18n="nav.rent"></a>
+        <a href="eitc-calculator.html" data-i18n="nav.eitc"></a>
+        <a href="loan-refinance.html" data-i18n="nav.refi"></a>
+        <a href="brokerage-fee-calculator.html" data-i18n="nav.brok"></a>
+        <a href="acquisition-tax-calculator.html" data-i18n="nav.acq"></a>
+        <a href="social-insurance-calculator.html" data-i18n="nav.ins"></a>
+        <a href="rent-conversion-calculator.html" data-i18n="nav.rconv"></a>
+        <a href="severance-calculator.html" data-i18n="nav.sev"></a>
+        <a href="unemployment-calculator.html" data-i18n="nav.une"></a>
+        <a href="weekly-holiday-pay.html" data-i18n="nav.wk"></a>
+        <a href="savings-calculator.html" data-i18n="nav.sav"></a>
+        <a href="salary-calculator.html" data-i18n="nav.salary"></a>
+        <a href="loan-calculator.html" data-i18n="nav.loan"></a>
+        <a href="vat-unit-calculator.html" data-i18n="nav.vat"></a>
+        <a href="ecommerce-margin.html" data-i18n="nav.margin"></a>
+        <a href="freelancer-tax.html" data-i18n="nav.tax"></a>
+        <a href="invoice-generator.html" data-i18n="nav.invoice"></a>
+        <a href="image-converter.html" data-i18n="nav.image"></a>
+        <a href="qr-generator.html" data-i18n="nav.qr"></a>
+        <a href="threads-counter.html" data-i18n="nav.threads"></a>
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="https://newninja6.gumroad.com" target="_blank" rel="noopener" data-i18n="footer.store"></a>
+      </div>
+      <small data-i18n="footer.disclaimer"></small>
+      <small><span data-year>2026</span> · <span data-i18n="footer.rights"></span></small>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="mini-result" id="miniResult" aria-label="결과로 이동">
+  <span class="mini-result__k" id="miniResultLabel"></span>
+  <strong class="mini-result__v" id="miniResultValue"></strong>
+  <span class="mini-result__arrow" aria-hidden="true">↓</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calc-rentconv.js"></script>
+<script src="assets/page-rentconv.js"></script>
+</body>
+</html>
